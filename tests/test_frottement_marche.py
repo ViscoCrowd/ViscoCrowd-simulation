@@ -67,13 +67,13 @@ class TestAvecFrottementMarche:
 
 class TestPiscine:
     def test_frottement_nul_identique_au_bit_pres(self):
-        a = simuler_piscine(parametres_reduits())
+        a = simuler_piscine(parametres_reduits(frottement_marche=None))
         b = simuler_piscine(parametres_reduits(frottement_marche=0.0))
         np.testing.assert_array_equal(a.x, b.x)
         np.testing.assert_array_equal(a.etats, b.etats)
 
     def test_le_frottement_change_la_marche(self):
-        a = simuler_piscine(parametres_reduits())
+        a = simuler_piscine(parametres_reduits(frottement_marche=None))
         b = simuler_piscine(parametres_reduits(frottement_marche=0.2))
         assert not np.array_equal(a.x, b.x)
 
@@ -88,8 +88,12 @@ class TestPiscine:
         with pytest.raises(ValueError, match="frottement_marche"):
             parametres_reduits(frottement_marche=frottement)
 
+    def test_reference_avec_frottement_de_marche(self):
+        """`piscine.yaml` retire 0,20 de l'adherence des sols de marche (#201)."""
+        assert parametres_reduits().frottement_marche == 0.2
+
     def test_balayable(self):
-        base = parametres_reduits().en_dictionnaire()
+        base = parametres_reduits(frottement_marche=None).en_dictionnaire()
         nouveau = balayage._appliquer(base, "frottement_marche", 0.25)
         assert nouveau["frottement_marche"] == 0.25
         assert "frottement_marche" not in base or base["frottement_marche"] != 0.25

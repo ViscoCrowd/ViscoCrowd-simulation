@@ -19,7 +19,7 @@ from viscocrowd.core.integrator import trajectoire
 from viscocrowd.core.state import State
 from viscocrowd.io.configuration import lire_configuration
 from viscocrowd.model.carte import CartePiscine
-from viscocrowd.model.milieu import Milieu, pas_libre_milieux
+from viscocrowd.model.milieu import Milieu, avec_frottement_marche, pas_libre_milieux
 
 EXEMPLE = Path(__file__).parents[1] / "experiments/piscine.yaml"
 
@@ -41,9 +41,14 @@ def zone_a_la_main(p, x):
     return np.where(dedans, Milieu.EAU, np.where(mouille, Milieu.MOUILLE, Milieu.SEC))
 
 
+def milieux_effectifs(p):
+    """Milieux vus par le pas libre : adherence moins le frottement de la marche (#201)."""
+    return avec_frottement_marche(p.parametres_milieux, p.frottement_marche)
+
+
 def pas_libre_attendu(p, zone, x, v, e, dt):
     """a = (U - v) / tau, ramenee a a_max ; U = facteur * s * e (spec § 2.4)."""
-    milieux = [p.parametres_milieux[Milieu(m)] for m in zone]
+    milieux = [milieux_effectifs(p)[Milieu(m)] for m in zone]
     tau = np.array([q.relaxation for q in milieux])
     a_max = np.array([q.acceleration_max for q in milieux])
     u = p.facteur_vitesse * np.array([q.vitesse for q in milieux])[:, None] * e
@@ -136,7 +141,7 @@ def test_vitesse_visee_selon_le_sol(observation):
     for x, v, e, v_libre, dt in appels:
         zone = zone_a_la_main(p, x)
         for m in Milieu:
-            q = p.parametres_milieux[m]
+            q = milieux_effectifs(p)[m]
             a = (v_libre - v) / dt
             libres = (
                 (zone == m)

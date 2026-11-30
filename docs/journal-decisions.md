@@ -11,6 +11,55 @@ Format : une entrée par décision, la plus récente en haut.
 
 ---
 
+## 2026-11-30 — Retirer de l'adhérence le frottement consommé par la marche (#201)
+
+**Statut.** Proposée par Shaleena, soutenue par Lenny dans #201 ; en attente de l'accord de
+Hamza. C'est **le seul changement de la référence avant la campagne finale de S10** (avis de
+Lenny) : la marche reste celle de T, et la navigation devient un test de robustesse (#158).
+
+**Contexte.** Le mouillé ne différait du sec que par a_max = μ g, et ce plafond ne freinait que
+0,5 % des pas des baigneurs sur la bande mouillée, environ un dixième de seconde chacun (#163,
+mesure du 19 novembre). Le modèle comparait l'accélération du corps au frottement disponible,
+comme si marcher droit à vitesse constante n'en consommait pas. Or chaque pas demande déjà
+environ 0,20 de frottement (Beschorner et al. 2016 : 0,207 ± 0,027 ; NIOSH, Cham 2009 : 0,19 à
+1,46 m/s ; Vidal et al. 2017 : 0,24 en course pieds nus à 3,5 m/s, sans différence avec les
+chaussures).
+
+**Décision proposée.** `frottement_marche: 0.20` dans `piscine.yaml` et `goulot.yaml`. Sur les
+sols de marche (mouillé et sec), l'accélération disponible pour manœuvrer devient
+`acceleration_max − RCOF g` : 1,34 m/s² sur le mouillé, 3,94 m/s² sur le sec. L'eau est
+inchangée. Le budget additif (la marche et la manœuvre se partagent la traction du sol) est
+notre hypothèse ; les valeurs sont sourcées. La vitesse souhaitée du mouillé reste celle du sec :
+prévenus d'un sol glissant, les gens ne ralentissent pas, ils changent de cadence (NIOSH).
+
+**Mesure** (`docs/mesures/frottement-marche-2026-11-30/`) : E0 inchangé au bit près sur 150
+points, donc l'étalonnage de T tient ; mouillé − sec sur la référence, Δt50 = +0,47 ± 0,36 s
+(9/10), identique à Δt/2 (+0,47 s). Le carrelage mouillé ordinaire a désormais un effet détecté,
+pertinent et indépendant du pas. À RCOF = 0,25 (borne haute, course), +1,22 s.
+
+**Conséquences.** La référence figée (#175) est régénérée : à 20 baigneurs, t50 passe de 21,80 à
+22,13 s et t100 de 30,03 à 30,95 s. Les campagnes de S10 (M7, M9) se feront sur cette référence.
+Les adhérences de 1 et 2 m/s² de #137 et #172 encadrent maintenant le cas réaliste (1,34 m/s²),
+au lieu de représenter des « sols savonneux ».
+
+**Rejouer les anciennes campagnes.** Les adhérences balayées par #137 et #172 (1 et 2 m/s²)
+étaient l'adhérence disponible pour manœuvrer. Avec la référence actuelle, une adhérence du sol
+sous 0,20 g (1,96 m/s²) ne laisse plus aucune marge et est refusée. Pour les rejouer à
+l'identique : `--fixer frottement_marche=0`, qui redonne les trajectoires d'avant au bit près.
+Les configurations de démonstration et de variantes, qui ne déclarent pas la clé, sont
+inchangées.
+
+**Options écartées.**
+- *Ralentir la marche sur le mouillé* : non soutenu par les sources (les gens prévenus ne
+  ralentissent pas).
+- *Interpoler le RCOF selon la vitesse* (0,21 à 2 m/s) : une hypothèse de plus pour un gain de
+  0,01 ; 0,25 est balayé comme borne haute.
+- *Appliquer la loi de glissade de Beschorner* : elle donne 160 à 430 glissades par évacuation
+  si on l'applique à l'accélération voulue. Chantier séparé (#130) ; le module de chutes garde
+  pour l'instant l'adhérence entière du sol.
+
+---
+
 ## 2026-11-20 — Débit par paliers aux goulots étroits : E0 aussi (#198)
 
 **Statut.** Mesure, sans changement du modèle. Une limite à écrire au § 6 du rapport.
