@@ -34,7 +34,7 @@ relevent de la tache C6 du planning ; aucune n'est fixee ici.
 from __future__ import annotations
 
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import IntEnum
 
 import numpy as np
@@ -151,6 +151,57 @@ class ParametresMilieu:
         exiger_scalaire_fini("vitesse", self.vitesse)
         if not self.vitesse >= 0.0:
             raise ValueError(f"vitesse doit etre positive ou nulle, recu {self.vitesse}")
+
+
+PESANTEUR = 9.81  # m/s^2
+
+# Sols sur lesquels on marche : la marche y consomme du frottement a chaque pas. Dans
+# l'eau, on ne marche pas sur un sol sec ou mouille : l'adherence de l'eau est inchangee.
+SOLS_DE_MARCHE = (Milieu.MOUILLE, Milieu.SEC)
+
+
+def avec_frottement_marche(
+    parametres: Mapping[Milieu, ParametresMilieu], frottement: float | None
+) -> dict[Milieu, ParametresMilieu]:
+    """Milieux dont l'adherence disponible pour manoeuvrer tient compte de la marche (#201).
+
+    `acceleration_max` = mu g est la traction que le sol peut fournir. Mais chaque pas en
+    consomme deja une part, meme a vitesse constante : le frottement requis par la marche
+    (RCOF), environ 0,20 en marche normale (Beschorner et al. 2016 : 0,207 +- 0,027 ;
+    rapport NIOSH de Cham 2009 : 0,19 a 1,46 m/s) et 0,24 en course pieds nus a 3,5 m/s
+    (Vidal et al. 2017). Il ne reste pour accelerer, freiner ou tourner que
+
+        a_max effectif = (mu - RCOF) g = acceleration_max - RCOF g,
+
+    sur les sols de marche (mouille et sec). L'eau est inchangee. Retirer cette part est
+    notre hypothese de modelisation : un budget de frottement additif, ou la marche et la
+    manoeuvre se partagent la traction du sol.
+
+    Args:
+        parametres: milieux, avec `acceleration_max` = mu g.
+        frottement: RCOF, sans unite, ou None (aucun changement).
+
+    Raises:
+        ValueError: si le frottement est negatif, non fini, ou s'il ne laisse aucune
+            adherence sur un sol de marche.
+    """
+    resultat = dict(parametres)
+    if frottement is None:
+        return resultat
+    exiger_scalaire_fini("frottement_marche", frottement)
+    if frottement < 0.0:
+        raise ValueError(f"frottement_marche doit etre positif ou nul, recu {frottement}")
+    for milieu in SOLS_DE_MARCHE:
+        if milieu not in resultat:
+            continue
+        reste = resultat[milieu].acceleration_max - frottement * PESANTEUR
+        if not reste > 0.0:
+            raise ValueError(
+                f"frottement_marche = {frottement} ne laisse aucune adherence sur le sol "
+                f"{milieu.name} (a_max = {resultat[milieu].acceleration_max} m/s^2)"
+            )
+        resultat[milieu] = replace(resultat[milieu], acceleration_max=reste)
+    return resultat
 
 
 # Direction de guidage (N, 2) de chaque agent, vecteurs unitaires (ou nuls).

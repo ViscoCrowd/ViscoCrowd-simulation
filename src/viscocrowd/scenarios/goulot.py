@@ -25,7 +25,12 @@ from viscocrowd.core.verifications import exiger_scalaire_fini
 from viscocrowd.geometry.projection import ProjectionExclusion
 from viscocrowd.geometry.salle import SalleGoulot
 from viscocrowd.model.eikonal import ChampEikonal, GrilleReguliere
-from viscocrowd.model.milieu import Milieu, ParametresMilieu, pas_libre_milieux
+from viscocrowd.model.milieu import (
+    Milieu,
+    ParametresMilieu,
+    avec_frottement_marche,
+    pas_libre_milieux,
+)
 from viscocrowd.model.navigation import (
     ParametresNavigation,
     ScenePlage,
@@ -67,6 +72,8 @@ class ParametresGoulot:
     # Sa seconde heuristique est une regle vitesse-espacement : avec elle, temps_espacement
     # doit etre null, sinon les deux regles se cumuleraient.
     navigation: ParametresNavigation | dict | None = None
+    # Frottement requis par la marche (RCOF, #201), comme sur la plage de la piscine.
+    frottement_marche: float | None = None
 
     def __post_init__(self) -> None:
         if self.navigation is not None:
@@ -119,6 +126,11 @@ class ParametresGoulot:
             raise ValueError("dispersion_rayon doit etre inferieure a 1")
         sec = self.sec if isinstance(self.sec, ParametresMilieu) else ParametresMilieu(**self.sec)
         object.__setattr__(self, "sec", sec)
+        if self.frottement_marche is not None:
+            if type(self.frottement_marche) not in (int, float):
+                raise ValueError("frottement_marche : nombre reel attendu")
+            avec_frottement_marche({Milieu.SEC: sec}, self.frottement_marche)
+            object.__setattr__(self, "frottement_marche", float(self.frottement_marche))
         SalleGoulot(self.longueur, self.largeur, self.largeur_goulot, self.longueur_goulot)
         if 2 * self.rayon_max >= self.largeur_goulot:
             raise ValueError("un agent doit pouvoir passer le goulot")
@@ -323,7 +335,7 @@ def simuler_goulot(p: ParametresGoulot, champ: ChampEikonal | None = None) -> Re
     libre_pas = pas_libre_milieux(
         direction,
         partout,
-        {Milieu.SEC: p.sec},
+        avec_frottement_marche({Milieu.SEC: p.sec}, p.frottement_marche),
         facteur_vitesse=p.facteur_vitesse,
         temps_espacement=p.temps_espacement,
         avancement=champ.temps,
