@@ -14,8 +14,9 @@ Format : une entrée par décision, la plus récente en haut.
 ## 2026-11-30 — Retirer de l'adhérence le frottement consommé par la marche (#201)
 
 **Statut.** Adoptée le 1er décembre 2026 : proposée par Shaleena, soutenue par Lenny dans
-#201, acceptée par Hamza à la relecture de #214. C'est **le seul changement de la référence avant la campagne finale de S10** (avis de
-Lenny) : la marche reste celle de T, et la navigation devient un test de robustesse (#158).
+#201, acceptée par Hamza à la relecture de #214. C'est **le seul changement de la référence
+avant la campagne finale de S10** (avis de Lenny) : la marche reste celle de T, et la
+navigation devient un test de robustesse (#158).
 
 **Contexte.** Le mouillé ne différait du sec que par a_max = μ g, et ce plafond ne freinait que
 0,5 % des pas des baigneurs sur la bande mouillée, environ un dixième de seconde chacun (#163,
@@ -25,7 +26,7 @@ environ 0,20 de frottement (Beschorner et al. 2016 : 0,207 ± 0,027 ; NIOSH, Cha
 1,46 m/s ; Vidal et al. 2017 : 0,24 en course pieds nus à 3,5 m/s, sans différence avec les
 chaussures).
 
-**Décision proposée.** `frottement_marche: 0.20` dans `piscine.yaml` et `goulot.yaml`. Sur les
+**Décision.** `frottement_marche: 0.20` dans `piscine.yaml` et `goulot.yaml`. Sur les
 sols de marche (mouillé et sec), l'accélération disponible pour manœuvrer devient
 `acceleration_max − RCOF g` : 1,34 m/s² sur le mouillé, 3,94 m/s² sur le sec. L'eau est
 inchangée. Le budget additif (la marche et la manœuvre se partagent la traction du sol) est
@@ -57,6 +58,32 @@ inchangées.
 - *Appliquer la loi de glissade de Beschorner* : elle donne 160 à 430 glissades par évacuation
   si on l'applique à l'accélération voulue. Chantier séparé (#130) ; le module de chutes garde
   pour l'instant l'adhérence entière du sol.
+
+---
+
+## 2026-11-24 — Navigation comme référence : les deux conditions de Lenny échouent (#158)
+
+**Statut.** Mesure, sans changement du modèle. Décision à prendre dans #158 (Hamza).
+
+**Contexte.** Avant d'adopter la navigation de Moussaïd et al. (2011) à τ = 0,20 s comme
+modèle de référence, Lenny demandait deux vérifications : l'anneau à ce τ, contre Weidmann ;
+et l'effet du mouillé du prototype de #201 à Δt/2.
+
+**Mesures** (graines 1 à 10 ; [`mesures/navigation-2026-11-24/`](mesures/navigation-2026-11-24/) ;
+détail dans [`navigation.md`](navigation.md), § « Les deux conditions de Lenny ») :
+- **Anneau** : l'écart à Weidmann passe de +23 à +67 % (τ = 0,5 s) à **+47 à +206 %**
+  au-delà de 1,5 pers/m², contre +28 à +33 % pour la référence sur la branche congestionnée.
+- **Mouillé à Δt/2** : avec la référence, Δ = mouillé − sec ne bouge pas (t50 +0,469 →
+  +0,474 s). Avec la navigation, **Δt100 passe de +0,72 s (10/10) à −0,01 s (7/10)**, et
+  Δt90 de +1,66 à +0,54 s. Le critère 2 du § 3 n'est pas rempli.
+
+**Lecture.** Le τ qui valide E0 éloigne l'anneau de Weidmann, et l'effet du mouillé obtenu
+avec la navigation dépend en partie du pas de temps. Pour une étude dont la comparaison
+principale est le mouillé, la navigation ne peut pas servir de référence.
+
+**Proposition** (celle de Lenny dans #158) : garder T comme référence ; la navigation à
+τ = 0,20 s sert de test de robustesse, avec une sous-section au § 6 du rapport (figure
+avant/après, ces deux limites).
 
 ---
 

@@ -1,6 +1,6 @@
 # Jalon 4 — scénario piscine
 
-Publication du 24 novembre 2026. Le tag annoté `jalon-4` désigne le commit de fusion de la PR
+Publication du 1er décembre 2026, sur le candidat arrêté le 24 novembre. Le tag annoté `jalon-4` désigne le commit de fusion de la PR
 `dev` → `main`, fusionnée **par commit de fusion**, jamais en squash
 ([CONTRIBUTING § 3.4](../../CONTRIBUTING.md#34-passer-de-dev-à-main)). **Il atteste le jalon 4
 seul**, P1 à P6 : la version contient aussi des travaux des jalons 5 et 6, présents mais pas
@@ -37,9 +37,9 @@ quatre parcours faussés exprès.
 |---|---|---|---|---|
 | Référence | 100 | 53,7 s | 0,020 m | 0,260 m |
 | Sans régulation | 200 | 62,0 s | 0,024 m | 0,260 m |
-| Sans régulation, graine 4 (cas de #127) | 200 | 58,3 s | 0,024 m | 0,259 m |
+| Sans régulation, graine 4 (cas de #127 ; saut et saisie mesurés le 1er décembre, absents de #210) | 200 | 58,3 s | 0,024 m | 0,259 m |
 | Navigation, choix du site et temps de réaction ensemble | 100 | 49,3 s | 0,027 m | 0,261 m |
-| Porte de 0,8 m, sans échelle, chutes actives : 7 configurations rapides | 30 à 40 | 29,9 à 33,8 s | ≤ 0,025 m | ≤ 0,260 m |
+| 7 configurations rapides : sans régulation, porte de 0,8 m, sans échelle, navigation, choix du site, temps de réaction, chutes | 30 à 40 | 29,9 à 33,8 s | ≤ 0,025 m | ≤ 0,260 m |
 
 Le blocage de #127 (13 baigneurs sur 200 restés sous l'échelle du haut, graine 4, sans
 régulation) ne se reproduit plus : les 200 sortent en 58,3 s, avec ou sans la règle de
@@ -79,15 +79,16 @@ Résultat de campagne (jalon 5), provisoire jusqu'à la campagne finale. Dans la
 référence, le carrelage mouillé n'a pas d'effet mesurable. Quand un sol très glissant (1 à
 2 m/s²) touche la file d'une porte saturée, l'effet inertiel apparaît : −19 % de débit à
 1 m/s², positif sur 10 graines sur 10 (#137). Il est confirmé sur les graines 11 à 20 (#172),
-il a besoin d'une file pour exister (#187) et il tient de 0,75 à 0,88 m de porte (#203).
+il a besoin d'une file pour exister (#187) et il tient de 0,75 à 0,88 m de porte (#198).
 
 ## Relecture
 
-78 des 85 PR fusionnées depuis `jalon-3` ont une revue croisée enregistrée sur GitHub. Sept
+78 des 86 PR fusionnées depuis `jalon-3` ont une revue croisée enregistrée sur GitHub. Huit
 n'en ont pas, et la revue de la PR de publication doit les couvrir : #113 (synchronisation
 après `jalon-3`), #141 (régulation contrôlée sur N = 40 et 20), #168 (vitesse de relecture et
 `make maquette`), #208 (CI parallèle), #209 (tolérance du bilan de l'anneau), **#210 (tests
-P6)**, la pièce qui clôt ce jalon, et #211 (ces notes).
+P6)**, la pièce qui clôt ce jalon, #211 (ces notes) et #215 (date de publication et
+revalidation du 1er décembre).
 
 ## Validation du candidat
 
@@ -103,6 +104,13 @@ Mesurée le 24 novembre 2026 sur le commit `03b4093` de `dev` (fusion de #210), 
 | Tests lents | 12 passent en 2 min 35 s sur 8 processus, dont les 4 de P6 |
 | Validation du moteur et figures | code retour 0, tous les critères chiffrés sous leur seuil, 6 PNG, 49 s |
 | Piscine de référence, `experiments/piscine.yaml` | 100 baigneurs, tous sortis, t100 = 53,7 s |
+
+Revalidée le 1er décembre 2026 sur `021e968` (fusion de #211 : depuis `03b4093`, seulement
+des documents), dans un conteneur Python 3.12 aux versions de `requirements.lock.txt`,
+12 cœurs : Ruff et formatage conformes ; 1 285 tests rapides passent en 1 min 12 s ; les
+12 tests lents en 2 min 55 s. Le cas de #127 (200 baigneurs, graine 4, sans régulation)
+redonne t100 = 58,3 s, un saut maximal de 0,024 m, une saisie à 0,259 m au plus et aucun
+déblocage.
 
 Les contrôles CI de la PR de publication doivent être verts avant fusion : style,
 tests/invariants, figures, validation dans le conteneur et compilation du rapport.
@@ -139,4 +147,4 @@ docker compose run --rm viscocrowd make valider
 #145, #146, #147, #148, #149, #150, #152, #153, #156, #157, #159, #160, #161, #162, #163, #164,
 #165, #166, #168, #169, #171, #172, #173, #174, #175, #176, #177, #178, #179, #180, #181, #182,
 #183, #184, #185, #186, #187, #188, #189, #190, #196, #197, #199, #200, #203, #204, #205, #206,
-#207, #208, #209, #210, #211 (85 PR, dont ces notes).
+#207, #208, #209, #210, #211, #215 (86 PR, dont ces notes et leur date).
