@@ -13,8 +13,8 @@ Format : une entrée par décision, la plus récente en haut.
 
 ## 2026-11-30 — Retirer de l'adhérence le frottement consommé par la marche (#201)
 
-**Statut.** Proposée par Shaleena, soutenue par Lenny dans #201 ; en attente de l'accord de
-Hamza. C'est **le seul changement de la référence avant la campagne finale de S10** (avis de
+**Statut.** Adoptée le 1er décembre 2026 : proposée par Shaleena, soutenue par Lenny dans
+#201, acceptée par Hamza à la relecture de #214. C'est **le seul changement de la référence avant la campagne finale de S10** (avis de
 Lenny) : la marche reste celle de T, et la navigation devient un test de robustesse (#158).
 
 **Contexte.** Le mouillé ne différait du sec que par a_max = μ g, et ce plafond ne freinait que
