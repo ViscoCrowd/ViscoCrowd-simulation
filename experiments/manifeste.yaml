@@ -162,13 +162,15 @@ figures:
     section_rapport: "Interpretation et analyse des resultats"
     produite_par: >
       viscocrowd diagramme-piscine experiments/piscine.yaml --graines 1 2 3 4 5 6 7 8 9 10
-      --fixer largeur_porte=0.8 largeur_mouillee=20 adherence_mouille=1 --figure report/figures
+      --fixer largeur_porte=0.8 largeur_mouillee=20 adherence_mouille=1 frottement_marche=0
+      --figure report/figures
     scenario: piscine
     configuration: experiments/piscine.yaml
     parametres:
       largeur_porte: 0.8                     # m, porte saturee
       largeur_mouillee: 20.0                 # m, plage mouillee jusqu'a la porte
       adherence_mouille: 1.0                 # m/s^2, sol tres glissant (0,1 g)
+      frottement_marche: 0.0                 # 1 m/s^2 est l'adherence disponible pour manoeuvrer (#201)
       recul: 10.0                            # m, salle de Voronoi
       zone: "1,8 m x 2 m devant la porte, a 0,2 m du mur"
       pas_mesure: 10                         # un instant sur 10, soit 0,1 s
