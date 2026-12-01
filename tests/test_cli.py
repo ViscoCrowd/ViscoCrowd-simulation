@@ -145,3 +145,27 @@ def test_les_commandes_de_visualisation_restent_disponibles():
         "trainee",
     }
     assert attendues <= set(sous.choices)
+
+
+def test_construire_la_cli_n_impose_pas_le_rendu_hors_ecran():
+    """Depuis #196, la CLI importait `viz.figures`, qui fait `matplotlib.use("Agg")` :
+    `rejouer`, `lancer` et `menu` refusaient alors d'ouvrir leur fenetre sur tous les postes.
+
+    Le test tourne dans un interpreteur neuf, avec un backend non interactif mais distinct
+    d'Agg (svg) : il tient donc aussi en CI, sans ecran. Si un import force Agg, il le voit.
+    """
+    import os
+    import subprocess
+    import sys
+
+    code = (
+        "import matplotlib\n"
+        "from viscocrowd.cli import construire_analyseur\n"
+        "construire_analyseur()\n"
+        "print(matplotlib.get_backend())\n"
+    )
+    env = os.environ | {"MPLBACKEND": "svg"}
+    sortie = subprocess.run(
+        [sys.executable, "-c", code], env=env, capture_output=True, text=True, check=True
+    )
+    assert sortie.stdout.strip().lower() == "svg"
