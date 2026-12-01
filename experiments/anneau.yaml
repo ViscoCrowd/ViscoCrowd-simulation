@@ -12,6 +12,7 @@ parametres:
   bruit: 0.02               # m, perturbation bornee du depart
   facteur_vitesse: 1.0
   temps_espacement: 0.35    # s, relation vitesse-espacement etalonnee sur E0 ; null la desactive
+  frottement_marche: 0.20   # RCOF de la marche (Beschorner 2016), comme E0 et la piscine (#201) ; null le desactive
   dt: 0.01                  # s
   duree: 60.0               # s
   debut_mesure: 30.0        # s, apres le regime transitoire

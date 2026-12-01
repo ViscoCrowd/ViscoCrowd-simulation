@@ -81,6 +81,15 @@ Deux options cassent cette symetrie du banc, sans changer le defaut :
 
 Le resultat garde aussi la distance au centre de chaque agent, une fois par seconde dans
 la fenetre de mesure, pour voir si la foule se range en voies d'elle-meme.
+
+Frottement de marche (#201)
+---------------------------
+
+`frottement_marche` retire de l'adherence du sol sec la part que chaque pas consomme
+deja (`model.milieu.avec_frottement_marche`), comme dans E0 et la piscine : 0,20 dans
+`anneau.yaml`, None pour l'adherence entiere. Mesure le 1er decembre (sans navigation) :
+avec 0,20, les 250 simulations de M8 et de #167 sont identiques au bit pres, car
+l'acceleration voulue reste sous le plafond reduit (v0 / tau = 2,68 < 3,94 m/s^2).
 """
 
 from __future__ import annotations
@@ -101,7 +110,12 @@ from viscocrowd.core.verifications import exiger_scalaire_fini
 from viscocrowd.geometry.anneau import Anneau
 from viscocrowd.geometry.grille import paires_candidates
 from viscocrowd.geometry.projection import ProjectionExclusion
-from viscocrowd.model.milieu import ParametresMilieu, vitesse_libre
+from viscocrowd.model.milieu import (
+    Milieu,
+    ParametresMilieu,
+    avec_frottement_marche,
+    vitesse_libre,
+)
 from viscocrowd.model.navigation import (
     ParametresNavigation,
     ScenePlage,
@@ -119,6 +133,8 @@ class ParametresAnneau:
 
     `navigation` : heuristiques de Moussaid et al. (2011), voir l'en-tete ; None (defaut)
     garde la consigne tangentielle et la relation vitesse-espacement.
+    `frottement_marche` : RCOF retire de l'adherence du sec (#201) ; None (defaut) la garde
+    entiere.
     """
 
     rayon_interieur: float
@@ -137,6 +153,8 @@ class ParametresAnneau:
     navigation: ParametresNavigation | dict | None = None
     depart: str = "voies"
     dispersion_vitesse: float = 0.0
+    # Frottement requis par la marche (RCOF, #201), comme dans E0 et la piscine.
+    frottement_marche: float | None = None
 
     def __post_init__(self) -> None:
         if self.depart not in DEPARTS:
@@ -173,6 +191,11 @@ class ParametresAnneau:
             )
         if not isinstance(self.sec, ParametresMilieu):
             object.__setattr__(self, "sec", ParametresMilieu(**self.sec))
+        if self.frottement_marche is not None:
+            if type(self.frottement_marche) not in (int, float):
+                raise ValueError("frottement_marche : nombre reel attendu")
+            avec_frottement_marche({Milieu.SEC: self.sec}, self.frottement_marche)
+            object.__setattr__(self, "frottement_marche", float(self.frottement_marche))
         if self.debut_mesure >= self.duree:
             raise ValueError("debut_mesure doit preceder la fin de la simulation")
         if self.dt > self.sec.relaxation:
@@ -355,7 +378,9 @@ def simuler_anneau(p: ParametresAnneau) -> ResultatAnneau:
     anneau = p.anneau
     x = positions_de_depart(p)
     r = np.full(p.n_agents, p.rayon)
-    tau, a_max = p.sec.relaxation, p.sec.acceleration_max
+    # Adherence disponible pour manoeuvrer : celle du sol, moins ce que la marche en consomme.
+    sec = avec_frottement_marche({Milieu.SEC: p.sec}, p.frottement_marche)[Milieu.SEC]
+    tau, a_max = sec.relaxation, sec.acceleration_max
     v0 = vitesses_individuelles(p)
     navigation = p.navigation
     if navigation is not None:
