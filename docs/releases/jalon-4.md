@@ -37,9 +37,9 @@ quatre parcours faussés exprès.
 |---|---|---|---|---|
 | Référence | 100 | 53,7 s | 0,020 m | 0,260 m |
 | Sans régulation | 200 | 62,0 s | 0,024 m | 0,260 m |
-| Sans régulation, graine 4 (cas de #127) | 200 | 58,3 s | 0,024 m | 0,259 m |
+| Sans régulation, graine 4 (cas de #127 ; saut et saisie mesurés le 1er décembre, absents de #210) | 200 | 58,3 s | 0,024 m | 0,259 m |
 | Navigation, choix du site et temps de réaction ensemble | 100 | 49,3 s | 0,027 m | 0,261 m |
-| Porte de 0,8 m, sans échelle, chutes actives : 7 configurations rapides | 30 à 40 | 29,9 à 33,8 s | ≤ 0,025 m | ≤ 0,260 m |
+| 7 configurations rapides : sans régulation, porte de 0,8 m, sans échelle, navigation, choix du site, temps de réaction, chutes | 30 à 40 | 29,9 à 33,8 s | ≤ 0,025 m | ≤ 0,260 m |
 
 Le blocage de #127 (13 baigneurs sur 200 restés sous l'échelle du haut, graine 4, sans
 régulation) ne se reproduit plus : les 200 sortent en 58,3 s, avec ou sans la règle de
@@ -79,7 +79,7 @@ Résultat de campagne (jalon 5), provisoire jusqu'à la campagne finale. Dans la
 référence, le carrelage mouillé n'a pas d'effet mesurable. Quand un sol très glissant (1 à
 2 m/s²) touche la file d'une porte saturée, l'effet inertiel apparaît : −19 % de débit à
 1 m/s², positif sur 10 graines sur 10 (#137). Il est confirmé sur les graines 11 à 20 (#172),
-il a besoin d'une file pour exister (#187) et il tient de 0,75 à 0,88 m de porte (#203).
+il a besoin d'une file pour exister (#187) et il tient de 0,75 à 0,88 m de porte (#198).
 
 ## Relecture
 
