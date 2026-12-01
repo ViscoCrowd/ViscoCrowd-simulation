@@ -23,8 +23,9 @@ chargement.
 ## Pourquoi une branche `release/` et pas `dev`
 
 Depuis `jalon-4`, `dev` a reçu #213 (mesures de la navigation), #214 (frottement consommé
-par la marche) et #215. #214 change le modèle et la référence : la piscine de référence passe
-de t100 = 53,66 s à 53,59 s. Ce n'est pas un correctif, et il relève du jalon 5. Comme le
+par la marche), la synchronisation #216 et #217. #214 change le modèle et la référence : la
+piscine de référence passe de t100 = 53,66 s à 53,59 s sous macOS (53,58 s sous Linux, à
+l'arrondi près des systèmes, comme dans #209). Ce n'est pas un correctif, et il relève du jalon 5. Comme le
 prévoit [CONTRIBUTING § 3.4](../../CONTRIBUTING.md#34-passer-de-dev-à-main), la branche
 `release/jalon-4.1` part donc de `jalon-4` (`21adcb7`) et ne reprend que #217, déjà intégrée
 dans `dev` (`9c2db11`), par `git cherry-pick -x`. La resynchronisation ramène ensuite ces notes
