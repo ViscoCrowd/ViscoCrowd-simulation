@@ -11,10 +11,33 @@ Format : une entrée par décision, la plus récente en haut.
 
 ---
 
+## 2026-12-01 — Le frottement de marche aussi sur l'anneau (M8, #201)
+
+**Statut.** Alignement de configuration, sans changement des chiffres publiés.
+
+**Contexte.** Depuis #214, E0 et la piscine retirent 0,20 g de l'adhérence des sols de marche.
+L'anneau de M8 reprenait les paramètres de marche de E0, mais il gardait l'adhérence entière.
+La campagne de S10 aurait donc comparé à Weidmann un banc qui n'avait pas la marche de la
+référence.
+
+**Mesure** ([`mesures/frottement-anneau-2026-12-01/`](mesures/frottement-anneau-2026-12-01/),
+script écrit avant le calcul) : sans et avec frottement, mêmes graines 1 à 10. Sur la
+référence de M8 (N = 19 à 339) et sur les trois variantes de #167, **les 250 simulations sont
+identiques au bit près**. Partir arrêté demande au plus 2,68 m/s², ou 3,72 m/s² pour le plus
+rapide avec la dispersion, toujours sous le plafond réduit de 3,94 m/s². Une sonde hors
+protocole avec la navigation donne 11 cas identiques sur 12. Le dernier s'écarte de
+−0,004 m/s, sept fois moins que l'écart-type entre graines.
+
+**Décision.** `frottement_marche: 0.20` dans `anneau.yaml`, appliqué au plafond du pas libre
+comme dans `goulot.py`. Le test du bilan de navigation du 17 novembre garde l'adhérence entière
+(`frottement_marche: None`), puisqu'il rejoue un calcul d'avant #201.
+
+---
+
 ## 2026-11-30 — Retirer de l'adhérence le frottement consommé par la marche (#201)
 
-**Statut.** Adoptée le 1er décembre 2026 : proposée par Shaleena, soutenue par Lenny dans
-#201, acceptée par Hamza à la relecture de #214. C'est **le seul changement de la référence
+**Statut.** Adoptée le 1er décembre 2026 : proposée par Shaleena, soutenue par Lenny
+dans #201, acceptée par Hamza à la relecture de #214. C'est **le seul changement de la référence
 avant la campagne finale de S10** (avis de Lenny) : la marche reste celle de T, et la
 navigation devient un test de robustesse (#158).
 
