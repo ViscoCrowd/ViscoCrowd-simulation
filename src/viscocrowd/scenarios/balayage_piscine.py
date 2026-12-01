@@ -112,6 +112,10 @@ PARAMETRES = {
         "acceleration maximale sur le carrelage mouille",
         ("parametres_milieux", "MOUILLE", "acceleration_max"),
     ),
+    # Frottement consomme par la marche (#201) : 0,20 en marche, 0,24 en course pieds nus.
+    "frottement_marche": ParametreBalaye(
+        "E3", "-", "frottement requis par la marche (RCOF)", ("frottement_marche",)
+    ),
     "facteur_vitesse": ParametreBalaye(
         "E4",
         "-",

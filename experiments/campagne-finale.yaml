@@ -49,12 +49,15 @@ calculs:
   - identifiant: e4-mouille-porte-saturee
     mesure: "plage mouillee jusqu'a une porte saturee (0,8 m)"
     commande: balayer-piscine experiments/piscine.yaml --parametre largeur_mouillee --valeurs 3 20 --fixer largeur_porte=0.8 --graines {graines} --sortie {sortie}
+  # Adherences de #137 et #172 (1 et 2 m/s^2) : c'est l'adherence disponible pour
+  # manoeuvrer. frottement_marche=0 les garde telles quelles ; avec les 0,20 de la
+  # reference (#201), une adherence du sol sous 1,96 m/s^2 est refusee.
   - identifiant: e4-adherence-porte-saturee
     mesure: "adherence du mouille devant la porte saturee"
-    commande: balayer-piscine experiments/piscine.yaml --parametre adherence_mouille --valeurs 1 2 3.3 --fixer largeur_porte=0.8 largeur_mouillee=20 --graines {graines} --sortie {sortie}
+    commande: balayer-piscine experiments/piscine.yaml --parametre adherence_mouille --valeurs 1 2 3.3 --fixer largeur_porte=0.8 largeur_mouillee=20 frottement_marche=0 --graines {graines} --sortie {sortie}
   - identifiant: e4-temoin-inertie
     mesure: "temoin : meme adherence sur la seule bande de 3 m"
-    commande: balayer-piscine experiments/piscine.yaml --parametre adherence_mouille --valeurs 1 2 --fixer largeur_porte=0.8 --graines {graines} --sortie {sortie}
+    commande: balayer-piscine experiments/piscine.yaml --parametre adherence_mouille --valeurs 1 2 --fixer largeur_porte=0.8 frottement_marche=0 --graines {graines} --sortie {sortie}
 
   # --- Convergence numerique (M9) --------------------------------------------------
   - identifiant: m9-dt
@@ -62,7 +65,7 @@ calculs:
     commande: balayer-piscine experiments/piscine.yaml --parametre dt --valeurs 0.01 0.005 0.0025 --graines {graines} --sortie {sortie}
   - identifiant: m9-dt-effet
     mesure: "pas de temps sur la configuration a effet (porte saturee, plage glissante)"
-    commande: balayer-piscine experiments/piscine.yaml --parametre dt --valeurs 0.01 0.005 --fixer largeur_porte=0.8 largeur_mouillee=20 adherence_mouille=1 --graines {graines} --sortie {sortie}
+    commande: balayer-piscine experiments/piscine.yaml --parametre dt --valeurs 0.01 0.005 --fixer largeur_porte=0.8 largeur_mouillee=20 adherence_mouille=1 frottement_marche=0 --graines {graines} --sortie {sortie}
 
   # --- Diagramme fondamental (M8) --------------------------------------------------
   - identifiant: m8-goulot
@@ -76,4 +79,4 @@ calculs:
     commande: diagramme-piscine experiments/piscine.yaml --graines {graines} --fixer largeur_porte=0.8 --sortie {sortie}
   - identifiant: m8-piscine-plage-glissante
     mesure: "figure 9 : porte de 0,8 m, plage glissante (1 m/s^2) jusqu'a la porte"
-    commande: diagramme-piscine experiments/piscine.yaml --graines {graines} --fixer largeur_porte=0.8 largeur_mouillee=20 adherence_mouille=1 --sortie {sortie}
+    commande: diagramme-piscine experiments/piscine.yaml --graines {graines} --fixer largeur_porte=0.8 largeur_mouillee=20 adherence_mouille=1 frottement_marche=0 --sortie {sortie}

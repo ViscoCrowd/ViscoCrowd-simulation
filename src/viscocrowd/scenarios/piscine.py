@@ -62,7 +62,12 @@ from viscocrowd.model.choix_site import (
 from viscocrowd.model.chutes import EvenementChute, GestionnaireChutes, ParametresChutes
 from viscocrowd.model.egouttage import ChampEgouttage, debit_egouttage
 from viscocrowd.model.guidage_piscine import GuidagePiscine
-from viscocrowd.model.milieu import Milieu, ParametresMilieu, pas_libre_milieux
+from viscocrowd.model.milieu import (
+    Milieu,
+    ParametresMilieu,
+    avec_frottement_marche,
+    pas_libre_milieux,
+)
 from viscocrowd.model.navigation import (
     ParametresNavigation,
     ScenePlage,
@@ -112,6 +117,10 @@ class ParametresPiscine:
     # Temps de reaction a l'alarme (facultatif) : {mediane: s, dispersion: -}, loi
     # log-normale de `model.reaction`. Hypotheses sans source pour une piscine.
     reaction: dict | None = None
+    # Frottement requis par la marche (RCOF, sans unite, #201) : retire de l'adherence des
+    # sols de plage, mouille et sec, la part que chaque pas consomme deja
+    # (`model.milieu.avec_frottement_marche`). None : adherence entiere, comme avant #201.
+    frottement_marche: float | None = None
     piscine: Piscine = field(init=False, repr=False, compare=False)
 
     def __post_init__(self) -> None:
@@ -264,6 +273,11 @@ class ParametresPiscine:
             raise ValueError(f"durees doit donner un temps fini positif pour {NATURES}")
         if self.dt > min(p.relaxation for p in milieux.values()):
             raise ValueError("dt doit etre inferieur ou egal aux temps de relaxation")
+        if self.frottement_marche is not None:
+            if type(self.frottement_marche) not in (int, float):
+                raise ValueError("frottement_marche : nombre reel attendu")
+            avec_frottement_marche(milieux, self.frottement_marche)  # refuse un exces
+            object.__setattr__(self, "frottement_marche", float(self.frottement_marche))
         vitesse_max = self.facteur_vitesse * max(p.vitesse for p in milieux.values())
         if self.navigation is not None:
             vitesse_max *= self.navigation.facteur_maximal  # le plus rapide des individus
@@ -623,10 +637,14 @@ def simuler_piscine(
         direction[t < reactions[actifs]] = 0.0
         return direction
 
+    # L'adherence disponible pour manoeuvrer : celle du sol, moins ce que la marche en
+    # consomme (#201). Le module de chutes garde l'adherence entiere du sol, mu g : la loi
+    # de glissade qui tiendrait compte de la marche reste a calibrer (#130).
+    milieux_marche = avec_frottement_marche(p.parametres_milieux, p.frottement_marche)
     libre = pas_libre_milieux(
         direction_choisie if reactions is None else direction_avec_reaction,
         carte,
-        p.parametres_milieux,
+        milieux_marche,
         facteur_vitesse=p.facteur_vitesse,
         temps_espacement=p.temps_espacement,
         avancement=guidage.temps if p.temps_espacement is not None else None,

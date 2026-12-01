@@ -20,6 +20,7 @@ parametres:
   bruit_direction: 0.0      # rad, ecart-type stationnaire de l'angle de direction
   correlation_bruit: 0.5    # s, temps de correlation de ce bruit
   temps_espacement: 0.35    # s, relation vitesse-espacement (proposition E0) ; null la desactive
+  frottement_marche: 0.20   # RCOF de la marche (Beschorner 2016), retire de l'adherence des sols de marche (#201) ; null le desactive
   position_mesure: 0.4      # m apres l'entree du goulot, ligne de comptage du protocole
   dt: 0.01                  # s
   duree: 60.0               # s

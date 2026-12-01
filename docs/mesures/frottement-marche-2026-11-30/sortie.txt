@@ -1,0 +1,25 @@
+E0 : ecart moyen absolu de J_s a Seyfried (moyenne sur les ecoulements)
+  frottement None, N=60: 2.8% (+3%, +0%, +4%, -0%, -6%), non-ecoulements 0/50
+  frottement None, N=40: 5.7% (-4%, -4%, -3%, +10%, +8%), non-ecoulements 0/50
+  frottement None, N=20: 7.3% (-6%, -0%, -3%, +14%, -13%), non-ecoulements 0/50
+  frottement 0.2, N=60: 2.8% (+3%, +0%, +4%, -0%, -6%), non-ecoulements 0/50
+  frottement 0.2, N=40: 5.7% (-4%, -4%, -3%, +10%, +8%), non-ecoulements 0/50
+  frottement 0.2, N=20: 7.3% (-6%, -0%, -3%, +14%, -13%), non-ecoulements 0/50
+Piscine : mouille - temoin sec
+  RCOF 0.2, dt x1.0, t50: +0.469 ± 0.362 (9/10 > 0, p_signe 0.021)  [mouille 31.91]
+  RCOF 0.2, dt x1.0, t90: +0.987 ± 0.681 (9/10 > 0, p_signe 0.021)  [mouille 46.37]
+  RCOF 0.2, dt x1.0, t100: +0.717 ± 0.806 (9/10 > 0, p_signe 0.021)  [mouille 52.03]
+  RCOF 0.2, dt x1.0, debit: -0.023 ± 0.049 (4/10 > 0, p_signe 0.754)  [mouille 2.26]
+  RCOF 0.2, dt x0.5, t50: +0.474 ± 0.370 (9/10 > 0, p_signe 0.021)  [mouille 31.93]
+  RCOF 0.2, dt x0.5, t90: +1.015 ± 0.608 (10/10 > 0, p_signe 0.002)  [mouille 46.41]
+  RCOF 0.2, dt x0.5, t100: +0.763 ± 0.720 (9/10 > 0, p_signe 0.021)  [mouille 52.07]
+  RCOF 0.2, dt x0.5, debit: -0.026 ± 0.043 (3/10 > 0, p_signe 0.344)  [mouille 2.26]
+  RCOF 0.25, dt x1.0, t50: +1.220 ± 0.378 (10/10 > 0, p_signe 0.002)  [mouille 32.64]
+  RCOF 0.25, dt x1.0, t90: +2.920 ± 0.772 (10/10 > 0, p_signe 0.002)  [mouille 48.29]
+  RCOF 0.25, dt x1.0, t100: +4.301 ± 2.361 (9/10 > 0, p_signe 0.021)  [mouille 55.58]
+  RCOF 0.25, dt x1.0, debit: -0.198 ± 0.123 (1/10 > 0, p_signe 0.021)  [mouille 2.09]
+  RCOF 0.25, dt x0.5, t50: +1.227 ± 0.463 (10/10 > 0, p_signe 0.002)  [mouille 32.65]
+  RCOF 0.25, dt x0.5, t90: +2.965 ± 0.720 (10/10 > 0, p_signe 0.002)  [mouille 48.32]
+  RCOF 0.25, dt x0.5, t100: +4.387 ± 2.257 (10/10 > 0, p_signe 0.002)  [mouille 55.63]
+  RCOF 0.25, dt x0.5, debit: -0.201 ± 0.108 (0/10 > 0, p_signe 0.002)  [mouille 2.09]
+duree 14 min

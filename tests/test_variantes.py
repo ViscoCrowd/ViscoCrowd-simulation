@@ -42,7 +42,12 @@ def test_quatre_vues_en_deux_colonnes(archive, tmp_path):
 
 def test_commande_trois_variantes(tmp_path, capsys):
     gif = tmp_path / "v.gif"
-    commande = ["comparer-variantes", str(piscine_reduite(tmp_path, duree=1.0)), "--gif", str(gif)]
+    commande = [
+        "comparer-variantes",
+        str(piscine_reduite(tmp_path, duree=1.0, frottement_marche=None)),
+        "--gif",
+        str(gif),
+    ]
     for valeur in ("3.3", "2", "1"):
         commande += ["--variante", f"adherence_mouille={valeur}"]
     assert main(commande) == 0
