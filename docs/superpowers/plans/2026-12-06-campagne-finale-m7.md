@@ -10,7 +10,7 @@ les critères ci-dessous ne changent plus une fois les résultats connus.
 
 ## 1. Ce qui est calculé
 
-Les 21 calculs de `campagne-finale.yaml`, graines 1 à 10 (`viscocrowd rejouer-campagne … --lister`).
+Les 20 calculs de `campagne-finale.yaml`, graines 1 à 10 (`viscocrowd rejouer-campagne … --lister`).
 Deux s'ajoutent le 6 décembre :
 
 | Identifiant | Pourquoi |
@@ -74,7 +74,7 @@ frottement de marche) et `e3-frottement-marche`.
    }
    ```
 
-   21 processus pour 20 cœurs : le dernier attend un cœur libre, sans risque.
+   20 calculs, un par cœur.
 
 4. **Couper la mise en veille** pendant le calcul (Paramètres > Alimentation, ou
    `powercfg /change standby-timeout-ac 0`), et la remettre après.
