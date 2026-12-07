@@ -144,6 +144,19 @@ def test_exemples_versionnes_lisibles(nom):
     assert config["scenario"] == nom
 
 
+def test_variante_navigation_est_la_reference_plus_la_navigation():
+    """Le test de robustesse de M7 (#158) ne doit differer de la reference que par
+    `navigation` : une copie qui derive (comme la demo de la trainee apres #214) fausserait
+    la comparaison sans que rien ne le signale."""
+    experiments = Path(__file__).parents[1] / "experiments"
+    reference = lire_configuration(experiments / "piscine.yaml")
+    variante = lire_configuration(experiments / "variantes" / "navigation.yaml")
+    navigation = variante["parametres"].pop("navigation")
+    assert navigation == {"temps_anticipation": 0.20}
+    assert "navigation" not in reference["parametres"]
+    assert variante == reference
+
+
 def test_fixer_archive_la_configuration_effective(tmp_path):
     sortie = tmp_path / "a.npz"
     executer_configuration(piscine_reduite(tmp_path), sortie, fixes={"largeur_porte": 0.9})

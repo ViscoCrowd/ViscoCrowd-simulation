@@ -28,8 +28,9 @@ elle-même laisse 1,34 m/s² sur le mouillé, entre ces deux valeurs.
 | Calcul | Critère | Attendu, d'après les mesures précédentes |
 |---|---|---|
 | `e0-n60`, `e0-n40`, `e0-n20` | Écart moyen absolu de J_s à Seyfried ≤ 10 % sur N = 40 et N = 20 (§ 4) | 5,7 et 7,3 %, identiques au bit près à #141 (#214) |
-| `e1-e2` (**comparaison principale**) | Δt50 mouillé − sec **détecté** : test de signe exact, au plus une graine contraire sur 10 non nulles (§ 3, critère 1) ; **au-dessus de l'effet du pas** sur ce même Δ, lu dans `m9-dt` (critère 2) ; **pertinent** au-delà de 0,3 s | +0,47 ± 0,36 s, 9/10, identique à Δt/2 (#214) |
-| `e1-e2-navigation` | La conclusion de `e1-e2` **tient** si Δt50 a le même signe et est détecté. Δt100 n'est pas jugé : il dépend du pas avec la navigation (#213) | Δt50 de +0,50 à +0,75 s (#201, prototype) |
+| `e1-e2` (**comparaison principale**) | Δt50 **et** Δt100 mouillé − sec (§ 3), chacun jugé séparément. **Détecté** : test de signe exact du § 3, critère 1 (graines à \|Δ\| < 10⁻⁹ s écartées ; sur les n restantes, au plus une contraire si n = 9 ou 10, aucune si n = 8, pas de conclusion si n < 8), **et** critère 2 ci-dessous. **Pertinent** au-delà de 1 % de la grandeur de référence : environ 0,3 s sur t50, environ 0,5 s sur t100 (t100 ≈ 53,6 s) | Δt50 : +0,47 ± 0,36 s, 9/10 ; Δt100 : +0,72 ± 0,81 s, 9/10 ; tous deux stables à Δt/2 (#213, #214) |
+| Critère 2 de `e1-e2` (effet du pas) | Lu dans `m9-dt`, pour Δt50 et pour Δt100 : la moyenne de Δ au pas de référence dépasse \|moy(Δ à Δt/2) − moy(Δ à Δt)\| **et** \|moy(Δ à Δt/4) − moy(Δ à Δt)\| | Δt/2 − Δt : +0,004 s sur t50, +0,047 s sur t100 (#213) |
+| `e1-e2-navigation` | La conclusion de `e1-e2` sur t50 **tient** si Δt50 a le même signe et est détecté (critère 1 du § 3). Δt100 n'est pas jugé : avec la navigation, il dépend du pas (+0,72 s à Δt, −0,01 s à Δt/2, #213) | Δt50 de +0,50 à +0,75 s (#201, #213) |
 | Balayages `e3-*`, `e4-*` | **Exploratoires** (§ 3) : décrits avec leur décompte de graines, sans être dits détectés | — |
 | `m9-dt`, `m9-dt-effet` | Les grandeurs brutes bougent de moins d'une erreur standard à Δt/2 et Δt/4 | #138, #140 |
 
