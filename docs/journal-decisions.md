@@ -11,6 +11,56 @@ Format : une entrée par décision, la plus récente en haut.
 
 ---
 
+## 2026-12-08 — Population hétérogène : pas de source suffisante, la limite est écrite (#194)
+
+**Statut.** Recherche bibliographique, sans code. La population reste homogène ; la limite
+est écrite au § 7.2 du rapport.
+
+**Question** (#194, piste D4) : peut-on donner aux enfants et aux nageurs faibles un rayon, une
+vitesse dans l'eau, une vitesse sur la plage et une durée de franchissement **sourcés** ? La
+règle fixée dans l'issue : si rien n'est trouvé, pas de PR de code.
+
+**Ce qui a été trouvé.**
+
+| Paramètre | Source | Ce qu'elle donne | Pourquoi elle ne suffit pas |
+|---|---|---|---|
+| Vitesse dans l'eau, adultes | Bernardini et al. (2020), d'après `shirvani2021these` | V = a M^b en eau calme, 0,2 à 0,7 m, classes 21–28, 29–36 et 37–44 ans (entrée du 25 octobre) | Ni enfants ni plus de 44 ans |
+| Vitesse dans l'eau, enfants | Chen et al. (2012), *IJERPH* 9, 2057 ; texte lu (MDPI) | 10 élèves de 8 à 12 ans (1,25 à 1,55 m), 0,20 à 0,60 m d'eau, **courant** de 0 à 0,77 m/s : 0,56 à 1,23 m/s | Eau courante, 10 sujets, une mesure par condition, aucune loi ajustée ; les jeunes adultes du même essai (0,30 à 1,00 m/s) marchaient dans des courants plus forts (jusqu'à 1,41 m/s), on ne peut donc pas comparer les deux groupes : rien à transposer à une piscine |
+| Vitesse dans l'eau, personnes âgées | Lee, Hong et Lee (2019), *IJDRR* 39, 101198 ; **résumé seul** | 32 jeunes équipés de simulateurs de vieillissement, 10 à 50 cm d'eau, marche et course, une régression | Sujets simulés, et ni les vitesses ni la régression ne sont accessibles |
+| Encombrement des enfants | Li et al. (2021), *Sci. Rep.* 11, 5096 ; texte lu en partie (PMC) | 40 enfants de 3 à 5 ans, 1,11 ± 0,08 m | La largeur d'épaules est dans une annexe non lue : non vérifiée |
+| Durée de franchissement par âge | — | Rien | Les durées des adultes n'ont déjà pas de source (§ 7.2) |
+
+**Décision.** Ne pas coder de population hétérogène : chaque catégorie aurait au moins un
+paramètre sans source, et deux (la vitesse des enfants dans une eau calme, le franchissement)
+n'en ont aucune. Le rapport (§ 7.2, « La population est homogène ») le dit en citant
+`bernardini2020`, `shirvani2021these`, `chen2012` et `lee2019`. Si une source arrive, le
+crochet `facteur_individuel` de `pas_libre_milieux` (#163, #186) donne déjà une vitesse par
+agent.
+
+---
+
+## 2026-12-08 — Le choix du site estime le trajet avec la vitesse de la profondeur (#202)
+
+**Statut.** Correction d'une option désactivée dans la référence. Aucun chiffre publié ne change.
+
+**Contexte.** Relecture de #188, point 3 de #202 : avec `profondeur` (#186), le nageur avance à
+v_eau (d / 0,7)^−0,38 et le champ eikonal de l'eau en tient compte, mais `couts_sites`
+estimait encore le trajet jusqu'à chaque site à vitesse uniforme.
+
+**Décision.** Brancher le coût sur la profondeur plutôt que l'écrire comme limite. Le trajet
+vaut |x − attente_k| / v_eau multiplié par la moyenne de 1 / f le long du segment, calculée par
+Simpson à cinq points (écart à l'intégrale exacte : 5,5e-5 en relatif sur la pente la plus forte
+acceptée). Sans profondeur, ou à 0,7 m partout, le coût et la simulation sont identiques au bit
+près.
+
+**Mesure** (bassin de #186, 1,0 → 0,7 m, choix local, graines 1 à 10 ;
+[`mesures/choix-site-profondeur-2026-12-08/`](mesures/choix-site-profondeur-2026-12-08/)) :
+Δt100 = +0,01 ± 0,32 s, même signe sur 6 graines sur 10 ; part des échelles inchangée (5,5 %).
+Les choix changent (aucune graine aux mêmes sites), pas l'évacuation : deux sites à portée
+(3 m) ne diffèrent que de 0,04 m de profondeur au plus.
+
+---
+
 ## 2026-12-01 — Le frottement de marche aussi sur l'anneau (M8, #201)
 
 **Statut.** Alignement de configuration, sans changement des chiffres publiés.

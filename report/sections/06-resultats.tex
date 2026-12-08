@@ -87,6 +87,24 @@ Les angles d'entrée du goulot sont arrondis. Avec un coin vif, les foules se bo
 arches statiques à $b\leq\SI{1}{\metre}$ : c'était un artefact de la géométrie. Avec la
 régulation, aucune des 150 simulations ($N=20$, 40 et 60, dix graines) ne se bouche.
 
+\paragraph{Entre les largeurs mesurées, le débit avance par paliers.}
+Le protocole de Seyfried et al.\ espace les largeurs de \SI{0.1}{\metre}. Mesuré plus
+finement, de 0,75 à \SI{1}{\metre} (dix graines, $N=60$), le débit du banc ne croît pas
+continûment. Il reste à \num{1.26}~pers/s de 0,75 à \SI{0.78}{\metre}, à \num{1.33} ou
+\num{1.34} de 0,80 à \SI{0.82}{\metre}, de \num{1.38} à \num{1.40} de 0,85 à
+\SI{0.88}{\metre}, puis il saute de \SI{20}{\percent} à \SI{0.9}{\metre} et de
+\SI{14}{\percent} entre 0,95 et \SI{1}{\metre}. De 0,75 à \SI{0.88}{\metre}, $J_s=Q/b$ baisse
+donc de \num{1.68} à \num{1.59}~pers/(m$\cdot$s) alors que le goulot s'élargit. Seyfried et
+al.\ concluent au contraire que le débit croît linéairement avec la largeur~\cite{seyfried2009}.
+Les paliers viennent de nos disques durs, tous de même rayon, qui ne passent que par files
+entières : le premier saut, de \SI{6}{\percent} à \SI{0.8}{\metre}, correspond à deux
+diamètres de front. Les seuils suivants restent inexpliqués. L'accord du
+tableau~\ref{tab:e0} vaut donc aux largeurs mesurées, mais il ne se généralise pas entre
+elles. 0,8 et \SI{0.9}{\metre} tombent juste après un saut, et à \SI{0.88}{\metre} le modèle
+est \SI{12}{\percent} sous la mesure interpolée linéairement, contre \SI{2.8}{\percent}
+d'écart moyen aux largeurs du protocole. Un rayon dispersé devrait lisser ces seuils ; nous ne
+l'avons pas vérifié. Mesure : \texttt{docs/mesures/e0-paliers-2026-11-20/paliers.py}.
+
 Le débit global ne dit pas comment la vitesse varie avec la densité. La
 figure~\ref{fig:diagramme-e0} mesure cette relation devant le goulot, par cellules de
 Voronoï~\cite{steffen2010} (section~\ref{sec:mesure-densite}), un instant toutes les
@@ -260,6 +278,24 @@ entre graines, signe d'une porte saturée, et $t_{100}$ s'allonge de \SI{19}{\se
 débit spécifique $J_s$ doit donc être lu avec prudence : tant que la porte n'est pas saturée,
 il vaut le flux imposé en amont divisé par $b$, et il diminue quand la porte s'élargit sans
 rien dire de sa capacité.
+
+\paragraph{Sous \SI{0.9}{\metre}, la porte n'écoule qu'une file.}
+Mesuré tous les 2 à \SI{3}{\centi\metre} autour de \SI{0.8}{\metre}, le flux du témoin sec ne
+suit plus la largeur. Il vaut \num{1.79}~pers/s de 0,75 à \SI{0.82}{\metre}, avec le même
+$t_{100}$ à \SI{0.01}{\second} près, \num{1.92} à 0,85 et \SI{0.88}{\metre}, puis \num{2.73}
+à \SI{0.9}{\metre}, où la porte ne sature plus. Sous ce seuil, les baigneurs passent en file
+unique, et le flux est celui que la régulation laisse à une file :
+$q_{\max}=v_0/(2r+Tv_0)=2{,}01/(0{,}40+0{,}35\times 2{,}01)\approx\num{1.82}$~pers/s, pour
+\num{1.79} mesuré. C'est le même effet de disques durs que sur le banc E0
+(section~\ref{sec:e0}), avec des seuils un peu différents, car les montants de la porte sont
+arrondis. Sous \SI{0.9}{\metre}, $J_s$ n'a donc pas de sens physique : à flux constant, il
+baisse de \num{2.39} à \num{2.18}~pers/(m$\cdot$s) entre 0,75 et \SI{0.82}{\metre}. L'effet
+inertiel, lui, ne tient pas à la valeur exacte de \SI{0.8}{\metre}. Avec la plage mouillée
+jusqu'à la porte et une adhérence de \SI{1}{\metre\per\second\squared}
+(tableau~\ref{tab:e4-inertie}), $\Delta t_{100}$ vaut de \num{13.5} à \SI{14.3}{\second}, sur
+dix graines sur dix, pour toute largeur de 0,75 à \SI{0.88}{\metre}. À \SI{0.9}{\metre}, où le
+sec ne sature plus, le mouillé coûte encore \SI{5.2 \pm 1.8}{\second}, sur dix graines sur
+dix : le sol glissant suffit à reformer une file.
 
 \begin{table}[ht]
 \centering
