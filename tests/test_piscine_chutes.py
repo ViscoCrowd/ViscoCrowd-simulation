@@ -106,6 +106,7 @@ def test_tomber_ne_depasse_pas_l_adherence():
         facteur_vitesse=1.4,
         parametres_milieux=milieux,
         chutes=ParametresChutes(lambda_chute=1.0),
+        frottement_marche=None,  # 1 m/s^2 : l'adherence disponible, sans la marche (#201)
     )
     r = simuler_piscine(p)
     assert r.chutes

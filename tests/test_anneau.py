@@ -138,6 +138,8 @@ class TestNavigation:
         l'autre (Ubuntu 1.2257776328284553, macOS 1.2257776328291727, ecart relatif
         2e-11). Une tolerance relative de 1e-9, cinquante fois cet ecart, absorbe ces
         arrondis et exige encore neuf chiffres significatifs identiques.
+
+        Le bilan precede le frottement de marche (#201) : adherence entiere.
         """
         p = parametres_anneau(
             CONFIG,
@@ -147,6 +149,7 @@ class TestNavigation:
             navigation={},
             duree=40.0,
             debut_mesure=20.0,
+            frottement_marche=None,
         )
         assert simuler_anneau(p).vitesse_moyenne == pytest.approx(1.2257776328072303, rel=1e-9)
 
@@ -230,3 +233,39 @@ class TestDepartEtPopulation:
     def test_options_mal_formees_refusees(self, changements, motif):
         with pytest.raises(ValueError, match=motif):
             parametres_anneau(CONFIG, **changements)
+
+
+COURT = {"n_agents": 40, "duree": 2.0, "debut_mesure": 1.0}  # quelques secondes de calcul
+
+
+class TestFrottementMarche:
+    """Frottement consomme par la marche (#201), comme dans E0 et la piscine."""
+
+    def test_reference_alignee_sur_e0_et_la_piscine(self):
+        assert parametres_anneau(CONFIG).frottement_marche == 0.2
+
+    def test_le_plafond_vaut_l_adherence_moins_la_marche(self):
+        """Un sol a 2,5 m/s^2 avec 0,20 se comporte comme un sol a 2,5 - 0,20 g, sans frottement.
+
+        Le depart arrete demande v0 / tau = 2,68 m/s^2 : le plafond reduit (0,54 m/s^2) mord
+        des le premier pas, et l'adherence entiere donnerait une autre marche.
+        """
+        sol = {"relaxation": 0.5, "acceleration_max": 2.5, "vitesse": 1.34}
+        reduit = sol | {"acceleration_max": 2.5 - 0.2 * 9.81}
+        avec = simuler_anneau(parametres_anneau(CONFIG, **COURT, sec=sol, frottement_marche=0.2))
+        equivalent = simuler_anneau(
+            parametres_anneau(CONFIG, **COURT, sec=reduit, frottement_marche=None)
+        )
+        entier = simuler_anneau(parametres_anneau(CONFIG, **COURT, sec=sol, frottement_marche=None))
+        np.testing.assert_array_equal(avec.vitesse, equivalent.vitesse)
+        assert not np.array_equal(avec.vitesse, entier.vitesse)
+
+    def test_frottement_nul_identique_au_bit_pres(self):
+        a = simuler_anneau(parametres_anneau(CONFIG, **COURT, frottement_marche=None))
+        b = simuler_anneau(parametres_anneau(CONFIG, **COURT, frottement_marche=0))
+        np.testing.assert_array_equal(a.vitesse, b.vitesse)
+
+    @pytest.mark.parametrize("frottement", [-0.1, 0.7, float("nan"), True, "0.2"])
+    def test_frottement_invalide_refuse(self, frottement):
+        with pytest.raises(ValueError, match="frottement_marche"):
+            parametres_anneau(CONFIG, frottement_marche=frottement)

@@ -731,6 +731,29 @@ t100 en s, moyenne ± écart-type sur les évacuations terminées :
   Les deux colonnes ne comparent donc pas les mêmes graines.
 - La carte des forces de contact (#164) montre où se forment ces arches.
 
+## *Faster-is-slower* sur dix graines (8 décembre 2026, #191)
+
+Relance du balayage précédent sur les **graines 1 à 10**, sur la référence actuelle (avec le
+frottement de marche de #214), mêmes réglages : porte de 0,8 m, 150 baigneurs, dt = 0,005 s,
+panique 1 à 3, avec et sans régulation, mouillé et témoin sec appariés. Question et critères
+écrits avant le calcul (commit `22d9ff0`) ; 200 évacuations, 3 incomplètes (sans régulation,
+panique 1), aucune projection non convergée. Détail et tableaux :
+[`mesures/faster-is-slower-2026-12-08/`](mesures/faster-is-slower-2026-12-08/README.md).
+
+- **Pas de *faster-is-slower* détecté.** Entre les paniques 2,5 et 3, t100 monte sur 7/10
+  (mouillé) et 6/10 (sec) graines sans régulation, médianes +1,0 et +1,4 s : le critère 1 du § 3
+  n'est pas atteint. Sans régulation, t100 atteint un plancher vers 51 s à panique 2 et reste
+  plat ensuite (52 à 54 s en médiane). La remontée de cinq graines du 17 novembre ne se confirme
+  pas.
+- **Bouchages à panique 1 : sec 2/10, mouillé 1/10.** Même sens qu'en novembre, mais trois
+  paires discordantes seulement : on ne peut pas conclure.
+- **Nouveau, exploratoire : avec la régulation, le mouillé coûte à forte panique.** Δt100
+  mouillé − sec vaut +4,6 ± 5,2 s (9/10) à panique 2,5 et +6,5 ± 5,2 s (10/10) à panique 3, sur
+  la seule bande de 3 m. À 4 m/s de vitesse souhaitée, une relance demande 8 m/s², six fois
+  l'adhérence du mouillé depuis #214 (1,34 m/s²). À confirmer sur les graines 11 à 20.
+
+Ces résultats remplacent la lecture du 17 novembre pour les points 2 et 3 ci-dessus.
+
 ## Départs échelonnés : l'effet inertiel a besoin d'une file (18 novembre 2026)
 
 **Question, posée avant le calcul.** Si l'hypothèse tampon tient, étaler les départs
@@ -797,6 +820,25 @@ dernières réactions (de 55 à plus de 100 s selon la graine) dominent t100.
 se lit ni sur t100 (dernier baigneur seul) ni vraiment sur t90 (trop dispersée). Pour en
 faire une conclusion du rapport : valider l'option en groupe, puis confirmer sur les
 graines 11 à 20.
+
+## Confirmation sur les graines 11 à 20 et mesure directe du tampon (8 décembre 2026, #192)
+
+Questions et critères écrits avant le calcul (commit `442a8a9`) ; 270 évacuations, toutes
+complètes, aucune projection non convergée. Détail :
+[`mesures/confirmation-192-2026-12-08/`](mesures/confirmation-192-2026-12-08/README.md).
+
+- **Départs échelonnés (#187) : atténuation non confirmée.** Sur les graines 11 à 20, Δt90
+  baisse de 4,74 ± 7,70 s entre 1 et 10 s de médiane, sur 8 graines sur 10 (p = 0,11) : une de
+  trop au critère 1. L'effet du pas est négligeable (0,28 s). Le sens est le même que sur 1 à 10,
+  et l'effet inertiel lui-même est retrouvé (+13,0 s sur Δt90 à 1 s de médiane).
+- **Choix du site (#188), sur la référence avec frottement.** Le maître-nageur raccourcit
+  l'évacuation de 2,51 ± 2,04 s (9/10, effet du pas 0,10 s) : **confirmé**, mais sans source,
+  c'est une illustration. Le choix local (−0,92 ± 1,36 s, 8/10) n'est pas confirmé. Les deux
+  font passer les sorties par les échelles de 22 % à 5 % environ.
+- **Hypothèse tampon (#202, point 2), première mesure.** À porte saturée (0,8 m), répartir
+  l'extraction ne change pas le débit de la porte : Δ J_s de +0,010 à +0,023 pers/(m·s) (1 % au
+  plus), 7 ou 8 graines sur 10, et aucune interaction avec le mouillé (5/10). La porte écoule une
+  seule file (§ 6.4) : la répartition en amont n'y change rien tant qu'elle reste saturée.
 
 ## Portée et limites
 

@@ -11,6 +11,16 @@ ou attente_k = (temps restant du franchissement en cours) + (nageurs devant lui)
 nageurs « devant lui » sont ceux qui visent deja k et sont plus pres que lui de son point
 d'attente (`files_devant`) : celui qui passerait le premier ne compte pas les autres
 (revues de #188, #202).
+
+Avec une profondeur variable (`model.profondeur`), la vitesse dans l'eau vaut v_eau f(x) et
+le premier terme devient l'integrale de la lenteur le long du segment de x a attente_k :
+
+    trajet_k = |x - attente_k| / v_eau  *  moyenne sur le segment de 1 / f
+
+calculee par la methode de Simpson composee a cinq points (#202). Le nageur juge donc le
+trajet avec la vitesse que la profondeur lui donnera, comme le champ eikonal de l'eau.
+Sans profondeur, le trajet reste |x - attente_k| / v_eau, au bit pres.
+
 Le nageur garde son site tant qu'un autre ne lui fait pas gagner plus de `marge` secondes :
 sans cette hysteresis, deux sites de cout voisin le feraient osciller.
 
@@ -24,7 +34,15 @@ Toutes les durees sont en secondes, les distances en metres.
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 import numpy as np
+
+# Simpson compose, quatre intervalles sur [0 ; 1] : poids h/3 (1, 4, 2, 4, 1), h = 1/4.
+# Les poids restent entiers et la division par 12 vient a la fin : avec f = 1 partout, la
+# moyenne vaut 12/12 = 1 exactement, et le trajet est celui de la vitesse uniforme au bit pres.
+NOEUDS_SIMPSON = np.linspace(0.0, 1.0, 5)
+POIDS_SIMPSON = np.array([1.0, 4.0, 2.0, 4.0, 1.0])
 
 
 def files_devant(x: np.ndarray, attentes: np.ndarray, vises: np.ndarray) -> np.ndarray:
@@ -55,6 +73,7 @@ def couts_sites(
     temps_apres: np.ndarray,
     files: np.ndarray,
     restes: np.ndarray | None = None,
+    facteur_eau: Callable[[np.ndarray], np.ndarray] | None = None,
 ) -> np.ndarray:
     """Temps total (N, K) jusqu'a la porte par chaque site, en s.
 
@@ -67,10 +86,18 @@ def couts_sites(
         files: (K,) nageurs qui visent deja chaque site, ou (N, K) la file devant chaque
             nageur (`files_devant`).
         restes: (K,) temps restant du franchissement en cours sur chaque site (0 si libre).
+        facteur_eau: facteur (M,) de la vitesse dans l'eau en des points (M, 2), celui de
+            la profondeur ; None pour une vitesse uniforme.
     """
-    trajet = (
-        np.hypot(x[:, None, 0] - attentes[None, :, 0], x[:, None, 1] - attentes[None, :, 1]) / v_eau
-    )
+    distances = np.hypot(x[:, None, 0] - attentes[None, :, 0], x[:, None, 1] - attentes[None, :, 1])
+    if facteur_eau is None:
+        trajet = distances / v_eau
+    else:
+        s = NOEUDS_SIMPSON[:, None, None, None]
+        points = x[None, :, None, :] + s * (attentes[None, None, :, :] - x[None, :, None, :])
+        facteurs = np.asarray(facteur_eau(points.reshape(-1, 2)), dtype=float)
+        lenteur = 1.0 / facteurs.reshape(points.shape[:-1])  # (5, N, K)
+        trajet = distances * (np.tensordot(POIDS_SIMPSON, lenteur, axes=1) / 12.0) / v_eau
     attente = files * durees + (0.0 if restes is None else restes)
     return trajet + attente + (durees + temps_apres)[None, :]
 

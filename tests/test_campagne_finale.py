@@ -5,9 +5,13 @@ from pathlib import Path
 import pytest
 
 from viscocrowd.cli import construire_analyseur
+from viscocrowd.io.configuration import lire_configuration
+from viscocrowd.scenarios.balayage_piscine import appliquer_fixes, lire_fixes, planifier, temoin
 from viscocrowd.scenarios.campagne_finale import arguments, lire_plan, rejouer
+from viscocrowd.scenarios.piscine import ParametresPiscine
 
-PLAN = Path(__file__).parents[1] / "experiments/campagne-finale.yaml"
+RACINE = Path(__file__).parents[1]
+PLAN = RACINE / "experiments/campagne-finale.yaml"
 
 
 def test_chaque_commande_du_plan_est_acceptee_par_la_cli():
@@ -15,6 +19,32 @@ def test_chaque_commande_du_plan_est_acceptee_par_la_cli():
     analyseur = construire_analyseur()
     for calcul in plan["calculs"]:
         analyseur.parse_args(arguments(calcul["commande"], plan["graines"], Path("x.json")))
+
+
+def test_chaque_piscine_du_plan_est_acceptee_par_le_modele():
+    """Les configurations de piscine du plan se construisent, sans rien simuler.
+
+    La CLI accepte une commande sans lire le YAML : une surcharge que la reference refuse
+    (adherence_mouille=1 avec frottement_marche: 0.20, #201) n'apparaissait qu'au calcul.
+    """
+    plan = lire_plan(PLAN)
+    analyseur = construire_analyseur()
+    verifies = 0
+    for calcul in plan["calculs"]:
+        commande = calcul["commande"].split()[0]
+        if commande not in ("balayer-piscine", "diagramme-piscine"):
+            continue
+        args = analyseur.parse_args(arguments(calcul["commande"], [1], Path("x.json")))
+        configuration = lire_configuration(RACINE / args.configuration)
+        fixes = lire_fixes(args.fixer or [])
+        if commande == "balayer-piscine":
+            planifier(configuration, args.parametre, args.valeurs, [1], fixes=fixes)
+        else:
+            base = appliquer_fixes(configuration["parametres"], fixes)
+            ParametresPiscine(**base, graine=1)
+            ParametresPiscine(**temoin(base), graine=1)
+        verifies += 1
+    assert verifies >= 10  # 13 balayages et diagrammes de la piscine au 1er decembre
 
 
 def test_placeholders_remplaces():

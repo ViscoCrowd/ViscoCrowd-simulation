@@ -29,6 +29,10 @@ EXEMPLE = Path(__file__).parents[1] / "experiments/piscine.yaml"
 def configuration():
     config = lire_configuration(EXEMPLE)
     config["parametres"]["n_agents"] = 4
+    # Les balayages d'adherence (#137, #172) portent sur l'adherence disponible pour
+    # manoeuvrer, jusqu'a 1 m/s^2 : sans frottement de marche (#201), qui n'en laisserait
+    # aucune a cette valeur.
+    config["parametres"]["frottement_marche"] = None
     return config
 
 

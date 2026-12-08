@@ -11,6 +11,155 @@ Format : une entrée par décision, la plus récente en haut.
 
 ---
 
+## 2026-12-08 — Population hétérogène : pas de source suffisante, la limite est écrite (#194)
+
+**Statut.** Recherche bibliographique, sans code. La population reste homogène ; la limite
+est écrite au § 7.2 du rapport.
+
+**Question** (#194, piste D4) : peut-on donner aux enfants et aux nageurs faibles un rayon, une
+vitesse dans l'eau, une vitesse sur la plage et une durée de franchissement **sourcés** ? La
+règle fixée dans l'issue : si rien n'est trouvé, pas de PR de code.
+
+**Ce qui a été trouvé.**
+
+| Paramètre | Source | Ce qu'elle donne | Pourquoi elle ne suffit pas |
+|---|---|---|---|
+| Vitesse dans l'eau, adultes | Bernardini et al. (2020), d'après `shirvani2021these` | V = a M^b en eau calme, 0,2 à 0,7 m, classes 21–28, 29–36 et 37–44 ans (entrée du 25 octobre) | Ni enfants ni plus de 44 ans |
+| Vitesse dans l'eau, enfants | Chen et al. (2012), *IJERPH* 9, 2057 ; texte lu (MDPI) | 10 élèves de 8 à 12 ans (1,25 à 1,55 m), 0,20 à 0,60 m d'eau, **courant** de 0 à 0,77 m/s : 0,56 à 1,23 m/s | Eau courante, 10 sujets, une mesure par condition, aucune loi ajustée ; les jeunes adultes du même essai (0,30 à 1,00 m/s) marchaient dans des courants plus forts (jusqu'à 1,41 m/s), on ne peut donc pas comparer les deux groupes : rien à transposer à une piscine |
+| Vitesse dans l'eau, personnes âgées | Lee, Hong et Lee (2019), *IJDRR* 39, 101198 ; **résumé seul** | 32 jeunes équipés de simulateurs de vieillissement, 10 à 50 cm d'eau, marche et course, une régression | Sujets simulés, et ni les vitesses ni la régression ne sont accessibles |
+| Encombrement des enfants | Li et al. (2021), *Sci. Rep.* 11, 5096 ; texte lu en partie (PMC) | 40 enfants de 3 à 5 ans, 1,11 ± 0,08 m | La largeur d'épaules est dans une annexe non lue : non vérifiée |
+| Durée de franchissement par âge | — | Rien | Les durées des adultes n'ont déjà pas de source (§ 7.2) |
+
+**Décision.** Ne pas coder de population hétérogène : chaque catégorie aurait au moins un
+paramètre sans source, et deux (la vitesse des enfants dans une eau calme, le franchissement)
+n'en ont aucune. Le rapport (§ 7.2, « La population est homogène ») le dit en citant
+`bernardini2020`, `shirvani2021these`, `chen2012` et `lee2019`. Si une source arrive, le
+crochet `facteur_individuel` de `pas_libre_milieux` (#163, #186) donne déjà une vitesse par
+agent.
+
+---
+
+## 2026-12-08 — Le choix du site estime le trajet avec la vitesse de la profondeur (#202)
+
+**Statut.** Correction d'une option désactivée dans la référence. Aucun chiffre publié ne change.
+
+**Contexte.** Relecture de #188, point 3 de #202 : avec `profondeur` (#186), le nageur avance à
+v_eau (d / 0,7)^−0,38 et le champ eikonal de l'eau en tient compte, mais `couts_sites`
+estimait encore le trajet jusqu'à chaque site à vitesse uniforme.
+
+**Décision.** Brancher le coût sur la profondeur plutôt que l'écrire comme limite. Le trajet
+vaut |x − attente_k| / v_eau multiplié par la moyenne de 1 / f le long du segment, calculée par
+Simpson à cinq points (écart à l'intégrale exacte : 5,5e-5 en relatif sur la pente la plus forte
+acceptée). Sans profondeur, ou à 0,7 m partout, le coût et la simulation sont identiques au bit
+près.
+
+**Mesure** (bassin de #186, 1,0 → 0,7 m, choix local, graines 1 à 10 ;
+[`mesures/choix-site-profondeur-2026-12-08/`](mesures/choix-site-profondeur-2026-12-08/)) :
+Δt100 = +0,01 ± 0,32 s, même signe sur 6 graines sur 10 ; part des échelles inchangée (5,5 %).
+Les choix changent (aucune graine aux mêmes sites), pas l'évacuation : deux sites à portée
+(3 m) ne diffèrent que de 0,04 m de profondeur au plus.
+
+---
+
+## 2026-12-01 — Le frottement de marche aussi sur l'anneau (M8, #201)
+
+**Statut.** Alignement de configuration, sans changement des chiffres publiés.
+
+**Contexte.** Depuis #214, E0 et la piscine retirent 0,20 g de l'adhérence des sols de marche.
+L'anneau de M8 reprenait les paramètres de marche de E0, mais il gardait l'adhérence entière.
+La campagne de S10 aurait donc comparé à Weidmann un banc qui n'avait pas la marche de la
+référence.
+
+**Mesure** ([`mesures/frottement-anneau-2026-12-01/`](mesures/frottement-anneau-2026-12-01/),
+script écrit avant le calcul) : sans et avec frottement, mêmes graines 1 à 10. Sur la
+référence de M8 (N = 19 à 339) et sur les trois variantes de #167, **les 250 simulations sont
+identiques au bit près**. Partir arrêté demande au plus 2,68 m/s², ou 3,72 m/s² pour le plus
+rapide avec la dispersion, toujours sous le plafond réduit de 3,94 m/s². Une sonde hors
+protocole avec la navigation donne 11 cas identiques sur 12. Le dernier s'écarte de
+−0,004 m/s, sept fois moins que l'écart-type entre graines.
+
+**Décision.** `frottement_marche: 0.20` dans `anneau.yaml`, appliqué au plafond du pas libre
+comme dans `goulot.py`. Le test du bilan de navigation du 17 novembre garde l'adhérence entière
+(`frottement_marche: None`), puisqu'il rejoue un calcul d'avant #201.
+
+---
+
+## 2026-11-30 — Retirer de l'adhérence le frottement consommé par la marche (#201)
+
+**Statut.** Adoptée le 1er décembre 2026 : proposée par Shaleena, soutenue par Lenny
+dans #201, acceptée par Hamza à la relecture de #214. C'est **le seul changement de la référence
+avant la campagne finale de S10** (avis de Lenny) : la marche reste celle de T, et la
+navigation devient un test de robustesse (#158).
+
+**Contexte.** Le mouillé ne différait du sec que par a_max = μ g, et ce plafond ne freinait que
+0,5 % des pas des baigneurs sur la bande mouillée, environ un dixième de seconde chacun (#163,
+mesure du 19 novembre). Le modèle comparait l'accélération du corps au frottement disponible,
+comme si marcher droit à vitesse constante n'en consommait pas. Or chaque pas demande déjà
+environ 0,20 de frottement (Beschorner et al. 2016 : 0,207 ± 0,027 ; NIOSH, Cham 2009 : 0,19 à
+1,46 m/s ; Vidal et al. 2017 : 0,24 en course pieds nus à 3,5 m/s, sans différence avec les
+chaussures).
+
+**Décision.** `frottement_marche: 0.20` dans `piscine.yaml` et `goulot.yaml`. Sur les
+sols de marche (mouillé et sec), l'accélération disponible pour manœuvrer devient
+`acceleration_max − RCOF g` : 1,34 m/s² sur le mouillé, 3,94 m/s² sur le sec. L'eau est
+inchangée. Le budget additif (la marche et la manœuvre se partagent la traction du sol) est
+notre hypothèse ; les valeurs sont sourcées. La vitesse souhaitée du mouillé reste celle du sec :
+prévenus d'un sol glissant, les gens ne ralentissent pas, ils changent de cadence (NIOSH).
+
+**Mesure** (`docs/mesures/frottement-marche-2026-11-30/`) : E0 inchangé au bit près sur 150
+points, donc l'étalonnage de T tient ; mouillé − sec sur la référence, Δt50 = +0,47 ± 0,36 s
+(9/10), identique à Δt/2 (+0,47 s). Le carrelage mouillé ordinaire a désormais un effet détecté,
+pertinent et indépendant du pas. À RCOF = 0,25 (borne haute, course), +1,22 s.
+
+**Conséquences.** La référence figée (#175) est régénérée : à 20 baigneurs, t50 passe de 21,80 à
+22,13 s et t100 de 30,03 à 30,95 s. Les campagnes de S10 (M7, M9) se feront sur cette référence.
+Les adhérences de 1 et 2 m/s² de #137 et #172 encadrent maintenant le cas réaliste (1,34 m/s²),
+au lieu de représenter des « sols savonneux ».
+
+**Rejouer les anciennes campagnes.** Les adhérences balayées par #137 et #172 (1 et 2 m/s²)
+étaient l'adhérence disponible pour manœuvrer. Avec la référence actuelle, une adhérence du sol
+sous 0,20 g (1,96 m/s²) ne laisse plus aucune marge et est refusée. Pour les rejouer à
+l'identique : `--fixer frottement_marche=0`, qui redonne les trajectoires d'avant au bit près.
+Les configurations de démonstration et de variantes, qui ne déclarent pas la clé, sont
+inchangées.
+
+**Options écartées.**
+- *Ralentir la marche sur le mouillé* : non soutenu par les sources (les gens prévenus ne
+  ralentissent pas).
+- *Interpoler le RCOF selon la vitesse* (0,21 à 2 m/s) : une hypothèse de plus pour un gain de
+  0,01 ; 0,25 est balayé comme borne haute.
+- *Appliquer la loi de glissade de Beschorner* : elle donne 160 à 430 glissades par évacuation
+  si on l'applique à l'accélération voulue. Chantier séparé (#130) ; le module de chutes garde
+  pour l'instant l'adhérence entière du sol.
+
+---
+
+## 2026-11-24 — Navigation comme référence : les deux conditions de Lenny échouent (#158)
+
+**Statut.** Mesure, sans changement du modèle. Décision à prendre dans #158 (Hamza).
+
+**Contexte.** Avant d'adopter la navigation de Moussaïd et al. (2011) à τ = 0,20 s comme
+modèle de référence, Lenny demandait deux vérifications : l'anneau à ce τ, contre Weidmann ;
+et l'effet du mouillé du prototype de #201 à Δt/2.
+
+**Mesures** (graines 1 à 10 ; [`mesures/navigation-2026-11-24/`](mesures/navigation-2026-11-24/) ;
+détail dans [`navigation.md`](navigation.md), § « Les deux conditions de Lenny ») :
+- **Anneau** : l'écart à Weidmann passe de +23 à +67 % (τ = 0,5 s) à **+47 à +206 %**
+  au-delà de 1,5 pers/m², contre +28 à +33 % pour la référence sur la branche congestionnée.
+- **Mouillé à Δt/2** : avec la référence, Δ = mouillé − sec ne bouge pas (t50 +0,469 →
+  +0,474 s). Avec la navigation, **Δt100 passe de +0,72 s (10/10) à −0,01 s (7/10)**, et
+  Δt90 de +1,66 à +0,54 s. Le critère 2 du § 3 n'est pas rempli.
+
+**Lecture.** Le τ qui valide E0 éloigne l'anneau de Weidmann, et l'effet du mouillé obtenu
+avec la navigation dépend en partie du pas de temps. Pour une étude dont la comparaison
+principale est le mouillé, la navigation ne peut pas servir de référence.
+
+**Proposition** (celle de Lenny dans #158) : garder T comme référence ; la navigation à
+τ = 0,20 s sert de test de robustesse, avec une sous-section au § 6 du rapport (figure
+avant/après, ces deux limites).
+
+---
+
 ## 2026-11-20 — Débit par paliers aux goulots étroits : E0 aussi (#198)
 
 **Statut.** Mesure, sans changement du modèle. Une limite à écrire au § 6 du rapport.

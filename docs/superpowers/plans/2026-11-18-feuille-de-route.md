@@ -356,3 +356,20 @@ aux suivantes, puisque la suppression automatique des branches est active.
 l'effet des départs échelonnés et le choix du site sur les graines 11 à 20), #193 (porte de secours), #194
 (population hétérogène), #195 (deux corrections mineures), #198 (débit de la porte entre 0,8
 et 0,9 m). Revue de #163 refaite le 18 au soir : les trois points sont traités.
+
+## Avancement au 8 décembre 2026
+
+Issues du 18 novembre fermées le 8 décembre, chacune avec sa preuve dans `dev` :
+
+| Issue | Ce qui l'a fermée |
+|---|---|
+| #191 *faster-is-slower* sur dix graines | #226 : pas de remontée détectée ; bouchages sec 2/10, mouillé 1/10, sans conclusion possible |
+| #192 confirmation sur les graines 11 à 20 | #227 : maître-nageur confirmé ; départs échelonnés et choix local non confirmés |
+| #194 population hétérogène | #225 : pas de source suffisante, limite au § 7.2 |
+| #198 débit de la porte entre 0,8 et 0,9 m | #223 : limite au § 6 (une file sous 0,9 m) |
+| #202 relectures du choix du site | #204, #224 (coût par la profondeur), mesure du tampon dans #227 |
+| #130 calibrer les chutes | critères remplis (#132, #135, #150, journal du 16/11) |
+
+Restent ouvertes : #59 (suivi de J5), #158 (avis de Hamza pour clore), #170 (attribution de P6, M7,
+M9, R2, R5, R6 et R7), #193 (après le rendu). Le plan de M7 est figé (#221) ; la
+campagne est prévue sur le PC de calcul (20 cœurs).

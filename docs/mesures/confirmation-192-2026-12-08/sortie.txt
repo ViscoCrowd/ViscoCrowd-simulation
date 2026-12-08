@@ -1,0 +1,323 @@
+[  1/270] A reaction sec 10.0 dt=0.005 graine 11 : complete
+[  2/270] A reaction sec 1.0 dt=0.005 graine 11 : complete
+[  3/270] A reaction sec 1.0 dt=0.005 graine 12 : complete
+[  4/270] A reaction sec 10.0 dt=0.005 graine 12 : complete
+[  5/270] A reaction mouille 10.0 dt=0.005 graine 11 : complete
+[  6/270] A reaction mouille 10.0 dt=0.005 graine 12 : complete
+[  7/270] A reaction mouille 1.0 dt=0.005 graine 12 : complete
+[  8/270] A reaction mouille 1.0 dt=0.005 graine 11 : complete
+[  9/270] A reaction sec 10.0 dt=0.005 graine 13 : complete
+[ 10/270] A reaction sec 1.0 dt=0.005 graine 13 : complete
+[ 11/270] A reaction sec 1.0 dt=0.005 graine 14 : complete
+[ 12/270] A reaction mouille 1.0 dt=0.005 graine 13 : complete
+[ 13/270] A reaction mouille 10.0 dt=0.005 graine 14 : complete
+[ 14/270] A reaction sec 10.0 dt=0.005 graine 14 : complete
+[ 15/270] A reaction mouille 10.0 dt=0.005 graine 13 : complete
+[ 16/270] A reaction mouille 1.0 dt=0.005 graine 14 : complete
+[ 17/270] A reaction sec 1.0 dt=0.005 graine 15 : complete
+[ 18/270] A reaction sec 10.0 dt=0.005 graine 15 : complete
+[ 19/270] A reaction mouille 1.0 dt=0.005 graine 15 : complete
+[ 20/270] A reaction mouille 10.0 dt=0.005 graine 15 : complete
+[ 21/270] A reaction sec 1.0 dt=0.005 graine 16 : complete
+[ 22/270] A reaction sec 10.0 dt=0.005 graine 16 : complete
+[ 23/270] A reaction mouille 10.0 dt=0.005 graine 16 : complete
+[ 24/270] A reaction mouille 1.0 dt=0.005 graine 16 : complete
+[ 25/270] A reaction sec 1.0 dt=0.005 graine 17 : complete
+[ 26/270] A reaction mouille 1.0 dt=0.005 graine 17 : complete
+[ 27/270] A reaction sec 10.0 dt=0.005 graine 17 : complete
+[ 28/270] A reaction mouille 10.0 dt=0.005 graine 17 : complete
+[ 29/270] A reaction mouille 1.0 dt=0.005 graine 18 : complete
+[ 30/270] A reaction sec 10.0 dt=0.005 graine 18 : complete
+[ 31/270] A reaction sec 1.0 dt=0.005 graine 18 : complete
+[ 32/270] A reaction mouille 10.0 dt=0.005 graine 18 : complete
+[ 33/270] A reaction mouille 10.0 dt=0.005 graine 19 : complete
+[ 34/270] A reaction sec 1.0 dt=0.005 graine 19 : complete
+[ 35/270] A reaction mouille 1.0 dt=0.005 graine 19 : complete
+[ 36/270] A reaction sec 10.0 dt=0.005 graine 19 : complete
+[ 37/270] A reaction sec 1.0 dt=0.005 graine 20 : complete
+[ 38/270] A reaction sec 10.0 dt=0.005 graine 20 : complete
+[ 39/270] A reaction mouille 1.0 dt=0.005 graine 20 : complete
+[ 40/270] A reaction mouille 10.0 dt=0.005 graine 20 : complete
+[ 41/270] B sans mouille None dt=0.005 graine 11 : complete
+[ 42/270] B coordonne mouille None dt=0.005 graine 11 : complete
+[ 43/270] B local mouille None dt=0.005 graine 11 : complete
+[ 44/270] B sans mouille None dt=0.005 graine 12 : complete
+[ 45/270] B local mouille None dt=0.005 graine 12 : complete
+[ 46/270] B coordonne mouille None dt=0.005 graine 12 : complete
+[ 47/270] B local mouille None dt=0.005 graine 13 : complete
+[ 48/270] B sans mouille None dt=0.005 graine 13 : complete
+[ 49/270] B coordonne mouille None dt=0.005 graine 13 : complete
+[ 50/270] B local mouille None dt=0.005 graine 14 : complete
+[ 51/270] B sans mouille None dt=0.005 graine 14 : complete
+[ 52/270] B coordonne mouille None dt=0.005 graine 14 : complete
+[ 53/270] B sans mouille None dt=0.005 graine 15 : complete
+[ 54/270] B local mouille None dt=0.005 graine 15 : complete
+[ 55/270] B coordonne mouille None dt=0.005 graine 15 : complete
+[ 56/270] B sans mouille None dt=0.005 graine 16 : complete
+[ 57/270] B local mouille None dt=0.005 graine 16 : complete
+[ 58/270] B coordonne mouille None dt=0.005 graine 16 : complete
+[ 59/270] B sans mouille None dt=0.005 graine 17 : complete
+[ 60/270] B local mouille None dt=0.005 graine 17 : complete
+[ 61/270] B coordonne mouille None dt=0.005 graine 17 : complete
+[ 62/270] B sans mouille None dt=0.005 graine 18 : complete
+[ 63/270] B local mouille None dt=0.005 graine 18 : complete
+[ 64/270] B coordonne mouille None dt=0.005 graine 18 : complete
+[ 65/270] B local mouille None dt=0.005 graine 19 : complete
+[ 66/270] B sans mouille None dt=0.005 graine 19 : complete
+[ 67/270] B coordonne mouille None dt=0.005 graine 19 : complete
+[ 68/270] B local mouille None dt=0.005 graine 20 : complete
+[ 69/270] B sans mouille None dt=0.005 graine 20 : complete
+[ 70/270] B coordonne mouille None dt=0.005 graine 20 : complete
+[ 71/270] A reaction sec 1.0 dt=None graine 11 : complete
+[ 72/270] A reaction mouille 1.0 dt=None graine 11 : complete
+[ 73/270] A reaction sec 5.0 dt=None graine 11 : complete
+[ 74/270] A reaction mouille 5.0 dt=None graine 11 : complete
+[ 75/270] A reaction mouille 10.0 dt=None graine 11 : complete
+[ 76/270] A reaction sec 10.0 dt=None graine 11 : complete
+[ 77/270] A reaction mouille 20.0 dt=None graine 11 : complete
+[ 78/270] A reaction sec 20.0 dt=None graine 11 : complete
+[ 79/270] A reaction sec 1.0 dt=None graine 12 : complete
+[ 80/270] A reaction mouille 1.0 dt=None graine 12 : complete
+[ 81/270] A reaction sec 5.0 dt=None graine 12 : complete
+[ 82/270] A reaction mouille 5.0 dt=None graine 12 : complete
+[ 83/270] A reaction mouille 10.0 dt=None graine 12 : complete
+[ 84/270] A reaction sec 10.0 dt=None graine 12 : complete
+[ 85/270] A reaction mouille 20.0 dt=None graine 12 : complete
+[ 86/270] A reaction sec 20.0 dt=None graine 12 : complete
+[ 87/270] A reaction sec 1.0 dt=None graine 13 : complete
+[ 88/270] A reaction sec 5.0 dt=None graine 13 : complete
+[ 89/270] A reaction mouille 1.0 dt=None graine 13 : complete
+[ 90/270] A reaction mouille 5.0 dt=None graine 13 : complete
+[ 91/270] A reaction sec 10.0 dt=None graine 13 : complete
+[ 92/270] A reaction mouille 10.0 dt=None graine 13 : complete
+[ 93/270] A reaction sec 20.0 dt=None graine 13 : complete
+[ 94/270] A reaction mouille 20.0 dt=None graine 13 : complete
+[ 95/270] A reaction sec 1.0 dt=None graine 14 : complete
+[ 96/270] A reaction sec 5.0 dt=None graine 14 : complete
+[ 97/270] A reaction mouille 10.0 dt=None graine 14 : complete
+[ 98/270] A reaction mouille 5.0 dt=None graine 14 : complete
+[ 99/270] A reaction sec 10.0 dt=None graine 14 : complete
+[100/270] A reaction mouille 1.0 dt=None graine 14 : complete
+[101/270] A reaction sec 20.0 dt=None graine 14 : complete
+[102/270] A reaction sec 1.0 dt=None graine 15 : complete
+[103/270] A reaction mouille 20.0 dt=None graine 14 : complete
+[104/270] A reaction mouille 1.0 dt=None graine 15 : complete
+[105/270] A reaction sec 10.0 dt=None graine 15 : complete
+[106/270] A reaction sec 5.0 dt=None graine 15 : complete
+[107/270] A reaction mouille 10.0 dt=None graine 15 : complete
+[108/270] A reaction mouille 5.0 dt=None graine 15 : complete
+[109/270] A reaction sec 20.0 dt=None graine 15 : complete
+[110/270] A reaction mouille 20.0 dt=None graine 15 : complete
+[111/270] A reaction sec 1.0 dt=None graine 16 : complete
+[112/270] A reaction sec 5.0 dt=None graine 16 : complete
+[113/270] A reaction mouille 1.0 dt=None graine 16 : complete
+[114/270] A reaction mouille 5.0 dt=None graine 16 : complete
+[115/270] A reaction sec 10.0 dt=None graine 16 : complete
+[116/270] A reaction mouille 10.0 dt=None graine 16 : complete
+[117/270] A reaction sec 20.0 dt=None graine 16 : complete
+[118/270] A reaction mouille 20.0 dt=None graine 16 : complete
+[119/270] A reaction sec 1.0 dt=None graine 17 : complete
+[120/270] A reaction sec 5.0 dt=None graine 17 : complete
+[121/270] A reaction mouille 1.0 dt=None graine 17 : complete
+[122/270] A reaction sec 10.0 dt=None graine 17 : complete
+[123/270] A reaction mouille 5.0 dt=None graine 17 : complete
+[124/270] A reaction mouille 10.0 dt=None graine 17 : complete
+[125/270] A reaction mouille 1.0 dt=None graine 18 : complete
+[126/270] A reaction sec 1.0 dt=None graine 18 : complete
+[127/270] A reaction mouille 20.0 dt=None graine 17 : complete
+[128/270] A reaction sec 20.0 dt=None graine 17 : complete
+[129/270] A reaction sec 5.0 dt=None graine 18 : complete
+[130/270] A reaction mouille 5.0 dt=None graine 18 : complete
+[131/270] A reaction sec 10.0 dt=None graine 18 : complete
+[132/270] A reaction mouille 10.0 dt=None graine 18 : complete
+[133/270] A reaction mouille 5.0 dt=None graine 19 : complete
+[134/270] A reaction mouille 10.0 dt=None graine 19 : complete
+[135/270] A reaction sec 20.0 dt=None graine 18 : complete
+[136/270] A reaction mouille 20.0 dt=None graine 18 : complete
+[137/270] A reaction sec 1.0 dt=None graine 19 : complete
+[138/270] A reaction sec 5.0 dt=None graine 19 : complete
+[139/270] A reaction mouille 1.0 dt=None graine 19 : complete
+[140/270] A reaction sec 10.0 dt=None graine 19 : complete
+[141/270] A reaction sec 20.0 dt=None graine 19 : complete
+[142/270] A reaction sec 1.0 dt=None graine 20 : complete
+[143/270] A reaction mouille 20.0 dt=None graine 19 : complete
+[144/270] A reaction mouille 1.0 dt=None graine 20 : complete
+[145/270] A reaction mouille 5.0 dt=None graine 20 : complete
+[146/270] A reaction sec 5.0 dt=None graine 20 : complete
+[147/270] A reaction sec 10.0 dt=None graine 20 : complete
+[148/270] A reaction mouille 10.0 dt=None graine 20 : complete
+[149/270] B sans mouille None dt=None graine 1 : complete
+[150/270] B local mouille None dt=None graine 1 : complete
+[151/270] B coordonne mouille None dt=None graine 1 : complete
+[152/270] B local mouille None dt=None graine 2 : complete
+[153/270] A reaction mouille 20.0 dt=None graine 20 : complete
+[154/270] B sans mouille None dt=None graine 2 : complete
+[155/270] A reaction sec 20.0 dt=None graine 20 : complete
+[156/270] B coordonne mouille None dt=None graine 2 : complete
+[157/270] B sans mouille None dt=None graine 3 : complete
+[158/270] B local mouille None dt=None graine 3 : complete
+[159/270] B coordonne mouille None dt=None graine 3 : complete
+[160/270] B local mouille None dt=None graine 4 : complete
+[161/270] B coordonne mouille None dt=None graine 4 : complete
+[162/270] B sans mouille None dt=None graine 4 : complete
+[163/270] B local mouille None dt=None graine 5 : complete
+[164/270] B sans mouille None dt=None graine 5 : complete
+[165/270] B coordonne mouille None dt=None graine 5 : complete
+[166/270] B local mouille None dt=None graine 6 : complete
+[167/270] B sans mouille None dt=None graine 6 : complete
+[168/270] B coordonne mouille None dt=None graine 6 : complete
+[169/270] B local mouille None dt=None graine 7 : complete
+[170/270] B sans mouille None dt=None graine 7 : complete
+[171/270] B coordonne mouille None dt=None graine 7 : complete
+[172/270] B sans mouille None dt=None graine 8 : complete
+[173/270] B local mouille None dt=None graine 8 : complete
+[174/270] B local mouille None dt=None graine 9 : complete
+[175/270] B coordonne mouille None dt=None graine 8 : complete
+[176/270] B sans mouille None dt=None graine 9 : complete
+[177/270] B coordonne mouille None dt=None graine 9 : complete
+[178/270] B sans mouille None dt=None graine 10 : complete
+[179/270] B local mouille None dt=None graine 10 : complete
+[180/270] B coordonne mouille None dt=None graine 10 : complete
+[181/270] B sans mouille None dt=None graine 11 : complete
+[182/270] B local mouille None dt=None graine 11 : complete
+[183/270] B coordonne mouille None dt=None graine 11 : complete
+[184/270] B sans mouille None dt=None graine 12 : complete
+[185/270] B local mouille None dt=None graine 12 : complete
+[186/270] B coordonne mouille None dt=None graine 12 : complete
+[187/270] B local mouille None dt=None graine 13 : complete
+[188/270] B sans mouille None dt=None graine 13 : complete
+[189/270] B coordonne mouille None dt=None graine 13 : complete
+[190/270] B sans mouille None dt=None graine 14 : complete
+[191/270] B local mouille None dt=None graine 14 : complete
+[192/270] B local mouille None dt=None graine 15 : complete
+[193/270] B sans mouille None dt=None graine 15 : complete
+[194/270] B coordonne mouille None dt=None graine 14 : complete
+[195/270] B sans mouille None dt=None graine 16 : complete
+[196/270] B coordonne mouille None dt=None graine 15 : complete
+[197/270] B local mouille None dt=None graine 16 : complete
+[198/270] B coordonne mouille None dt=None graine 16 : complete
+[199/270] B sans mouille None dt=None graine 17 : complete
+[200/270] B coordonne mouille None dt=None graine 17 : complete
+[201/270] B local mouille None dt=None graine 17 : complete
+[202/270] B local mouille None dt=None graine 18 : complete
+[203/270] B sans mouille None dt=None graine 18 : complete
+[204/270] B coordonne mouille None dt=None graine 18 : complete
+[205/270] B sans mouille None dt=None graine 19 : complete
+[206/270] B local mouille None dt=None graine 19 : complete
+[207/270] B coordonne mouille None dt=None graine 19 : complete
+[208/270] B local mouille None dt=None graine 20 : complete
+[209/270] B sans mouille None dt=None graine 20 : complete
+[210/270] B coordonne mouille None dt=None graine 20 : complete
+[211/270] C sans mouille 0.8 dt=None graine 1 : complete
+[212/270] C sans sec 0.8 dt=None graine 1 : complete
+[213/270] C local mouille 0.8 dt=None graine 1 : complete
+[214/270] C local sec 0.8 dt=None graine 1 : complete
+[215/270] C coordonne mouille 0.8 dt=None graine 1 : complete
+[216/270] C coordonne sec 0.8 dt=None graine 1 : complete
+[217/270] C sans mouille 0.8 dt=None graine 2 : complete
+[218/270] C sans sec 0.8 dt=None graine 2 : complete
+[219/270] C local sec 0.8 dt=None graine 2 : complete
+[220/270] C local mouille 0.8 dt=None graine 2 : complete
+[221/270] C coordonne mouille 0.8 dt=None graine 2 : complete
+[222/270] C coordonne sec 0.8 dt=None graine 2 : complete
+[223/270] C sans mouille 0.8 dt=None graine 3 : complete
+[224/270] C sans sec 0.8 dt=None graine 3 : complete
+[225/270] C local sec 0.8 dt=None graine 3 : complete
+[226/270] C local mouille 0.8 dt=None graine 3 : complete
+[227/270] C coordonne sec 0.8 dt=None graine 3 : complete
+[228/270] C coordonne mouille 0.8 dt=None graine 3 : complete
+[229/270] C sans mouille 0.8 dt=None graine 4 : complete
+[230/270] C sans sec 0.8 dt=None graine 4 : complete
+[231/270] C local mouille 0.8 dt=None graine 4 : complete
+[232/270] C local sec 0.8 dt=None graine 4 : complete
+[233/270] C coordonne sec 0.8 dt=None graine 4 : complete
+[234/270] C coordonne mouille 0.8 dt=None graine 4 : complete
+[235/270] C sans sec 0.8 dt=None graine 5 : complete
+[236/270] C sans mouille 0.8 dt=None graine 5 : complete
+[237/270] C local mouille 0.8 dt=None graine 5 : complete
+[238/270] C local sec 0.8 dt=None graine 5 : complete
+[239/270] C coordonne mouille 0.8 dt=None graine 5 : complete
+[240/270] C coordonne sec 0.8 dt=None graine 5 : complete
+[241/270] C sans mouille 0.8 dt=None graine 6 : complete
+[242/270] C sans sec 0.8 dt=None graine 6 : complete
+[243/270] C local mouille 0.8 dt=None graine 6 : complete
+[244/270] C local sec 0.8 dt=None graine 6 : complete
+[245/270] C coordonne mouille 0.8 dt=None graine 6 : complete
+[246/270] C coordonne sec 0.8 dt=None graine 6 : complete
+[247/270] C sans mouille 0.8 dt=None graine 7 : complete
+[248/270] C sans sec 0.8 dt=None graine 7 : complete
+[249/270] C local mouille 0.8 dt=None graine 7 : complete
+[250/270] C local sec 0.8 dt=None graine 7 : complete
+[251/270] C coordonne sec 0.8 dt=None graine 7 : complete
+[252/270] C coordonne mouille 0.8 dt=None graine 7 : complete
+[253/270] C sans mouille 0.8 dt=None graine 8 : complete
+[254/270] C sans sec 0.8 dt=None graine 8 : complete
+[255/270] C local mouille 0.8 dt=None graine 8 : complete
+[256/270] C local sec 0.8 dt=None graine 8 : complete
+[257/270] C coordonne mouille 0.8 dt=None graine 8 : complete
+[258/270] C coordonne sec 0.8 dt=None graine 8 : complete
+[259/270] C sans mouille 0.8 dt=None graine 9 : complete
+[260/270] C sans sec 0.8 dt=None graine 9 : complete
+[261/270] C local mouille 0.8 dt=None graine 9 : complete
+[262/270] C local sec 0.8 dt=None graine 9 : complete
+[263/270] C coordonne mouille 0.8 dt=None graine 9 : complete
+[264/270] C coordonne sec 0.8 dt=None graine 9 : complete
+[265/270] C sans mouille 0.8 dt=None graine 10 : complete
+[266/270] C sans sec 0.8 dt=None graine 10 : complete
+[267/270] C local mouille 0.8 dt=None graine 10 : complete
+[268/270] C coordonne mouille 0.8 dt=None graine 10 : complete
+[269/270] C coordonne sec 0.8 dt=None graine 10 : complete
+[270/270] C local sec 0.8 dt=None graine 10 : complete
+
+Commit {'commit': '442a8a9de6f1223f60e95261d3480e5503bf1d01', 'modifications_locales': False, 'source': 'git'}, 8 processus, 714 s
+
+270 evacuations : 270 completes, 0 incompletes, 0 non convergees
+
+A. Departs echelonnes, graines 11 a 20 (Delta = mouille - sec)
+mediane | Delta t50 | Delta t90 | Delta t100 | Delta t90 > 0
+1 s | +6.76 ± 1.09 | +13.03 ± 1.60 | +14.02 ± 1.57 | 10/10
+5 s | +4.37 ± 4.18 | +9.38 ± 8.23 | +10.35 ± 8.28 | 9/10
+10 s | +3.19 ± 4.12 | +8.29 ± 7.71 | +7.35 ± 7.90 | 9/10
+20 s | +2.41 ± 3.55 | +6.34 ± 6.88 | +2.08 ± 3.55 | 8/10
+1 s (dt/2) | +6.60 ± 1.24 | +13.14 ± 1.43 | +14.00 ± 1.49 | 10/10
+10 s (dt/2) | +3.02 ± 3.85 | +8.12 ± 7.62 | +7.16 ± 7.67 | 9/10
+d = Delta t90(10 s) - Delta t90(1 s) = -4.74 ± 7.70 s, a dt/2 -5.02 ± 7.36 s
+  critere 1 : 8/10 dans le sens attendu (p = 0.109) : ne passe pas
+  critere 2 : |moy d| = 4.74 s contre effet du pas 0.28 s
+  => attenuation NON CONFIRMEE sur 11 a 20
+  detail par graine : -5.8 -5.1 -1.6 -4.3 -6.9 -1.7 -0.1 +1.9 -25.0 +1.1
+  (decrit) Delta t90(5 s) - Delta t90(1 s) = -3.65 ± 8.35 s, 9/10 en baisse
+  (decrit) Delta t90(20 s) - Delta t90(1 s) = -6.69 ± 7.28 s, 10/10 en baisse
+
+B. Choix du site, reference actuelle, mouillee (Delta = variante - sans)
+sans | graines 1 a 10 | t100 +52.03 ± 1.92 s | echelles 23.6 %
+sans | graines 11 a 20 | t100 +52.45 ± 1.79 s | echelles 21.4 %
+local | graines 1 a 10 | t100 +50.90 ± 1.56 s | echelles 6.0 %
+local | graines 11 a 20 | t100 +51.53 ± 1.80 s | echelles 5.4 %
+coordonne | graines 1 a 10 | t100 +49.61 ± 1.22 s | echelles 4.7 %
+coordonne | graines 11 a 20 | t100 +49.94 ± 1.08 s | echelles 4.3 %
+local - sans | graines 1 a 10 | Delta t100 -1.13 ± 1.20 s ; 9/10 dans le sens attendu (p = 0.021) : passe
+    Delta t50 -0.09 ± 0.44 s, 4/10 en baisse
+local - sans | graines 11 a 20 | Delta t100 -0.92 ± 1.36 s ; 8/10 dans le sens attendu (p = 0.109) : ne passe pas ; effet du pas 0.11 s => NON CONFIRME
+    Delta t50 -0.24 ± 0.48 s, 8/10 en baisse
+coordonne - sans | graines 1 a 10 | Delta t100 -2.42 ± 1.85 s ; 10/10 dans le sens attendu (p = 0.002) : passe
+    Delta t50 -0.12 ± 0.25 s, 7/10 en baisse
+coordonne - sans | graines 11 a 20 | Delta t100 -2.51 ± 2.04 s ; 9/10 dans le sens attendu (p = 0.021) : passe ; effet du pas 0.10 s => CONFIRME
+    Delta t50 -0.27 ± 0.79 s, 5/10 en baisse
+
+C. Hypothese tampon, porte de 0,8 m, graines 1 a 10 (exploratoire)
+sans | mouille | J_s +2.233 ± 0.018 pers/(m.s) | t100 +71.05 ± 0.70 s
+sans | sec | J_s +2.239 ± 0.019 pers/(m.s) | t100 +70.57 ± 0.79 s
+local | mouille | J_s +2.243 ± 0.029 pers/(m.s) | t100 +70.80 ± 0.77 s
+local | sec | J_s +2.255 ± 0.027 pers/(m.s) | t100 +70.17 ± 0.93 s
+coordonne | mouille | J_s +2.256 ± 0.021 pers/(m.s) | t100 +70.47 ± 0.67 s
+coordonne | sec | J_s +2.257 ± 0.018 pers/(m.s) | t100 +70.11 ± 0.66 s
+Delta J_s (local - sans), mouille : +0.010 ± 0.023 ; 8/10 dans le sens attendu (p = 0.109) : ne passe pas
+Delta J_s (local - sans), sec : +0.016 ± 0.021 ; 8/10 dans le sens attendu (p = 0.109) : ne passe pas
+Interaction (local) : -0.006 ± 0.026 ; 5/10 dans le sens attendu (p = 1.000) : ne passe pas
+Delta J_s (coordonne - sans), mouille : +0.023 ± 0.026 ; 8/10 dans le sens attendu (p = 0.109) : ne passe pas
+Delta J_s (coordonne - sans), sec : +0.018 ± 0.025 ; 7/10 dans le sens attendu (p = 0.344) : ne passe pas
+Interaction (coordonne) : +0.005 ± 0.026 ; 5/10 dans le sens attendu (p = 1.000) : ne passe pas
+Delta J_s (mouille - sec), sans : -0.006 ± 0.019 ; 6/10 dans le sens attendu (p = 0.754) : ne passe pas
+Delta J_s (mouille - sec), local : -0.011 ± 0.023 ; 6/10 dans le sens attendu (p = 0.754) : ne passe pas
+Delta J_s (mouille - sec), coordonne : -0.001 ± 0.025 ; 4/10 dans le sens attendu (p = 0.754) : ne passe pas

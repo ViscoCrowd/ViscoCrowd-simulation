@@ -1,0 +1,13 @@
+N= 19 tau=0.2 graine=1 v sans=1.294791 v avec=1.294791 dv=+0.00e+00 identique=True
+N= 19 tau=0.2 graine=2 v sans=1.321953 v avec=1.321953 dv=+0.00e+00 identique=True
+N= 19 tau=0.5 graine=1 v sans=1.225778 v avec=1.225778 dv=+0.00e+00 identique=True
+N= 19 tau=0.5 graine=2 v sans=1.206087 v avec=1.206087 dv=+0.00e+00 identique=True
+N=113 tau=0.2 graine=1 v sans=1.161097 v avec=1.161097 dv=+0.00e+00 identique=True
+N=113 tau=0.2 graine=2 v sans=1.173040 v avec=1.168911 dv=-4.13e-03 identique=False
+N=113 tau=0.5 graine=1 v sans=0.984945 v avec=0.984945 dv=+0.00e+00 identique=True
+N=113 tau=0.5 graine=2 v sans=0.981286 v avec=0.981286 dv=+0.00e+00 identique=True
+N=226 tau=0.2 graine=1 v sans=0.842248 v avec=0.842248 dv=+0.00e+00 identique=True
+N=226 tau=0.2 graine=2 v sans=0.830342 v avec=0.830342 dv=+0.00e+00 identique=True
+N=226 tau=0.5 graine=1 v sans=0.475562 v avec=0.475562 dv=+0.00e+00 identique=True
+N=226 tau=0.5 graine=2 v sans=0.489563 v avec=0.489563 dv=+0.00e+00 identique=True
+duree 784 s
