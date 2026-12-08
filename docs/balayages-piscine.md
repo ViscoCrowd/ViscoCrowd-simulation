@@ -821,6 +821,25 @@ se lit ni sur t100 (dernier baigneur seul) ni vraiment sur t90 (trop dispersée)
 faire une conclusion du rapport : valider l'option en groupe, puis confirmer sur les
 graines 11 à 20.
 
+## Confirmation sur les graines 11 à 20 et mesure directe du tampon (8 décembre 2026, #192)
+
+Questions et critères écrits avant le calcul (commit `442a8a9`) ; 270 évacuations, toutes
+complètes, aucune projection non convergée. Détail :
+[`mesures/confirmation-192-2026-12-08/`](mesures/confirmation-192-2026-12-08/README.md).
+
+- **Départs échelonnés (#187) : atténuation non confirmée.** Sur les graines 11 à 20, Δt90
+  baisse de 4,74 ± 7,70 s entre 1 et 10 s de médiane, sur 8 graines sur 10 (p = 0,11) : une de
+  trop au critère 1. L'effet du pas est négligeable (0,28 s). Le sens est le même que sur 1 à 10,
+  et l'effet inertiel lui-même est retrouvé (+13,0 s sur Δt90 à 1 s de médiane).
+- **Choix du site (#188), sur la référence avec frottement.** Le maître-nageur raccourcit
+  l'évacuation de 2,51 ± 2,04 s (9/10, effet du pas 0,10 s) : **confirmé**, mais sans source,
+  c'est une illustration. Le choix local (−0,92 ± 1,36 s, 8/10) n'est pas confirmé. Les deux
+  font passer les sorties par les échelles de 22 % à 5 % environ.
+- **Hypothèse tampon (#202, point 2), première mesure.** À porte saturée (0,8 m), répartir
+  l'extraction ne change pas le débit de la porte : Δ J_s de +0,010 à +0,023 pers/(m·s) (1 % au
+  plus), 7 ou 8 graines sur 10, et aucune interaction avec le mouillé (5/10). La porte écoule une
+  seule file (§ 6.4) : la répartition en amont n'y change rien tant qu'elle reste saturée.
+
 ## Portée et limites
 
 Ce que ces balayages permettent d'écrire : **dans notre modèle, et dans la piscine de
