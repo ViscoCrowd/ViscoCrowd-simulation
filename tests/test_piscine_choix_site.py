@@ -46,3 +46,30 @@ def test_choix_et_navigation_ensemble():
     )
     assert np.all(np.isfinite(r.sorties))
     assert r.violation_paroi_max() <= 1e-14
+
+
+def test_choix_et_profondeur_de_reference_identique_au_bit_pres():
+    """#202 : a 0,7 m partout, le cout par la profondeur redonne le choix sans profondeur."""
+    a = simuler_piscine(parametres_reduits(n_agents=30, duree=20.0, choix_site=LOCAL))
+    b = simuler_piscine(
+        parametres_reduits(
+            n_agents=30, duree=20.0, choix_site=LOCAL, profondeur={"gauche": 0.7, "droite": 0.7}
+        )
+    )
+    np.testing.assert_array_equal(a.x, b.x)
+    np.testing.assert_array_equal(a.franchissements, b.franchissements)
+
+
+@pytest.mark.parametrize("mode", ["local", "coordonne"])
+def test_choix_et_profondeur_variable_evacuation_complete(mode):
+    """#202 : le cout du choix suit la profondeur, l'evacuation reste complete et admissible."""
+    r = simuler_piscine(
+        parametres_reduits(
+            n_agents=30,
+            duree=120.0,
+            choix_site=LOCAL | {"mode": mode},
+            profondeur={"gauche": 0.3, "droite": 1.0},
+        )
+    )
+    assert np.all(np.isfinite(r.sorties))
+    assert r.violation_paroi_max() <= 1e-14
