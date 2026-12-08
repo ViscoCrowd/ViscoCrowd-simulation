@@ -731,6 +731,29 @@ t100 en s, moyenne ± écart-type sur les évacuations terminées :
   Les deux colonnes ne comparent donc pas les mêmes graines.
 - La carte des forces de contact (#164) montre où se forment ces arches.
 
+## *Faster-is-slower* sur dix graines (8 décembre 2026, #191)
+
+Relance du balayage précédent sur les **graines 1 à 10**, sur la référence actuelle (avec le
+frottement de marche de #214), mêmes réglages : porte de 0,8 m, 150 baigneurs, dt = 0,005 s,
+panique 1 à 3, avec et sans régulation, mouillé et témoin sec appariés. Question et critères
+écrits avant le calcul (commit `22d9ff0`) ; 200 évacuations, 3 incomplètes (sans régulation,
+panique 1), aucune projection non convergée. Détail et tableaux :
+[`mesures/faster-is-slower-2026-12-08/`](mesures/faster-is-slower-2026-12-08/README.md).
+
+- **Pas de *faster-is-slower* détecté.** Entre les paniques 2,5 et 3, t100 monte sur 7/10
+  (mouillé) et 6/10 (sec) graines sans régulation, médianes +1,0 et +1,4 s : le critère 1 du § 3
+  n'est pas atteint. Sans régulation, t100 atteint un plancher vers 51 s à panique 2 et reste
+  plat ensuite (52 à 54 s en médiane). La remontée de cinq graines du 17 novembre ne se confirme
+  pas.
+- **Bouchages à panique 1 : sec 2/10, mouillé 1/10.** Même sens qu'en novembre, mais trois
+  paires discordantes seulement : on ne peut pas conclure.
+- **Nouveau, exploratoire : avec la régulation, le mouillé coûte à forte panique.** Δt100
+  mouillé − sec vaut +4,6 ± 5,2 s (9/10) à panique 2,5 et +6,5 ± 5,2 s (10/10) à panique 3, sur
+  la seule bande de 3 m. À 4 m/s de vitesse souhaitée, une relance demande 8 m/s², six fois
+  l'adhérence du mouillé depuis #214 (1,34 m/s²). À confirmer sur les graines 11 à 20.
+
+Ces résultats remplacent la lecture du 17 novembre pour les points 2 et 3 ci-dessus.
+
 ## Départs échelonnés : l'effet inertiel a besoin d'une file (18 novembre 2026)
 
 **Question, posée avant le calcul.** Si l'hypothèse tampon tient, étaler les départs
