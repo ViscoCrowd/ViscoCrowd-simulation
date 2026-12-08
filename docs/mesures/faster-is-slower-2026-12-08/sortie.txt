@@ -1,0 +1,281 @@
+[  1/200] sans mouille panique 3 graine 3 : complete, 126 s
+[  2/200] sans mouille panique 3 graine 2 : complete, 139 s
+[  3/200] sans mouille panique 3 graine 1 : complete, 166 s
+[  4/200] sans mouille panique 1 graine 3 : complete, 200 s
+[  5/200] sans mouille panique 1 graine 2 : complete, 261 s
+[  6/200] sans mouille panique 3 graine 4 : complete, 179 s
+[  7/200] sans mouille panique 3 graine 5 : complete, 153 s
+[  8/200] sans mouille panique 1 graine 4 : complete, 370 s
+[  9/200] sans mouille panique 1 graine 1 : complete, 371 s
+[ 10/200] sans mouille panique 1 graine 6 : complete, 217 s
+[ 11/200] sans mouille panique 1 graine 5 : complete, 287 s
+[ 12/200] sans mouille panique 3 graine 6 : complete, 171 s
+[ 13/200] sans mouille panique 3 graine 8 : complete, 155 s
+[ 14/200] sans mouille panique 3 graine 7 : complete, 224 s
+[ 15/200] sans mouille panique 1 graine 7 : complete, 270 s
+[ 16/200] sans mouille panique 1 graine 8 : complete, 235 s
+[ 17/200] sans mouille panique 3 graine 9 : complete, 179 s
+[ 18/200] sans mouille panique 1 graine 9 : complete, 227 s
+[ 19/200] sans mouille panique 3 graine 10 : complete, 144 s
+[ 20/200] sans sec panique 3 graine 1 : complete, 195 s
+[ 21/200] sans sec panique 3 graine 2 : complete, 225 s
+[ 22/200] sans sec panique 3 graine 3 : complete, 164 s
+[ 23/200] sans sec panique 1 graine 2 : complete, 409 s
+[ 24/200] sans sec panique 1 graine 3 : complete, 386 s
+[ 25/200] sans sec panique 3 graine 4 : complete, 324 s
+[ 26/200] sans sec panique 1 graine 4 : complete, 391 s
+[ 27/200] sans sec panique 1 graine 5 : complete, 337 s
+[ 28/200] sans sec panique 3 graine 5 : complete, 185 s
+[ 29/200] sans sec panique 1 graine 6 : complete, 253 s
+[ 30/200] sans sec panique 3 graine 6 : complete, 220 s
+[ 31/200] sans sec panique 3 graine 7 : complete, 265 s
+[ 32/200] sans sec panique 3 graine 8 : complete, 192 s
+[ 33/200] sans mouille panique 1 graine 10 : incomplete, 1058 s
+[ 34/200] sans sec panique 1 graine 8 : complete, 322 s
+[ 35/200] sans sec panique 1 graine 1 : incomplete, 999 s
+[ 36/200] sans sec panique 3 graine 10 : complete, 153 s
+[ 37/200] sans sec panique 3 graine 9 : complete, 209 s
+[ 38/200] sans sec panique 1 graine 9 : complete, 317 s
+[ 39/200] sans mouille panique 2.5 graine 1 : complete, 190 s
+[ 40/200] sans mouille panique 1.5 graine 1 : complete, 299 s
+[ 41/200] sans mouille panique 2.5 graine 2 : complete, 195 s
+[ 42/200] sans mouille panique 1.5 graine 2 : complete, 218 s
+[ 43/200] sans mouille panique 2.5 graine 3 : complete, 172 s
+[ 44/200] sans sec panique 1 graine 10 : complete, 430 s
+[ 45/200] sans mouille panique 1.5 graine 3 : complete, 263 s
+[ 46/200] sans mouille panique 2.5 graine 4 : complete, 202 s
+[ 47/200] sans mouille panique 1.5 graine 5 : complete, 268 s
+[ 48/200] sans mouille panique 1.5 graine 6 : complete, 253 s
+[ 49/200] sans mouille panique 2.5 graine 6 : complete, 218 s
+[ 50/200] sans mouille panique 2.5 graine 5 : complete, 281 s
+[ 51/200] sans mouille panique 1.5 graine 4 : complete, 366 s
+[ 52/200] sans mouille panique 1.5 graine 7 : complete, 277 s
+[ 53/200] sans mouille panique 2.5 graine 8 : complete, 167 s
+[ 54/200] sans sec panique 1 graine 7 : incomplete, 1197 s
+[ 55/200] sans mouille panique 2.5 graine 9 : complete, 192 s
+[ 56/200] sans mouille panique 1.5 graine 9 : complete, 212 s
+[ 57/200] sans mouille panique 1.5 graine 8 : complete, 273 s
+[ 58/200] sans mouille panique 2.5 graine 7 : complete, 335 s
+[ 59/200] sans mouille panique 1.5 graine 10 : complete, 153 s
+[ 60/200] sans mouille panique 2.5 graine 10 : complete, 193 s
+[ 61/200] sans sec panique 2.5 graine 2 : complete, 174 s
+[ 62/200] sans sec panique 2.5 graine 1 : complete, 230 s
+[ 63/200] sans sec panique 2.5 graine 3 : complete, 155 s
+[ 64/200] sans sec panique 1.5 graine 2 : complete, 230 s
+[ 65/200] sans sec panique 1.5 graine 1 : complete, 308 s
+[ 66/200] sans sec panique 1.5 graine 3 : complete, 214 s
+[ 67/200] sans sec panique 2.5 graine 4 : complete, 176 s
+[ 68/200] sans sec panique 2.5 graine 6 : complete, 149 s
+[ 69/200] sans sec panique 2.5 graine 5 : complete, 190 s
+[ 70/200] sans sec panique 1.5 graine 5 : complete, 217 s
+[ 71/200] sans sec panique 1.5 graine 6 : complete, 221 s
+[ 72/200] sans sec panique 1.5 graine 4 : complete, 340 s
+[ 73/200] sans sec panique 1.5 graine 7 : complete, 245 s
+[ 74/200] sans sec panique 2.5 graine 8 : complete, 141 s
+[ 75/200] sans sec panique 2.5 graine 7 : complete, 196 s
+[ 76/200] sans sec panique 1.5 graine 8 : complete, 187 s
+[ 77/200] sans sec panique 2.5 graine 9 : complete, 170 s
+[ 78/200] sans sec panique 1.5 graine 9 : complete, 198 s
+[ 79/200] sans sec panique 1.5 graine 10 : complete, 171 s
+[ 80/200] sans mouille panique 2 graine 1 : complete, 144 s
+[ 81/200] sans sec panique 2.5 graine 10 : complete, 188 s
+[ 82/200] sans mouille panique 2 graine 3 : complete, 151 s
+[ 83/200] sans mouille panique 2 graine 2 : complete, 192 s
+[ 84/200] sans mouille panique 2 graine 4 : complete, 184 s
+[ 85/200] sans mouille panique 2 graine 6 : complete, 182 s
+[ 86/200] sans mouille panique 2 graine 5 : complete, 203 s
+[ 87/200] sans mouille panique 2 graine 7 : complete, 172 s
+[ 88/200] sans mouille panique 2 graine 8 : complete, 202 s
+[ 89/200] sans mouille panique 2 graine 9 : complete, 170 s
+[ 90/200] sans sec panique 2 graine 1 : complete, 141 s
+[ 91/200] sans mouille panique 2 graine 10 : complete, 187 s
+[ 92/200] sans sec panique 2 graine 3 : complete, 162 s
+[ 93/200] sans sec panique 2 graine 2 : complete, 176 s
+[ 94/200] sans sec panique 2 graine 4 : complete, 147 s
+[ 95/200] sans sec panique 2 graine 5 : complete, 151 s
+[ 96/200] avec mouille panique 1 graine 1 : complete, 57 s
+[ 97/200] sans sec panique 2 graine 6 : complete, 168 s
+[ 98/200] sans sec panique 2 graine 10 : complete, 104 s
+[ 99/200] avec mouille panique 3 graine 1 : complete, 41 s
+[100/200] sans sec panique 2 graine 9 : complete, 129 s
+[101/200] avec mouille panique 1 graine 2 : complete, 55 s
+[102/200] avec mouille panique 3 graine 2 : complete, 43 s
+[103/200] sans sec panique 2 graine 7 : complete, 197 s
+[104/200] avec mouille panique 3 graine 3 : complete, 51 s
+[105/200] avec mouille panique 1 graine 3 : complete, 59 s
+[106/200] sans sec panique 2 graine 8 : complete, 211 s
+[107/200] avec mouille panique 1 graine 4 : complete, 58 s
+[108/200] avec mouille panique 3 graine 4 : complete, 45 s
+[109/200] avec mouille panique 3 graine 5 : complete, 52 s
+[110/200] avec mouille panique 1 graine 5 : complete, 58 s
+[111/200] avec mouille panique 3 graine 6 : complete, 42 s
+[112/200] avec mouille panique 1 graine 6 : complete, 55 s
+[113/200] avec mouille panique 3 graine 7 : complete, 46 s
+[114/200] avec mouille panique 1 graine 7 : complete, 57 s
+[115/200] avec mouille panique 3 graine 8 : complete, 41 s
+[116/200] avec mouille panique 1 graine 8 : complete, 56 s
+[117/200] avec mouille panique 3 graine 9 : complete, 42 s
+[118/200] avec mouille panique 1 graine 9 : complete, 59 s
+[119/200] avec mouille panique 1 graine 10 : complete, 54 s
+[120/200] avec mouille panique 3 graine 10 : complete, 45 s
+[121/200] avec sec panique 3 graine 1 : complete, 38 s
+[122/200] avec sec panique 1 graine 1 : complete, 55 s
+[123/200] avec sec panique 3 graine 2 : complete, 37 s
+[124/200] avec sec panique 1 graine 2 : complete, 54 s
+[125/200] avec sec panique 1 graine 3 : complete, 56 s
+[126/200] avec sec panique 3 graine 4 : complete, 42 s
+[127/200] avec sec panique 3 graine 3 : complete, 53 s
+[128/200] avec sec panique 1 graine 4 : complete, 54 s
+[129/200] avec sec panique 3 graine 5 : complete, 52 s
+[130/200] avec sec panique 1 graine 5 : complete, 56 s
+[131/200] avec sec panique 1 graine 6 : complete, 53 s
+[132/200] avec sec panique 3 graine 6 : complete, 39 s
+[133/200] avec sec panique 3 graine 7 : complete, 43 s
+[134/200] avec sec panique 1 graine 7 : complete, 54 s
+[135/200] avec sec panique 1 graine 8 : complete, 54 s
+[136/200] avec sec panique 3 graine 9 : complete, 38 s
+[137/200] avec sec panique 3 graine 8 : complete, 54 s
+[138/200] avec sec panique 1 graine 9 : complete, 56 s
+[139/200] avec sec panique 1 graine 10 : complete, 54 s
+[140/200] avec sec panique 3 graine 10 : complete, 49 s
+[141/200] avec mouille panique 1.5 graine 1 : complete, 46 s
+[142/200] avec mouille panique 2.5 graine 1 : complete, 41 s
+[143/200] avec mouille panique 1.5 graine 2 : complete, 47 s
+[144/200] avec mouille panique 2.5 graine 2 : complete, 41 s
+[145/200] avec mouille panique 1.5 graine 3 : complete, 48 s
+[146/200] avec mouille panique 2.5 graine 3 : complete, 42 s
+[147/200] avec mouille panique 2.5 graine 4 : complete, 41 s
+[148/200] avec mouille panique 1.5 graine 4 : complete, 48 s
+[149/200] avec mouille panique 1.5 graine 5 : complete, 50 s
+[150/200] avec mouille panique 2.5 graine 5 : complete, 41 s
+[151/200] avec mouille panique 1.5 graine 6 : complete, 47 s
+[152/200] avec mouille panique 2.5 graine 6 : complete, 41 s
+[153/200] avec mouille panique 1.5 graine 7 : complete, 49 s
+[154/200] avec mouille panique 2.5 graine 7 : complete, 44 s
+[155/200] avec mouille panique 1.5 graine 8 : complete, 52 s
+[156/200] avec mouille panique 2.5 graine 8 : complete, 46 s
+[157/200] avec mouille panique 1.5 graine 9 : complete, 54 s
+[158/200] avec mouille panique 2.5 graine 9 : complete, 44 s
+[159/200] avec mouille panique 1.5 graine 10 : complete, 55 s
+[160/200] avec mouille panique 2.5 graine 10 : complete, 47 s
+[161/200] avec sec panique 1.5 graine 1 : complete, 54 s
+[162/200] avec sec panique 2.5 graine 1 : complete, 46 s
+[163/200] avec sec panique 2.5 graine 2 : complete, 44 s
+[164/200] avec sec panique 1.5 graine 2 : complete, 53 s
+[165/200] avec sec panique 1.5 graine 3 : complete, 53 s
+[166/200] avec sec panique 2.5 graine 3 : complete, 45 s
+[167/200] avec sec panique 1.5 graine 4 : complete, 53 s
+[168/200] avec sec panique 2.5 graine 4 : complete, 46 s
+[169/200] avec sec panique 1.5 graine 5 : complete, 52 s
+[170/200] avec sec panique 2.5 graine 5 : complete, 44 s
+[171/200] avec sec panique 1.5 graine 6 : complete, 50 s
+[172/200] avec sec panique 2.5 graine 6 : complete, 46 s
+[173/200] avec sec panique 1.5 graine 7 : complete, 50 s
+[174/200] avec sec panique 2.5 graine 7 : complete, 43 s
+[175/200] avec sec panique 1.5 graine 8 : complete, 50 s
+[176/200] avec sec panique 2.5 graine 9 : complete, 37 s
+[177/200] avec sec panique 2.5 graine 8 : complete, 45 s
+[178/200] avec sec panique 1.5 graine 9 : complete, 51 s
+[179/200] avec sec panique 1.5 graine 10 : complete, 48 s
+[180/200] avec sec panique 2.5 graine 10 : complete, 42 s
+[181/200] avec mouille panique 2 graine 1 : complete, 41 s
+[182/200] avec mouille panique 2 graine 2 : complete, 45 s
+[183/200] avec mouille panique 2 graine 3 : complete, 42 s
+[184/200] avec mouille panique 2 graine 4 : complete, 44 s
+[185/200] avec mouille panique 2 graine 5 : complete, 43 s
+[186/200] avec mouille panique 2 graine 6 : complete, 43 s
+[187/200] avec mouille panique 2 graine 7 : complete, 41 s
+[188/200] avec mouille panique 2 graine 8 : complete, 43 s
+[189/200] avec mouille panique 2 graine 9 : complete, 42 s
+[190/200] avec mouille panique 2 graine 10 : complete, 41 s
+[191/200] avec sec panique 2 graine 1 : complete, 40 s
+[192/200] avec sec panique 2 graine 2 : complete, 43 s
+[193/200] avec sec panique 2 graine 3 : complete, 43 s
+[194/200] avec sec panique 2 graine 4 : complete, 43 s
+[195/200] avec sec panique 2 graine 5 : complete, 43 s
+[196/200] avec sec panique 2 graine 6 : complete, 40 s
+[197/200] avec sec panique 2 graine 7 : complete, 37 s
+[198/200] avec sec panique 2 graine 8 : complete, 38 s
+[199/200] avec sec panique 2 graine 9 : complete, 34 s
+[200/200] avec sec panique 2 graine 10 : complete, 31 s
+
+Commit {'commit': '22d9ff040917b816a4ea78a4964a2137801551a3', 'modifications_locales': False, 'source': 'git'}, 7 processus, 4186 s
+
+1. Evacuations : statut, et t100 en s (mediane | moyenne ± ecart (n completes))
+serie | sol | panique | completes | incompletes | non conv. | non sortis | t100
+avec | mouille | 1 | 10 | 0 | 0 | 0 | 124.04 | 124.06 ±  1.23 (10)
+avec | mouille | 1.5 | 10 | 0 | 0 | 0 |  98.99 |  98.73 ±  1.33 (10)
+avec | mouille | 2 | 10 | 0 | 0 | 0 |  81.48 |  81.90 ±  2.09 (10)
+avec | mouille | 2.5 | 10 | 0 | 0 | 0 |  74.33 |  75.75 ±  5.16 (10)
+avec | mouille | 3 | 10 | 0 | 0 | 0 |  78.77 |  79.16 ±  5.94 (10)
+avec | sec | 1 | 10 | 0 | 0 | 0 | 124.23 | 124.09 ±  1.29 (10)
+avec | sec | 1.5 | 10 | 0 | 0 | 0 |  98.01 |  98.01 ±  1.50 (10)
+avec | sec | 2 | 10 | 0 | 0 | 0 |  80.44 |  80.88 ±  2.32 (10)
+avec | sec | 2.5 | 10 | 0 | 0 | 0 |  71.32 |  71.17 ±  2.45 (10)
+avec | sec | 3 | 10 | 0 | 0 | 0 |  71.01 |  72.64 ±  6.97 (10)
+sans | mouille | 1 | 9 | 1 | 0 | 46 |  73.90 |  75.38 ±  7.82 (9)
+sans | mouille | 1.5 | 10 | 0 | 0 | 0 |  54.35 |  53.97 ±  4.09 (10)
+sans | mouille | 2 | 10 | 0 | 0 | 0 |  51.06 |  50.78 ±  3.04 (10)
+sans | mouille | 2.5 | 10 | 0 | 0 | 0 |  52.18 |  53.84 ±  7.62 (10)
+sans | mouille | 3 | 10 | 0 | 0 | 0 |  53.61 |  53.40 ±  4.18 (10)
+sans | sec | 1 | 8 | 2 | 0 | 89 |  79.70 |  80.42 ±  6.26 (8)
+sans | sec | 1.5 | 10 | 0 | 0 | 0 |  54.62 |  55.07 ±  3.84 (10)
+sans | sec | 2 | 10 | 0 | 0 | 0 |  51.06 |  50.38 ±  2.48 (10)
+sans | sec | 2.5 | 10 | 0 | 0 | 0 |  51.95 |  51.64 ±  4.22 (10)
+sans | sec | 3 | 10 | 0 | 0 | 0 |  52.15 |  54.83 ±  8.04 (10)
+
+2. Q1, faster-is-slower : d = t(3) - t(2,5), apparie graine par graine
+avec | mouille | t100 : hausse sur 8/10 (p = 0.109) : ne passe pas le critere 1 ; mediane +3.44 s sur 10 ; [+4.8 +5.9 -0.1 +2.4 +7.9 +4.3 +2.6 +1.0 +7.2 -1.8]
+avec | mouille | t90 : aucun sens sur 5/10 (p = 1.000) : ne passe pas le critere 1 ; mediane -0.03 s sur 10 ; [-2.2 -1.7 +2.0 +0.9 +2.9 -6.0 +2.9 -6.6 +9.0 -1.0]
+avec | sec | t100 : aucun sens sur 5/10 (p = 1.000) : ne passe pas le critere 1 ; mediane -0.58 s sur 10 ; [-4.9 -3.8 -1.7 +5.7 -1.7 -2.2 +17.1 +0.9 +4.7 +0.5]
+avec | sec | t90 : aucun sens sur 5/10 (p = 1.000) : ne passe pas le critere 1 ; mediane -0.05 s sur 10 ; [-7.0 -10.6 +0.1 -2.3 +0.3 -12.8 +5.6 +1.4 +6.3 -0.2]
+sans | mouille | t100 : hausse sur 7/10 (p = 0.344) : ne passe pas le critere 1 ; mediane +1.04 s sur 10 ; [+4.4 -2.6 +0.5 +2.3 -3.6 +0.1 -12.8 +1.5 +4.2 +1.5]
+sans | mouille | t90 : aucun sens sur 5/10 (p = 1.000) : ne passe pas le critere 1 ; mediane -0.16 s sur 10 ; [+4.4 -2.2 +0.1 +0.9 -6.6 +2.3 -3.4 -0.5 +1.4 -2.2]
+sans | sec | t100 : hausse sur 6/10 (p = 0.754) : ne passe pas le critere 1 ; mediane +1.44 s sur 10 ; [-7.7 -1.2 -0.3 +18.3 -1.2 +7.4 +9.4 +4.3 +1.8 +1.1]
+sans | sec | t90 : hausse sur 7/10 (p = 0.344) : ne passe pas le critere 1 ; mediane +1.28 s sur 10 ; [-7.3 +0.8 +0.7 +12.5 -2.5 +3.3 +6.8 +2.1 +1.8 -6.8]
+
+3. Q2, bouchages : incompletes sec / mouille, et paires discordantes
+avec | panique 1 : sec 0/10, mouille 0/10 ; discordantes : sec seul 0, mouille seul 0 ; n < 8 : pas de conclusion
+avec | panique 1.5 : sec 0/10, mouille 0/10 ; discordantes : sec seul 0, mouille seul 0 ; n < 8 : pas de conclusion
+avec | panique 2 : sec 0/10, mouille 0/10 ; discordantes : sec seul 0, mouille seul 0 ; n < 8 : pas de conclusion
+avec | panique 2.5 : sec 0/10, mouille 0/10 ; discordantes : sec seul 0, mouille seul 0 ; n < 8 : pas de conclusion
+avec | panique 3 : sec 0/10, mouille 0/10 ; discordantes : sec seul 0, mouille seul 0 ; n < 8 : pas de conclusion
+sans | panique 1 : sec 2/10, mouille 1/10 ; discordantes : sec seul 2, mouille seul 1 ; n < 8 : pas de conclusion
+sans | panique 1.5 : sec 0/10, mouille 0/10 ; discordantes : sec seul 0, mouille seul 0 ; n < 8 : pas de conclusion
+sans | panique 2 : sec 0/10, mouille 0/10 ; discordantes : sec seul 0, mouille seul 0 ; n < 8 : pas de conclusion
+sans | panique 2.5 : sec 0/10, mouille 0/10 ; discordantes : sec seul 0, mouille seul 0 ; n < 8 : pas de conclusion
+sans | panique 3 : sec 0/10, mouille 0/10 ; discordantes : sec seul 0, mouille seul 0 ; n < 8 : pas de conclusion
+
+4. Delta t100 mouille - sec, apparie (exploratoire)
+avec | panique 1 : baisse sur 7/10 (p = 0.344) : ne passe pas le critere 1 ; mediane -0.05 s sur 10
+avec | panique 1.5 : hausse sur 7/10 (p = 0.344) : ne passe pas le critere 1 ; mediane +0.91 s sur 10
+avec | panique 2 : hausse sur 8/10 (p = 0.109) : ne passe pas le critere 1 ; mediane +0.93 s sur 10
+avec | panique 2.5 : hausse sur 9/10 (p = 0.021) : passe le critere 1 ; mediane +2.34 s sur 10
+avec | panique 3 : hausse sur 10/10 (p = 0.002) : passe le critere 1 ; mediane +7.92 s sur 10
+sans | panique 1 : baisse sur 8/10 (p = 0.109) : ne passe pas le critere 1 ; mediane -5.86 s sur 7
+sans | panique 1.5 : baisse sur 7/10 (p = 0.344) : ne passe pas le critere 1 ; mediane -1.43 s sur 10
+sans | panique 2 : baisse sur 6/10 (p = 0.754) : ne passe pas le critere 1 ; mediane -0.05 s sur 10
+sans | panique 2.5 : hausse sur 6/10 (p = 0.754) : ne passe pas le critere 1 ; mediane +1.93 s sur 10
+sans | panique 3 : aucun sens sur 5/10 (p = 1.000) : ne passe pas le critere 1 ; mediane +0.19 s sur 10
+
+5. Intervalles entre sorties (toutes graines regroupees, seuil 1 s)
+avec | mouille | 1 : mediane 0.708 s, P(Delta > 1 s) = 0.0000, plus long 0.85 s
+avec | mouille | 1.5 : mediane 0.563 s, P(Delta > 1 s) = 0.0000, plus long 0.84 s
+avec | mouille | 2 : mediane 0.472 s, P(Delta > 1 s) = 0.0020, plus long 1.13 s
+avec | mouille | 2.5 : mediane 0.428 s, P(Delta > 1 s) = 0.0242, plus long 2.00 s
+avec | mouille | 3 : mediane 0.396 s, P(Delta > 1 s) = 0.0604, plus long 2.00 s
+avec | sec | 1 : mediane 0.707 s, P(Delta > 1 s) = 0.0000, plus long 0.84 s
+avec | sec | 1.5 : mediane 0.561 s, P(Delta > 1 s) = 0.0000, plus long 0.84 s
+avec | sec | 2 : mediane 0.469 s, P(Delta > 1 s) = 0.0020, plus long 1.13 s
+avec | sec | 2.5 : mediane 0.425 s, P(Delta > 1 s) = 0.0040, plus long 2.00 s
+avec | sec | 3 : mediane 0.385 s, P(Delta > 1 s) = 0.0436, plus long 2.00 s
+sans | mouille | 1 : mediane 0.321 s, P(Delta > 1 s) = 0.0215, plus long 9.74 s
+sans | mouille | 1.5 : mediane 0.228 s, P(Delta > 1 s) = 0.0101, plus long 2.79 s
+sans | mouille | 2 : mediane 0.187 s, P(Delta > 1 s) = 0.0336, plus long 2.00 s
+sans | mouille | 2.5 : mediane 0.151 s, P(Delta > 1 s) = 0.0671, plus long 2.00 s
+sans | mouille | 3 : mediane 0.114 s, P(Delta > 1 s) = 0.0832, plus long 2.15 s
+sans | sec | 1 : mediane 0.330 s, P(Delta > 1 s) = 0.0378, plus long 7.37 s
+sans | sec | 1.5 : mediane 0.239 s, P(Delta > 1 s) = 0.0134, plus long 4.86 s
+sans | sec | 2 : mediane 0.173 s, P(Delta > 1 s) = 0.0456, plus long 2.00 s
+sans | sec | 2.5 : mediane 0.152 s, P(Delta > 1 s) = 0.0591, plus long 2.00 s
+sans | sec | 3 : mediane 0.135 s, P(Delta > 1 s) = 0.0799, plus long 2.30 s
