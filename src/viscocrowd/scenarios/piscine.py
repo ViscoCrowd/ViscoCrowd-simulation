@@ -720,7 +720,14 @@ def simuler_piscine(
                 restes = np.where(occupant >= 0, np.maximum(fin - t, 0.0), 0.0)
                 if p.choix_site["mode"] == "coordonne":
                     sans_file = couts_sites(
-                        x[nageurs], attentes, v_eau, durees, temps_apres, 0 * durees, restes
+                        x[nageurs],
+                        attentes,
+                        v_eau,
+                        durees,
+                        temps_apres,
+                        0 * durees,
+                        restes,
+                        facteur_eau=facteur_eau,
                     )
                     ordre = np.argsort(guidage.temps(x[nageurs]), kind="stable")
                     site_vise[nageurs] = attribuer_coordonne(sans_file, durees, ordre)
@@ -728,8 +735,16 @@ def simuler_piscine(
                     actuels = site_vise[nageurs]
                     # La file devant soi seulement (#202) : ni soi-meme, ni ceux de derriere.
                     files = files_devant(x[nageurs], attentes, actuels)
+                    # La profondeur ralentit aussi le trajet que le nageur estime (#202).
                     couts = couts_sites(
-                        x[nageurs], attentes, v_eau, durees, temps_apres, files, restes
+                        x[nageurs],
+                        attentes,
+                        v_eau,
+                        durees,
+                        temps_apres,
+                        files,
+                        restes,
+                        facteur_eau=facteur_eau,
                     )
                     portee = (
                         np.hypot(

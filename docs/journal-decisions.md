@@ -11,6 +11,28 @@ Format : une entrée par décision, la plus récente en haut.
 
 ---
 
+## 2026-12-08 — Le choix du site estime le trajet avec la vitesse de la profondeur (#202)
+
+**Statut.** Correction d'une option désactivée dans la référence. Aucun chiffre publié ne change.
+
+**Contexte.** Relecture de #188, point 3 de #202 : avec `profondeur` (#186), le nageur avance à
+v_eau (d / 0,7)^−0,38 et le champ eikonal de l'eau en tient compte, mais `couts_sites`
+estimait encore le trajet jusqu'à chaque site à vitesse uniforme.
+
+**Décision.** Brancher le coût sur la profondeur plutôt que l'écrire comme limite. Le trajet
+vaut |x − attente_k| / v_eau multiplié par la moyenne de 1 / f le long du segment, calculée par
+Simpson à cinq points (écart à l'intégrale exacte : 5,5e-5 en relatif sur la pente la plus forte
+acceptée). Sans profondeur, ou à 0,7 m partout, le coût et la simulation sont identiques au bit
+près.
+
+**Mesure** (bassin de #186, 1,0 → 0,7 m, choix local, graines 1 à 10 ;
+[`mesures/choix-site-profondeur-2026-12-08/`](mesures/choix-site-profondeur-2026-12-08/)) :
+Δt100 = +0,01 ± 0,32 s, même signe sur 6 graines sur 10 ; part des échelles inchangée (5,5 %).
+Les choix changent (aucune graine aux mêmes sites), pas l'évacuation : deux sites à portée
+(3 m) ne diffèrent que de 0,04 m de profondeur au plus.
+
+---
+
 ## 2026-12-01 — Le frottement de marche aussi sur l'anneau (M8, #201)
 
 **Statut.** Alignement de configuration, sans changement des chiffres publiés.
