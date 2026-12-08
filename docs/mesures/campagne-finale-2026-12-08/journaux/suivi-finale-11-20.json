@@ -1,0 +1,19 @@
+{
+ "debut": "Tue Dec  8 11:40:53 2026",
+ "etat": {
+  "e3-frottement-marche": {
+   "debut": "Tue Dec  8 11:40:53 2026",
+   "commande": "viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement e3-frottement-marche --sortie data/finale-11-20 --graines 11 12 13 14 15 16 17 18 19 20",
+   "fin": "Tue Dec  8 12:07:53 2026",
+   "duree_min": 27.0,
+   "code_retour": 0
+  },
+  "e4-mouille-porte-saturee": {
+   "debut": "Tue Dec  8 11:41:13 2026",
+   "commande": "viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement e4-mouille-porte-saturee --sortie data/finale-11-20 --graines 11 12 13 14 15 16 17 18 19 20",
+   "fin": "Tue Dec  8 12:02:53 2026",
+   "duree_min": 21.7,
+   "code_retour": 0
+  }
+ }
+}
