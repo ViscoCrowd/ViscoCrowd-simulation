@@ -238,3 +238,12 @@ Dérive entre les deux moitiés de la fenêtre : jusqu'à 8,3 % (20 % pour les v
   autre raison : les agents longent le mur intérieur
   ([`navigation.md`](navigation.md), section « Validation » ; bilan
   [`mesures/navigation-2026-11-17/anneau.json`](mesures/navigation-2026-11-17/anneau.json)).
+
+## Frottement de marche (1er décembre 2026, #201)
+
+Depuis le 1er décembre, `anneau.yaml` retire lui aussi 0,20 g de l'adhérence du sec, comme E0
+et la piscine (#214) : a_max passe de 5,9 à 3,94 m/s². **Les chiffres ci-dessus ne changent
+pas** : les 100 simulations du 16 novembre et les 150 de #167, rejouées avec et sans
+frottement, sont identiques au bit près. L'accélération voulue reste sous le plafond réduit
+([mesure](mesures/frottement-anneau-2026-12-01/)). Avec la navigation, une sonde sur 12 cas
+en trouve un qui diffère, de −0,004 m/s.
