@@ -1,0 +1,145 @@
+{
+ "debut": "Tue Dec  8 09:53:46 2026",
+ "etat": {
+  "e4-population": {
+   "debut": "Tue Dec  8 09:53:46 2026",
+   "commande": "viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement e4-population --sortie data/finale",
+   "fin": "Tue Dec  8 11:21:29 2026",
+   "duree_min": 87.7,
+   "code_retour": 0
+  },
+  "m9-dt": {
+   "debut": "Tue Dec  8 09:54:06 2026",
+   "commande": "viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement m9-dt --sortie data/finale",
+   "fin": "Tue Dec  8 11:16:49 2026",
+   "duree_min": 82.7,
+   "code_retour": 0
+  },
+  "e4-largeur-porte": {
+   "debut": "Tue Dec  8 09:54:26 2026",
+   "commande": "viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement e4-largeur-porte --sortie data/finale",
+   "fin": "Tue Dec  8 11:05:59 2026",
+   "duree_min": 71.6,
+   "code_retour": 0
+  },
+  "e3-frottement-marche": {
+   "debut": "Tue Dec  8 09:54:46 2026",
+   "commande": "viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement e3-frottement-marche --sortie data/finale",
+   "fin": "Tue Dec  8 10:42:09 2026",
+   "duree_min": 47.4,
+   "code_retour": 0
+  },
+  "e1-e2": {
+   "debut": "Tue Dec  8 09:55:06 2026",
+   "commande": "viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement e1-e2 --sortie data/finale",
+   "fin": "Tue Dec  8 10:23:29 2026",
+   "duree_min": 28.4,
+   "code_retour": 0
+  },
+  "e1-e2-navigation": {
+   "debut": "Tue Dec  8 10:23:29 2026",
+   "commande": "viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement e1-e2-navigation --sortie data/finale",
+   "fin": "Tue Dec  8 10:42:39 2026",
+   "duree_min": 19.2,
+   "code_retour": 0
+  },
+  "e3-temps-espacement": {
+   "debut": "Tue Dec  8 10:42:09 2026",
+   "commande": "viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement e3-temps-espacement --sortie data/finale",
+   "fin": "Tue Dec  8 11:19:19 2026",
+   "duree_min": 37.2,
+   "code_retour": 0
+  },
+  "e3-relaxation": {
+   "debut": "Tue Dec  8 10:42:39 2026",
+   "commande": "viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement e3-relaxation --sortie data/finale",
+   "fin": "Tue Dec  8 11:19:49 2026",
+   "duree_min": 37.2,
+   "code_retour": 0
+  },
+  "e4-mouille-porte-saturee": {
+   "debut": "Tue Dec  8 11:05:59 2026",
+   "commande": "viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement e4-mouille-porte-saturee --sortie data/finale",
+   "fin": "Tue Dec  8 11:26:39 2026",
+   "duree_min": 20.7,
+   "code_retour": 0
+  },
+  "e4-adherence-porte-saturee": {
+   "debut": "Tue Dec  8 11:16:49 2026",
+   "commande": "viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement e4-adherence-porte-saturee --sortie data/finale",
+   "fin": "Tue Dec  8 11:45:20 2026",
+   "duree_min": 28.5,
+   "code_retour": 0
+  },
+  "m9-dt-effet": {
+   "debut": "Tue Dec  8 11:19:19 2026",
+   "commande": "viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement m9-dt-effet --sortie data/finale",
+   "fin": "Tue Dec  8 11:59:50 2026",
+   "duree_min": 40.5,
+   "code_retour": 0
+  },
+  "e4-temoin-inertie": {
+   "debut": "Tue Dec  8 11:19:49 2026",
+   "commande": "viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement e4-temoin-inertie --sortie data/finale",
+   "fin": "Tue Dec  8 11:39:30 2026",
+   "duree_min": 19.7,
+   "code_retour": 0
+  },
+  "e3-vitesse-mouille": {
+   "debut": "Tue Dec  8 11:21:29 2026",
+   "commande": "viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement e3-vitesse-mouille --sortie data/finale",
+   "fin": "Tue Dec  8 11:29:30 2026",
+   "duree_min": 8.0,
+   "code_retour": 0
+  },
+  "m8-piscine": {
+   "debut": "Tue Dec  8 11:26:40 2026",
+   "commande": "viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement m8-piscine --sortie data/finale",
+   "fin": "Tue Dec  8 11:37:40 2026",
+   "duree_min": 11.0,
+   "code_retour": 0
+  },
+  "m8-piscine-porte-saturee": {
+   "debut": "Tue Dec  8 11:29:30 2026",
+   "commande": "viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement m8-piscine-porte-saturee --sortie data/finale",
+   "fin": "Tue Dec  8 11:47:40 2026",
+   "duree_min": 18.2,
+   "code_retour": 0
+  },
+  "m8-piscine-plage-glissante": {
+   "debut": "Tue Dec  8 11:37:40 2026",
+   "commande": "viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement m8-piscine-plage-glissante --sortie data/finale",
+   "fin": "Tue Dec  8 11:58:10 2026",
+   "duree_min": 20.5,
+   "code_retour": 0
+  },
+  "e0-n60": {
+   "debut": "Tue Dec  8 11:39:30 2026",
+   "commande": "viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement e0-n60 --sortie data/finale",
+   "fin": "Tue Dec  8 11:50:00 2026",
+   "duree_min": 10.5,
+   "code_retour": 0
+  },
+  "e0-n40": {
+   "debut": "Tue Dec  8 11:45:20 2026",
+   "commande": "viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement e0-n40 --sortie data/finale",
+   "fin": "Tue Dec  8 11:52:40 2026",
+   "duree_min": 7.3,
+   "code_retour": 0
+  },
+  "e0-n20": {
+   "debut": "Tue Dec  8 11:47:40 2026",
+   "commande": "viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement e0-n20 --sortie data/finale",
+   "fin": "Tue Dec  8 11:51:20 2026",
+   "duree_min": 3.7,
+   "code_retour": 0
+  },
+  "m8-goulot": {
+   "debut": "Tue Dec  8 11:50:00 2026",
+   "commande": "viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement m8-goulot --sortie data/finale",
+   "fin": "Tue Dec  8 12:01:30 2026",
+   "duree_min": 11.5,
+   "code_retour": 0
+  }
+ }
+}
