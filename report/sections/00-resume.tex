@@ -12,12 +12,14 @@ Nous utilisons un modèle particulaire à exclusion dure : à chaque pas, un dé
 est projeté sur l'ensemble des positions admissibles, et la vitesse est relue sur le
 déplacement réalisé. Les trois milieux (eau, carrelage mouillé, sol sec) diffèrent par la
 vitesse souhaitée, plus lente dans l'eau, et par l'accélération maximale que permet
-l'adhérence ; le temps de relaxation est le même partout.
+l'adhérence, une fois retiré le frottement que consomme la marche ; le temps de relaxation
+est le même partout.
 Un guidage par champ eikonal mène chacun vers la sortie, et une régulation vitesse--espacement,
 étalonnée sur les mesures de Seyfried et al.\ au goulot, fixe le débit.
 
-Dans la piscine de référence, le carrelage mouillé ne change pas l'évacuation de façon
-mesurable. Quand un sol très glissant touche la file d'une porte saturée, l'effet inertiel
-apparaît, sur vingt graines : la porte perd jusqu'à \SI{19}{\percent} de son débit, et la file
-devient plus dense et plus lente à densité égale. L'effet tampon, lui, n'a pas été mis en
-évidence.
+Dans la piscine de référence, le carrelage mouillé retarde l'évacuation d'une demi-seconde,
+sur vingt graines : au sortir de l'eau, les baigneurs y repartent moins vite. Quand il touche
+la file d'une porte saturée, l'effet inertiel l'emporte : la porte perd \SI{14}{\percent} de
+son débit, et sur un sol plus glissant, la file devient plus dense et plus lente à densité
+égale. L'effet tampon, lui, n'a pas été mis en évidence. Ces effets reposent sur notre
+hypothèse que la marche et la manœuvre se partagent l'adhérence du sol.

@@ -86,6 +86,11 @@ protocole, en sol sec. Nous l'appliquons aussi à la piscine, eau comprise.
 Les angles d'entrée du goulot sont arrondis. Avec un coin vif, les foules se bouchaient en
 arches statiques à $b\leq\SI{1}{\metre}$ : c'était un artefact de la géométrie. Avec la
 régulation, aucune des 150 simulations ($N=20$, 40 et 60, dix graines) ne se bouche.
+Le frottement consommé par la marche (section~\ref{sec:milieux}) ne change aucun de ces
+chiffres. Sur le banc, partir de l'arrêt demande au plus
+$\SI{1.34}{\metre\per\second}/\tau=\SI{2.68}{\metre\per\second\squared}$, sous les
+\SI{3.94}{\metre\per\second\squared} que laisse le sol sec : les 150 simulations sont
+identiques au bit près avec et sans lui.
 
 \paragraph{Entre les largeurs mesurées, le débit avance par paliers.}
 Le protocole de Seyfried et al.\ espace les largeurs de \SI{0.1}{\metre}. Mesuré plus
@@ -133,8 +138,8 @@ experiments/goulot.yaml --figure report/figures} (manifeste, \texttt{fig08}).}
 \label{sec:e1}
 
 La campagne E1 simule l'évacuation complète avec une plage entièrement sèche
-($\tau=\SI{0.5}{\second}$, $a_{\max}=\SI{5.9}{\metre\per\second\squared}$,
-$s=\SI{1.34}{\metre\per\second}$), sans aucun sol glissant. Au facteur de panique
+($\tau=\SI{0.5}{\second}$, $a_{\max}=\SI{3.94}{\metre\per\second\squared}$ une fois retiré
+le frottement de la marche, $s=\SI{1.34}{\metre\per\second}$), sans aucun sol glissant. Au facteur de panique
 $1{,}5$, les vitesses souhaitées valent \SI{2.0}{\metre\per\second} sur la plage et
 \SI{1.04}{\metre\per\second} dans l'eau, où $a_{\max}=\SI{1.67}{\metre\per\second\squared}$.
 La porte mesure $b=\SI{1.2}{\metre}$, avec des montants arrondis comme ceux du goulot E0.
@@ -151,29 +156,31 @@ site tous les \SI{0.6}{\metre}.
 \begin{table}[ht]
 \centering
 \caption{Campagnes E1 (plage sèche) et E2 (bande mouillée de \SI{3}{\metre}, où seul
-$a_{\max}=\SI{3.3}{\metre\per\second\squared}$ diffère du sec), dix graines appariées,
+$a_{\max}=\SI{1.34}{\metre\per\second\squared}$ diffère du sec), dix graines appariées,
 $N=100$, tous sortis. Moyenne et écart-type ; $\Delta$ : écart apparié E2 -- E1, graine par
-graine. $t_{50}$, $t_{90}$, $t_{100}$ : instants de sortie définitive par la porte ;
-traversée : de la réintroduction sur la plage à la sortie ;
+graine, et nombre de graines où il est positif. $t_{50}$, $t_{90}$, $t_{100}$ : instants de
+sortie définitive par la porte ; traversée : de la réintroduction sur la plage à la sortie ;
 $J_s=\Delta N/(\Delta t_{\text{flux}}\,b)$, entre la première et la dernière sortie.
 Reproduction : \texttt{viscocrowd comparer-piscine experiments/piscine.yaml --graines 1 2 3
-4 5 6 7 8 9 10}.}
+4 5 6 7 8 9 10} ; graine par graine : identifiant \texttt{e3-frottement-marche} de
+\texttt{experiments/campagne-finale.yaml}, valeur 0,2.}
 \label{tab:e1}
 \label{tab:e2}
 \begin{tabular}{lrrrrr}
 \toprule
  & $t_{50}$ (s) & $t_{90}$ (s) & $t_{100}$ (s) & Traversée plage (s) & $J_s$ (pers/(m$\cdot$s)) \\
 \midrule
-E1 : plage sèche & 31,44 (0,51) & 45,42 (0,66) & 51,36 (1,77) & 21,16 (0,75) & 2,28 (0,09) \\
-E2 : bande mouillée & 31,43 (0,52) & 45,40 (0,76) & 51,28 (1,87) & 21,19 (0,78) & 2,28 (0,10) \\
+E1 : plage sèche & 31,44 (0,51) & 45,38 (0,70) & 51,32 (1,75) & 21,18 (0,76) & 2,28 (0,09) \\
+E2 : bande mouillée & 31,91 (0,45) & 46,37 (1,07) & 52,03 (1,92) & 21,60 (0,93) & 2,26 (0,10) \\
 \midrule
-$\Delta$ (E2 -- E1) & $-0{,}01$ (0,07) & $-0{,}02$ (0,15) & $-0{,}08$ (0,17) & 0,03 (0,10) & 0,01 (0,01) \\
+$\Delta$ (E2 -- E1) & 0,47 (0,36) & 0,99 (0,68) & 0,72 (0,81) & 0,42 (0,49) & $-0{,}02$ (0,05) \\
+Graines $\Delta>0$ & 9/10 & 9/10 & 9/10 & & \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 Les baigneurs les plus proches d'un bord sortent de l'eau dès les premières secondes. Les
-autres attendent qu'un site se libère, en moyenne \SI{6.56 \pm 1.01}{\second}, puisque chaque
+autres attendent qu'un site se libère, en moyenne \SI{6.55 \pm 1.03}{\second}, puisque chaque
 site ne prend qu'une personne à la fois et la garde 2 ou \SI{4}{\second}. Les arrivées sur la
 plage s'étalent donc dans le temps. Nous n'avons pas simulé de témoin sans extraction, où la
 foule partirait de la plage : cet étalement est décrit, pas mesuré contre une référence.
@@ -187,7 +194,7 @@ foule y arrive par la plage au lieu d'attendre devant, mais nous n'avons mesuré
 l'un ni de l'autre.
 
 La moitié des baigneurs sort en \SI{31.44 \pm 0.51}{\second} et le dernier en
-\SI{51.36 \pm 1.77}{\second}. L'écart-type de $t_{100}$ est trois fois et demie celui de
+\SI{51.32 \pm 1.75}{\second}. L'écart-type de $t_{100}$ est trois fois et demie celui de
 $t_{50}$ : l'instant du dernier sorti dépend de l'ordre d'arrivée aux sites, donc du placement
 initial.
 
@@ -205,36 +212,89 @@ une porte pressée, dans le modèle comme dans l'expérience.
 
 La campagne E2 ajoute la bande de carrelage mouillé de \SI{3}{\metre} autour du bassin. Dans
 la référence, le mouillé garde la vitesse souhaitée et le temps de relaxation du sec ; seule
-l'adhérence change, \SI{3.3}{\metre\per\second\squared} au lieu de \SI{5.9}{\metre\per\second\squared}.
-La comparaison avec E1, sur les dix mêmes populations, isole donc l'adhérence. Sur un couloir
-droit, l'adhérence seule ne change rien tant que la vitesse est établie
-(annexe~\ref{sec:annexe-couloir}) : l'inertie ne peut agir que lors d'une relance, d'un virage
-ou d'un freinage.
+l'adhérence change : il reste \SI{1.34}{\metre\per\second\squared} pour manœuvrer au lieu de
+\SI{3.94}{\metre\per\second\squared} (section~\ref{sec:milieux}). La comparaison avec E1, sur
+les dix mêmes populations, isole donc l'adhérence. Sur un couloir droit, l'adhérence seule ne
+change rien tant que la vitesse est établie (annexe~\ref{sec:annexe-couloir}) : l'inertie ne
+peut agir que lors d'une relance, d'un virage ou d'un freinage.
 
-L'écart apparié vaut $\Delta t_{50}=\SI{-0.01 \pm 0.07}{\second}$ (tableau~\ref{tab:e2}). Sept
-graines sur dix sont retardées, de \num{0.012} à \SI{0.029}{\second}, et la graine~5 s'écarte
-seule de \SI{-0.22}{\second}. Sur dix graines, l'effet du sol mouillé est plus petit que la
-résolution : on peut seulement le borner, $\Delta t_{50}=\SI{-0.014 \pm 0.053}{\second}$
-(intervalle de confiance à \SI{95}{\percent}). Il devient systématique dans une foule moins
-dense : à cinquante baigneurs, il vaut \SI{0.012}{\second} et il est positif sur les dix
-graines (section~\ref{sec:e4}).
+\paragraph{Le carrelage mouillé retarde l'évacuation.}
+La moitié des baigneurs sort \SI{0.47 \pm 0.36}{\second} plus tard, et le dernier
+\SI{0.72 \pm 0.81}{\second} plus tard (tableau~\ref{tab:e2}). Les deux écarts ont le même
+signe sur neuf graines sur dix (test de signe exact, $p=\num{0.021}$). Ils remplissent les
+critères fixés avant la campagne : détectés, plus grands que l'effet du pas de temps
+(\SI{0.05}{\second} au plus à $\dt/2$ et $\dt/4$, tableau~\ref{tab:sensibilite-dt}), et
+au-dessus des seuils de pertinence de \num{0.3} et \SI{0.5}{\second}. Ils sont confirmés sur
+dix nouvelles graines (11 à 20), fixées avant la relance :
+$\Delta t_{50}=\SI{0.44 \pm 0.15}{\second}$, positif sur les dix, et
+$\Delta t_{100}=\SI{0.63 \pm 0.56}{\second}$, sur neuf. Le retard naît sur la plage, dont
+la traversée s'allonge de \SI{0.42}{\second} ; le débit de la porte, lui, ne change pas.
 
-Le modèle prévoit ce petit retard sans paramètre ajusté. Un baigneur réintroduit à l'arrêt sur
-la plage demande $\norm{\vect{U}-\vit}/\tau=2{,}01/0{,}5=\SI{4.02}{\metre\per\second\squared}$,
-plus que les \SI{3.3}{\metre\per\second\squared} du mouillé, mais moins que les
-\SI{5.9}{\metre\per\second\squared} du sec. Sa relance est écrêtée jusqu'à
-$v_1=U-a_{\max}\tau$, et il perd $v_1^2/(2\,a_{\max}U)$, soit \SI{0.0098}{\second} par
-relance. Au facteur de panique~1, la relance ne demande que
-\SI{2.68}{\metre\per\second\squared} et ne coûte rien. À \SI{1}{\metre\per\second\squared}, le
-même calcul donne \SI{0.57}{\second} par relance.
+Le modèle prévoit ce retard sans paramètre ajusté. Un baigneur réintroduit à l'arrêt sur
+la plage demande $\norm{\vect{U}-\vit}/\tau=2{,}01/0{,}5=\SI{4.02}{\metre\per\second\squared}$.
+Sur le mouillé, sa relance est écrêtée jusqu'à $v_1=U-a_{\max}\tau=\SI{1.34}{\metre\per\second}$,
+et il perd $v_1^2/(2\,a_{\max}U)$, soit \SI{0.33}{\second} par relance. Sur le sec, la même
+relance n'est écrêtée qu'à son tout début, et elle coûte \SI{0.1}{\milli\second}. Une
+relance au sortir de l'eau donne donc l'ordre de grandeur de l'allongement de la traversée (\SI{0.42}{\second})
+et de $\Delta t_{50}$ (\SI{0.47}{\second}). Retrouver \SI{1}{\metre\per\second} depuis
+l'arrêt prend \SI{0.75}{\second} sur le mouillé, contre \SI{0.34}{\second} sur le sec.
 
-Sur $t_{100}$, l'écart change de signe d'une graine à l'autre (écart-type
-\SI{0.17}{\second}) : un léger décalage à la sortie de l'eau change l'ordre d'arrivée aux
+\begin{table}[ht]
+\centering
+\caption{Sensibilité de l'écart mouillé -- sec de la référence (E2 -- E1) : un paramètre à la
+fois, dix graines appariées, moyenne et écart-type, et nombre de graines où l'écart est
+positif. Navigation : la marche de Moussaïd et al.~\cite{moussaid2011} à
+$\tau=\SI{0.2}{\second}$ remplace la régulation, test de robustesse prévu avant la campagne ;
+avec elle, $\Delta t_{100}$ dépend du pas de temps et n'est pas interprété. Reproduction :
+\texttt{viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement e3-frottement-marche e3-relaxation e3-temps-espacement e3-vitesse-mouille
+e1-e2-navigation}.}
+\label{tab:e3-sensibilite}
+\begin{tabular}{llrrrr}
+\toprule
+Paramètre & Valeur & $\Delta t_{50}$ (s) & $>0$ & $\Delta t_{100}$ (s) & $>0$ \\
+\midrule
+Référence & & 0,47 (0,36) & 9/10 & 0,72 (0,81) & 9/10 \\
+\midrule
+Frottement de marche $\mu_{\text{m}}$ & 0 & $-0{,}01$ (0,07) & 7/10 & $-0{,}08$ (0,17) & 4/10 \\
+ & 0,25 & 1,22 (0,38) & 10/10 & 4,30 (2,36) & 9/10 \\
+Temps de relaxation $\tau$ (s) & 0,3 & 0,57 (0,24) & 10/10 & 1,53 (1,00) & 10/10 \\
+ & 1,0 & 0,02 (0,14) & 6/10 & 0,52 (1,20) & 8/10 \\
+Temps d'espacement $T$ (s) & 0,25 & 0,40 (0,37) & 9/10 & 2,05 (1,05) & 10/10 \\
+ & 0,5 & 0,43 (0,22) & 10/10 & 0,80 (0,64) & 9/10 \\
+Vitesse sur le mouillé (\si{\metre\per\second}) & 0,7 & 1,60 (0,73) & 10/10 & 0,62 (0,95) & 8/10 \\
+Navigation & & 0,76 (0,65) & 9/10 & 0,72 (0,89) & 10/10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{L'effet repose sur le frottement de marche.}
+Sans lui, le mouillé laisse \SI{3.3}{\metre\per\second\squared}, la même relance ne coûte que
+\SI{0.01}{\second}, et l'écart disparaît : $\Delta t_{50}=\SI{-0.01 \pm 0.07}{\second}$
+(tableau~\ref{tab:e3-sensibilite}). C'était le résultat de nos campagnes avant que nous
+l'ajoutions. À $\mu_{\text{m}}=\num{0.25}$, borne haute de la course, l'écart monte à
+\SI{1.22}{\second}. Le résultat principal dépend donc d'une hypothèse, le partage de la
+traction entre la marche et la manœuvre, dont seules les valeurs sont sourcées.
+
+\paragraph{Il suppose des baigneurs qui accélèrent franchement.}
+Plus $\tau$ est long, plus la relance demandée, $U/\tau$, se rapproche de ce que permet le
+mouillé. Le calcul précédent prévoit un écart mouillé -- sec de \num{0.44}, \num{0.33} et
+\SI{0.08}{\second} par relance pour $\tau=\num{0.3}$, \num{0.5} et \SI{1}{\second} ; on
+mesure \num{0.57}, \num{0.47} et \SI{0.02}{\second} sur $\Delta t_{50}$. La tendance est la
+bonne. À $\tau=\SI{1}{\second}$, l'écart mesuré n'est plus distinguable (six graines sur dix),
+et il est plus petit que la perte calculée pour une seule relance : nous ne l'expliquons pas.
+Sur $t_{50}$, l'effet ne dépend presque pas du temps d'espacement $T$ de la régulation. Il
+garde son signe avec la navigation de Moussaïd et al., sur neuf graines sur dix
+($p=\num{0.021}$). Une marche plus prudente sur le mouillé, à \SI{0.7}{\metre\per\second} au
+lieu de \SI{1.34}{\metre\per\second}, retarderait davantage la première moitié
+(\SI{1.60}{\second}), mais des marcheurs prévenus d'un sol glissant ne ralentissent
+pas~\cite{cham2009}.
+
+Sur $t_{100}$, l'écart varie davantage d'une graine à l'autre (écart-type
+\SI{0.81}{\second}) : un léger décalage à la sortie de l'eau change l'ordre d'arrivée aux
 sites, donc le dernier sorti. La bande mouillée est séparée de la porte par \SI{17}{\metre} de
-sol sec. Les relances écrêtées ont lieu près du bassin, et la porte n'en garde pas de trace.
-Pour un effet net, il faudrait une adhérence bien plus faible et un sol glissant devant une
-porte saturée : la section~\ref{sec:e4} teste ces deux conditions. Le module de chutes,
-désactivé dans ce rapport, ouvrirait une autre voie. Dans une campagne exploratoire, qui
+sol sec : les relances écrêtées ont lieu près du bassin, et le débit de la porte n'en garde pas
+de trace. La section~\ref{sec:e4} amène le sol mouillé jusqu'à une porte saturée. Le module
+de chutes, désactivé dans ce rapport, ouvrirait une autre voie. Dans une campagne exploratoire, qui
 balaie ses taux faute de source, la même bande mouillée retarde $t_{100}$ de 6 à
 \SI{25}{\second}, surtout par effet domino, mais avec 57 à 252 chutes pour 100 baigneurs
 (\texttt{docs/balayages-piscine.md}). Ce n'est pas un résultat : l'amplitude y dépend
@@ -253,25 +313,25 @@ n'est incomplète.
 \centering
 \caption{E4 : effet de la largeur $b$ de la porte, témoin sec, dix graines (moyenne
 et écart-type). Le flux est le nombre de sorties par seconde, $J_s\,b$. Dernière
-colonne : écart apparié mouillé -- sec sur $t_{100}$. Reproduction :
-\texttt{viscocrowd balayer-piscine experiments/piscine.yaml --parametre largeur\_porte
---valeurs 0.8 1.0 1.2 1.6 --graines 1 2 3 4 5 6 7 8 9 10}.}
+colonne : écart apparié mouillé -- sec sur $t_{50}$, et nombre de graines où il est positif.
+Reproduction : \texttt{viscocrowd balayer-piscine experiments/piscine.yaml --parametre
+largeur\_porte --valeurs 0.8 1.0 1.2 1.6 --graines 1 2 3 4 5 6 7 8 9 10}.}
 \label{tab:e4-porte}
 \begin{tabular}{rrrrrrr}
 \toprule
-$b$ (m) & $t_{50}$ (s) & $t_{90}$ (s) & $t_{100}$ (s) & $J_s$ (pers/(m$\cdot$s)) & Flux (pers/s) & $\Delta t_{100}$ (s) \\
+$b$ (m) & $t_{50}$ (s) & $t_{90}$ (s) & $t_{100}$ (s) & $J_s$ (pers/(m$\cdot$s)) & Flux (pers/s) & $\Delta t_{50}$ (s) \\
 \midrule
-0,8 & 41,96 (0,36) & 64,25 (0,50) & 70,52 (0,75) & 2,24 (0,01) & 1,79 (0,01) & 0,06 (0,52) \\
-1,0 & 31,95 (0,77) & 45,74 (0,85) & 51,35 (1,79) & 2,73 (0,11) & 2,73 (0,11) & 0,00 (0,12) \\
-1,2 & 31,44 (0,51) & 45,42 (0,66) & 51,36 (1,77) & 2,28 (0,09) & 2,73 (0,11) & $-0{,}08$ (0,17) \\
-1,6 & 31,30 (0,54) & 45,43 (0,64) & 51,23 (1,77) & 1,71 (0,07) & 2,74 (0,11) & $-0{,}09$ (0,16) \\
+0,8 & 41,98 (0,40) & 64,19 (0,46) & 70,58 (0,79) & 2,24 (0,02) & 1,79 (0,01) & 0,29 (0,31), 8/10 \\
+1,0 & 31,95 (0,76) & 45,68 (0,93) & 51,32 (1,78) & 2,74 (0,11) & 2,74 (0,11) & 0,50 (0,47), 10/10 \\
+1,2 & 31,44 (0,51) & 45,38 (0,70) & 51,32 (1,75) & 2,28 (0,09) & 2,74 (0,11) & 0,47 (0,36), 9/10 \\
+1,6 & 31,30 (0,54) & 45,37 (0,66) & 51,19 (1,74) & 1,72 (0,07) & 2,74 (0,11) & 0,63 (0,37), 9/10 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{La porte ne limite l'évacuation que sous un mètre.}
 Dès $b=\SI{1.0}{\metre}$, $t_{100}$ ne bouge plus (\SI{51.3}{\second}) et le flux de
-sorties reste de \num{2.73}~pers/s quelle que soit la largeur : c'est la sortie de
+sorties reste de \num{2.74}~pers/s quelle que soit la largeur : c'est la sortie de
 l'eau, par les échelles et le rebord, qui fixe le rythme. À \SI{0.8}{\metre}, la porte
 devient le goulot : le flux tombe à \num{1.79 \pm 0.01}~pers/s, presque sans dispersion
 entre graines, signe d'une porte saturée, et $t_{100}$ s'allonge de \SI{19}{\second}. Le
@@ -283,7 +343,8 @@ rien dire de sa capacité.
 Mesuré tous les 2 à \SI{3}{\centi\metre} autour de \SI{0.8}{\metre}, le flux du témoin sec ne
 suit plus la largeur. Il vaut \num{1.79}~pers/s de 0,75 à \SI{0.82}{\metre}, avec le même
 $t_{100}$ à \SI{0.01}{\second} près, \num{1.92} à 0,85 et \SI{0.88}{\metre}, puis \num{2.73}
-à \SI{0.9}{\metre}, où la porte ne sature plus. Sous ce seuil, les baigneurs passent en file
+à \SI{0.9}{\metre}, où la porte ne sature plus (mesures faites avant l'ajout du frottement de
+marche, qui ne change pas le flux du sec à \SI{0.8}{\metre}). Sous ce seuil, les baigneurs passent en file
 unique, et le flux est celui que la régulation laisse à une file :
 $q_{\max}=v_0/(2r+Tv_0)=2{,}01/(0{,}40+0{,}35\times 2{,}01)\approx\num{1.82}$~pers/s, pour
 \num{1.79} mesuré. C'est le même effet de disques durs que sur le banc E0
@@ -291,8 +352,8 @@ $q_{\max}=v_0/(2r+Tv_0)=2{,}01/(0{,}40+0{,}35\times 2{,}01)\approx\num{1.82}$~pe
 arrondis. Sous \SI{0.9}{\metre}, $J_s$ n'a donc pas de sens physique : à flux constant, il
 baisse de \num{2.39} à \num{2.18}~pers/(m$\cdot$s) entre 0,75 et \SI{0.82}{\metre}. L'effet
 inertiel, lui, ne tient pas à la valeur exacte de \SI{0.8}{\metre}. Avec la plage mouillée
-jusqu'à la porte et une adhérence de \SI{1}{\metre\per\second\squared}
-(tableau~\ref{tab:e4-inertie}), $\Delta t_{100}$ vaut de \num{13.5} à \SI{14.3}{\second}, sur
+jusqu'à la porte et une adhérence de \SI{1}{\metre\per\second\squared}, sans frottement de
+marche (tableau~\ref{tab:e4-inertie}), $\Delta t_{100}$ vaut de \num{13.5} à \SI{14.3}{\second}, sur
 dix graines sur dix, pour toute largeur de 0,75 à \SI{0.88}{\metre}. À \SI{0.9}{\metre}, où le
 sec ne sature plus, le mouillé coûte encore \SI{5.2 \pm 1.8}{\second}, sur dix graines sur
 dix : le sol glissant suffit à reformer une file.
@@ -310,87 +371,99 @@ experiments/piscine.yaml --parametre n\_agents --valeurs 50 100 150 200 --graine
 \toprule
 $N$ & $t_{50}$ (s) & $t_{90}$ (s) & $t_{100}$ (s) & Flux (pers/s) & $\Delta t_{50}$ (s) \\
 \midrule
-50 & 24,84 (0,77) & 31,68 (0,83) & 34,21 (1,30) & 2,60 (0,17) & 0,012 (0,004), 10/10 \\
-100 & 31,44 (0,51) & 45,42 (0,66) & 51,36 (1,77) & 2,73 (0,11) & $-0{,}01$ (0,07), 7/10 \\
-150 & 39,43 (0,25) & 60,16 (0,95) & 67,89 (2,72) & 2,82 (0,13) & 0,05 (0,15), 8/10 \\
-200 & 47,61 (0,44) & 73,99 (0,56) & 84,73 (1,61) & 2,85 (0,06) & 0,07 (0,24), 7/10 \\
+50 & 24,84 (0,77) & 31,67 (0,83) & 34,30 (1,49) & 2,59 (0,19) & 0,34 (0,09), 10/10 \\
+100 & 31,44 (0,51) & 45,38 (0,70) & 51,32 (1,75) & 2,74 (0,11) & 0,47 (0,36), 9/10 \\
+150 & 39,42 (0,24) & 60,09 (1,03) & 67,80 (2,72) & 2,83 (0,13) & 0,48 (0,29), 10/10 \\
+200 & 47,67 (0,52) & 74,22 (0,68) & 85,00 (1,54) & 2,84 (0,06) & 0,34 (0,40), 7/10 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{La durée croît linéairement avec la population.}
 Chaque tranche de cinquante baigneurs ajoute \SIrange{16.5}{17.2}{\second} à $t_{100}$,
-et le flux de sorties ne croît que de \num{2.60} à \num{2.85}~pers/s : la porte de
+et le flux de sorties ne croît que de \num{2.59} à \num{2.84}~pers/s : la porte de
 \SI{1.2}{\metre} n'est saturée à aucun de ces effectifs, et c'est encore l'extraction
 répartie qui règle le débit.
 
-\paragraph{La bande mouillée de référence reste sans effet mesurable.}
-Sur toutes les largeurs et toutes les populations, l'écart apparié reste de l'ordre du
-centième de seconde sur $t_{50}$ et sous son écart-type sur $t_{100}$. Il n'est systématique
-qu'à cinquante baigneurs, quand les interactions sont rares et que seule la relance écrêtée
-subsiste. Même devant la porte saturée de \SI{0.8}{\metre},
-$\Delta t_{100}=\SI{0.06 \pm 0.52}{\second}$ : les \SI{17}{\metre} de sol sec entre la bande
-et la porte effacent l'inertie avant la file.
+\paragraph{L'effet de la bande mouillée ne dépend ni de la porte ni de l'effectif.}
+Sur toutes les largeurs et toutes les populations, la bande mouillée retarde la première
+moitié de \num{0.29} à \SI{0.63}{\second}, sur sept à dix graines sur dix
+(tableaux~\ref{tab:e4-porte} et~\ref{tab:e4-population}). Les relances écrêtées ont lieu au
+bord du bassin, et la porte n'en garde pas de trace. Même saturée, à \SI{0.8}{\metre}, elle
+garde son débit, et $\Delta t_{100}=\SI{0.48 \pm 0.47}{\second}$ (huit graines sur dix)
+n'est pas confirmé sur les graines 11 à 20 ($\SI{0.03 \pm 0.53}{\second}$, cinq sur dix).
 
-\paragraph{Une plage glissante jusqu'à une porte saturée fait apparaître l'inertie.}
-Pour la mettre à l'épreuve, on mouille la plage jusqu'à la porte saturée de
-\SI{0.8}{\metre}, puis on baisse l'adhérence du mouillé (tableau~\ref{tab:e4-inertie}).
-Mouiller jusqu'à la porte ne suffit pas : à l'adhérence de référence, l'écart reste de
-quelques centièmes de seconde. En revanche, dès que l'adhérence descend à
-\SI{2}{\metre\per\second\squared}, l'écart devient systématique (dix graines sur dix) :
-la porte perd \SI{4}{\percent} de son débit et la dernière sortie recule de
-\SI{2.5}{\second}. À \SI{1}{\metre\per\second\squared}, la porte perd \SI{19}{\percent}
-de son débit et l'évacuation s'allonge de \SI{14}{\second}, soit \SI{20}{\percent}. C'est
-ce qu'annonce l'hypothèse inertielle. Un baigneur qui freine mal ne perd rien : la projection
-l'arrête contre celui qui le précède. Ce qui coûte du débit, c'est la relance. À
-\SI{1}{\metre\per\second\squared}, retrouver \SI{1}{\metre\per\second} depuis l'arrêt prend
-\SI{1}{\second} au lieu de \SI{0.34}{\second} sur le sec. Nous l'interprétons ainsi, sans
-l'avoir mesuré directement : dans le va-et-vient de la file, chaque baigneur repart plus
-lentement, et la porte saturée écoule moins de monde. L'effet demande une adhérence bien plus
-faible que le seuil de glissance de Kendzior (\num{0.34}~$g$), et un sol glissant au contact
-de la file.
+\paragraph{Un carrelage mouillé jusqu'à une porte saturée la ralentit.}
+Pour mettre l'hypothèse inertielle à l'épreuve, on mouille toute la plage, jusqu'à la porte
+saturée de \SI{0.8}{\metre} (tableau~\ref{tab:e4-inertie}). Avec le carrelage mouillé de la
+référence, la porte perd \SI{14}{\percent} de son débit, la moitié des baigneurs sort
+\SI{3.8}{\second} plus tard et le dernier \SI{9.5}{\second} plus tard, soit
+\SI{13}{\percent} de plus, sur les dix graines. C'est confirmé sur dix nouvelles graines (11
+à 20), fixées avant la relance : $\Delta t_{50}=\SI{3.74 \pm 0.70}{\second}$ et
+$\Delta t_{100}=\SI{8.89 \pm 0.86}{\second}$, positifs sur les dix, et \SI{13}{\percent} de
+débit perdu. Le mouillé ne soulage donc pas la porte : il la ralentit, comme l'annonce
+l'hypothèse inertielle.
+
+L'adhérence disponible règle l'ampleur de l'effet. Balayée sans frottement de marche, où la
+valeur donnée sert tout entière à manœuvrer, elle encadre la référence : à
+\SI{2}{\metre\per\second\squared}, la porte perd \SI{4}{\percent} de son débit et la dernière
+sortie recule de \SI{2.5}{\second} ; à \SI{1}{\metre\per\second\squared}, \SI{19}{\percent}
+et \SI{14}{\second} ; à \SI{3.3}{\metre\per\second\squared}, l'écart reste de quelques
+centièmes de seconde. Un baigneur qui freine mal ne perd rien : la projection l'arrête contre
+celui qui le précède. Ce qui coûte du débit, c'est la relance : retrouver
+\SI{1}{\metre\per\second} depuis l'arrêt prend \SI{0.75}{\second} sur le carrelage mouillé
+et \SI{1}{\second} à \SI{1}{\metre\per\second\squared}, au lieu de \SI{0.34}{\second} sur
+le sec. Nous l'interprétons ainsi, sans l'avoir mesuré directement : dans le va-et-vient de
+la file, chaque baigneur repart plus lentement, et la porte saturée écoule moins de monde.
+L'effet ne demande pas un sol savonneux : un carrelage mouillé ordinaire suffit, dès lors
+que la marche consomme une part de son adhérence. Il demande en revanche un sol glissant au
+contact de la file.
 
 \begin{table}[ht]
 \centering
 \caption{Plage mouillée jusqu'à la porte, porte saturée de \SI{0.8}{\metre} : effet de
-l'adhérence du mouillé. Dix graines, écart apparié mouillé -- sec. Reproduction :
-\texttt{viscocrowd balayer-piscine experiments/piscine.yaml --parametre adherence\_mouille
---valeurs 1 2 3.3 --fixer largeur\_porte=0.8 largeur\_mouillee=20 --graines 1 2 3 4 5 6 7 8 9
-10}.}
+l'adhérence $a_{\max}$ qui reste pour manœuvrer sur le mouillé. Dix graines, écart apparié
+mouillé -- sec. Ligne de référence : carrelage mouillé ($\mu g=\SI{3.3}{\metre\per\second\squared}$)
+moins le frottement de marche, sol sec à \SI{3.94}{\metre\per\second\squared}. Autres lignes :
+sans frottement de marche, sol sec à \SI{5.9}{\metre\per\second\squared}. $^*$~Au pas fin
+$\dt/2$, comme le demandent nos critères (\num{6.52} (\num{0.87}) au pas de référence,
+section~\ref{sec:sensibilite}). Reproduction : \texttt{viscocrowd rejouer-campagne
+experiments/campagne-finale.yaml --seulement e4-mouille-porte-saturee
+e4-adherence-porte-saturee}.}
 \label{tab:e4-inertie}
 \begin{tabular}{rrrrr}
 \toprule
 $a_{\max}$ mouillé (\si{\metre\per\second\squared}) & $J_s$ mouillé (pers/(m$\cdot$s)) &
 $\Delta t_{50}$ (s) & $\Delta t_{100}$ (s) & Graines $\Delta t_{100}>0$ \\
 \midrule
-3,3 (adhérence de référence) & 2,24 (0,03) & 0,05 (0,19) & 0,09 (0,41) & 6/10 \\
+3,3 (sans frottement de marche) & 2,24 (0,02) & 0,05 (0,19) & 0,08 (0,41) & 6/10 \\
 2 & 2,15 (0,01) & 0,92 (0,45) & 2,47 (0,51) & 10/10 \\
-1 & 1,81 (0,03) & 6,53 (0,87) & 13,95 (1,53) & 10/10 \\
+1,34 (référence) & 1,92 (0,01) & 3,80 (0,32) & 9,54 (0,71) & 10/10 \\
+1 & 1,81 (0,04) & 6,09$^*$ (0,76) & 13,80 (1,62) & 10/10 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Cet effet est confirmé sur dix nouvelles graines (11 à 20), fixées avant la relance comme le
-demandent nos critères d'acceptation : la même commande avec \texttt{--graines 11 \ldots\ 20}
-donne $\Delta t_{100}=\SI{13.48 \pm 1.65}{\second}$ à \SI{1}{\metre\per\second\squared} et
-\SI{2.38 \pm 1.12}{\second} à \SI{2}{\metre\per\second\squared}, positifs sur dix graines sur
-dix, et \SI{-0.33 \pm 0.80}{\second} (deux graines sur dix) à l'adhérence de référence. Le
-débit spécifique du mouillé y vaut \num{1.81} et \num{2.14}~pers/(\si{\metre\second}), contre
-\num{2.23} pour le témoin sec.
+Les lignes à 1 et \SI{2}{\metre\per\second\squared} avaient été confirmées de la même façon
+avant l'ajout du frottement de marche : sur les graines 11 à 20, $\Delta t_{100}$ y valait
+\SI{13.48 \pm 1.65}{\second} et \SI{2.38 \pm 1.12}{\second}, positif sur dix graines sur dix.
 
 Un témoin attribue cet effet à la file. À la même adhérence de
 \SI{1}{\metre\per\second\squared}, mais sur la seule bande de \SI{3}{\metre}, loin de la
 porte, avec la même porte saturée et la même régulation, la porte garde son débit
-($\Delta J_s = \num{0.000 \pm 0.022}$~pers/(\si{\metre\second})) et la dernière sortie ne
-recule que de \SI{0.57 \pm 0.56}{\second}, contre \SI{13.95}{\second} quand le mouillé
-atteint la file. Ces écarts ne tiennent pas au pas de temps : à $\Delta t/2$,
-$\Delta t_{100}$ et $\Delta J_s$ ne bougent que de \SI{1}{\percent} de leur erreur standard.
+($\Delta J_s = \num{0.001 \pm 0.022}$~pers/(\si{\metre\second})) et la dernière sortie ne
+recule que de \SI{0.55 \pm 0.55}{\second}, contre \SI{13.80}{\second} quand le mouillé
+atteint la file. De même, à l'adhérence de référence, la bande de \SI{3}{\metre} ne coûte que
+\SI{0.48}{\second} sur $t_{100}$, contre \SI{9.54}{\second} pour la plage mouillée jusqu'à la
+porte. Ces écarts ne tiennent pas au pas de temps : à $\dt/2$, $\Delta t_{100}$ et
+$\Delta J_s$ bougent de moins d'une demi-erreur standard, et à l'adhérence de référence,
+$\Delta t_{50}$ aussi (section~\ref{sec:sensibilite}).
 
 \paragraph{Le diagramme fondamental se déplace devant la porte.}
 C'est la question posée en introduction. La figure~\ref{fig:diagramme-piscine} mesure la
-relation densité--vitesse devant la porte saturée, dans la configuration où l'effet apparaît
-(plage glissante à \SI{1}{\metre\per\second\squared} jusqu'à la porte), avec la même méthode
-que pour E0. Sur la plage sèche, la densité ne dépasse jamais \num{2}~pers/\si{\metre\squared}.
+relation densité--vitesse devant la porte saturée, dans la configuration où l'effet est le
+plus fort (plage à \SI{1}{\metre\per\second\squared} jusqu'à la porte, sans frottement de
+marche), avec la même méthode que pour E0. La campagne finale redonne ces chiffres. Sur la plage sèche, la densité ne dépasse jamais \num{2}~pers/\si{\metre\squared}.
 Sur la plage glissante, \SI{30}{\percent} des instants la dépassent, jusqu'à
 \num{3.9}~pers/\si{\metre\squared}. À densité égale, entre 1,1 et
 \num{1.7}~pers/\si{\metre\squared}, où chaque sol compte des centaines d'instants, la file
@@ -411,11 +484,11 @@ la même porte, les deux diagrammes se superposent à quelques centièmes de m/s
 \includegraphics[width=\linewidth]{fig09_diagramme_piscine}
 \caption{Diagramme fondamental devant la porte saturée de \SI{0.8}{\metre}, plage sèche
 (témoin) et plage mouillée très glissante ($a_{\max}=\SI{1}{\metre\per\second\squared}$
-jusqu'à la porte), dix graines
+jusqu'à la porte, sans frottement de marche), dix graines
 appariées. Zone de \SI{1.8}{\metre}$\times$\SI{2}{\metre} devant la porte ; barres :
 moyenne et écart-type par classe de \num{0.25}~pers/\si{\metre\squared}. Reproduction :
 \texttt{viscocrowd diagramme-piscine experiments/piscine.yaml --graines 1 2 3 4 5 6 7 8 9 10
---fixer largeur\_porte=0.8 largeur\_mouillee=20 adherence\_mouille=1 --figure
-report/figures} (manifeste, \texttt{fig09}).}
+--fixer largeur\_porte=0.8 largeur\_mouillee=20 adherence\_mouille=1 frottement\_marche=0
+--figure report/figures} (manifeste, \texttt{fig09}).}
 \label{fig:diagramme-piscine}
 \end{figure}

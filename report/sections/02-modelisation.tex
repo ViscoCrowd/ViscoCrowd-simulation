@@ -139,11 +139,26 @@ Kendzior~\cite{kendzior2023} trouve qu'un coefficient dynamique inférieur ou
 égal à \num{0.34} est perçu comme glissant, et un coefficient supérieur ou égal
 à \num{0.60} comme non glissant. Nous retenons ces deux seuils comme coefficients
 disponibles du carrelage mouillé et du sol sec, d'où
-$a_{\max}=\SI{3.3}{\metre\per\second\squared}$ et
+$\mu g=\SI{3.3}{\metre\per\second\squared}$ et
 \SI{5.9}{\metre\per\second\squared}. C'est une hypothèse : un seuil de
 perception n'est pas une mesure du frottement sous une foule qui court. Dans
 l'eau, la poussée d'Archimède réduit le poids apparent, d'environ moitié dans
 un petit bain, d'où $0{,}34\,g\times 0{,}5\approx\SI{1.67}{\metre\per\second\squared}$.
+
+\paragraph{Frottement consommé par la marche.}
+Ce frottement disponible ne sert pas tout entier à manœuvrer : chaque pas en consomme une
+part, même à vitesse constante. Le frottement requis par la marche normale vaut
+\num{0.207 \pm 0.027}~\cite{beschorner2016}, et \num{0.24} en course pieds nus à
+\SI{3.5}{\metre\per\second}~\cite{vidal2017}. Sur les deux sols de marche, nous retirons
+$\mu_{\text{m}}=\num{0.20}$ de l'adhérence :
+\[
+a_{\max}=(\mu-\mu_{\text{m}})\,g,
+\]
+soit \SI{1.34}{\metre\per\second\squared} sur le carrelage mouillé et
+\SI{3.94}{\metre\per\second\squared} sur le sol sec ; l'eau n'est pas concernée. Les valeurs
+sont sourcées, mais la soustraction, où la marche et la manœuvre se partagent la traction du
+sol, est notre hypothèse. L'effet du mouillé en dépend entièrement
+(section~\ref{sec:e2}).
 
 \paragraph{Vitesses et relaxation.}
 Dans un petit bain de \SI{0.7}{\metre} d'eau calme, la vitesse de progression
@@ -151,8 +166,9 @@ suit $s=0{,}53\,A^{-0{,}19}$ avec $A=d^2/2$ (\si{\metre\squared}), où $d$ est l
 Shirvani et al.~\cite{shirvani2020}, soit \SI{0.69}{\metre\per\second}. Sur la
 plage, la vitesse de marche libre est celle de
 Weidmann~\cite{weidmann1993}, \SI{1.34}{\metre\per\second}, sur sol mouillé
-comme sur sol sec. Le temps de relaxation vaut \SI{0.5}{\second} sur les trois
-sols, comme chez Helbing et al.~\cite{helbing2000} : aucune source ne donne un
+comme sur sol sec : prévenus qu'un sol est glissant, des marcheurs gardent leur longueur de
+pas et augmentent leur cadence, sans ralentir~\cite{cham2009}. Le temps de relaxation vaut
+\SI{0.5}{\second} sur les trois sols, comme chez Helbing et al.~\cite{helbing2000} : aucune source ne donne un
 $\tau$ propre au carrelage mouillé, et un $\tau$ commun fait que le mouillé ne
 diffère du sec \emph{que} par l'adhérence, ce qui isole l'effet étudié. Le
 tableau~\ref{tab:milieux} résume ces valeurs.
@@ -160,18 +176,19 @@ tableau~\ref{tab:milieux} résume ces valeurs.
 \begin{table}[ht]
 \centering
 \caption{Paramètres des trois milieux, avant application du facteur de panique
-$\kappa=1{,}5$ à la vitesse. Le carrelage mouillé est une bande de
-\SI{3}{\metre} autour du bassin, remplacée par du sol sec dans la campagne
+$\kappa=1{,}5$ à la vitesse. $\mu g$ : adhérence du sol ; $a_{\max}$ : ce qu'il en reste
+pour manœuvrer, une fois retiré le frottement consommé par la marche. Le carrelage mouillé
+est une bande de \SI{3}{\metre} autour du bassin, remplacée par du sol sec dans la campagne
 témoin E1.}
 \label{tab:milieux}
-\begin{tabular}{lrrrl}
+\begin{tabular}{lrrrrl}
 \toprule
 Milieu & $s_m$ (\si{\metre\per\second}) & $\tau$ (\si{\second})
-& $a_{\max}$ (\si{\metre\per\second\squared}) & Sources \\
+& $\mu g$ (\si{\metre\per\second\squared}) & $a_{\max}$ (\si{\metre\per\second\squared}) & Sources \\
 \midrule
-Eau, petit bain & 0,69 & 0,5 & 1,67 & \cite{shirvani2020}, hypothèse de poids apparent \\
-Carrelage mouillé & 1,34 & 0,5 & 3,3 & \cite{weidmann1993,kendzior2023} \\
-Sol sec & 1,34 & 0,5 & 5,9 & \cite{weidmann1993,kendzior2023} \\
+Eau, petit bain & 0,69 & 0,5 & 1,67 & 1,67 & \cite{shirvani2020}, hypothèse de poids apparent \\
+Carrelage mouillé & 1,34 & 0,5 & 3,3 & 1,34 & \cite{weidmann1993,kendzior2023,beschorner2016} \\
+Sol sec & 1,34 & 0,5 & 5,9 & 3,94 & \cite{weidmann1993,kendzior2023,beschorner2016} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -179,10 +196,12 @@ Sol sec & 1,34 & 0,5 & 5,9 & \cite{weidmann1993,kendzior2023} \\
 \paragraph{Où se loge l'inertie.}
 À la vitesse souhaitée de panique, $U\approx\SI{2.01}{\metre\per\second}$,
 repartir de l'arrêt demande $U/\tau\approx\SI{4.0}{\metre\per\second\squared}$.
-C'est moins que les \SI{5.9}{\metre\per\second\squared} du sol sec, mais plus que
-les \SI{3.3}{\metre\per\second\squared} du mouillé : seul le mouillé écrête
-l'accélération, et un agent n'y peut ni freiner ni tourner aussi vite qu'il le
-voudrait. Ce contraste porte l'effet d'inertie de la problématique.
+Le sol sec en laisse \SI{3.94}{\metre\per\second\squared} : il n'écrête que le tout début de
+la relance. Le mouillé n'en laisse que \SI{1.34}{\metre\per\second\squared} : un agent y
+repart à accélération constante jusqu'à \SI{1.34}{\metre\per\second}, et n'y peut ni freiner
+ni tourner aussi vite qu'il le voudrait. Ce contraste porte l'effet d'inertie de la
+problématique. Sans le frottement de marche, le mouillé laisserait
+\SI{3.3}{\metre\per\second\squared}, à peine moins que la demande.
 
 \subsection{Principe d'exclusion}
 \label{sec:exclusion}
