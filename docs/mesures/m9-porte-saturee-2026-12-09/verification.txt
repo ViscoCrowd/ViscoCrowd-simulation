@@ -1,0 +1,11 @@
+commit 3cf4e342a8bacdcfaab35896c97b0070e15a5043, modifications_locales = False
+fixes {'largeur_porte': 0.8, 'largeur_mouillee': 20.0}, graines [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  t50   brute  +45.785 ->  +45.738 (ecart -0.046, 0.28 ES) rempli
+  t50   D       +3.803 ->   +3.795 (ecart -0.009, 0.09 ES) rempli
+  t90   brute  +73.203 ->  +73.126 (ecart -0.077, 0.41 ES) rempli
+  t90   D       +9.013 ->   +8.863 (ecart -0.150, 1.08 ES) NON rempli
+  t100  brute  +80.114 ->  +79.991 (ecart -0.123, 0.63 ES) rempli
+  t100  D       +9.538 ->   +9.441 (ecart -0.097, 0.43 ES) rempli
+  debit brute   +1.922 ->   +1.926 (ecart +0.004, 0.96 ES) rempli
+  debit D       -0.317 ->   -0.314 (ecart +0.003, 0.33 ES) rempli
+  a dt/2 : Dt50 > 0 sur 10/10, Dt100 > 0 sur 10/10
