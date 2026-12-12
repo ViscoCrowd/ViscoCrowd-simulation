@@ -1,0 +1,17 @@
+$ viscocrowd diagramme-piscine experiments/piscine.yaml --graines 1 2 3 4 5 6 7 8 9 10 --fixer largeur_porte=0.8 --sortie data/finale/m8-piscine-porte-saturee.json
+M8, piscine devant la porte — graines [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], fixes {'largeur_porte': 0.8}
+ecart-type = dispersion des etats, pas incertitude (points correles)
+   rho  pts sec          v sec  pts mouille      v mouille  v Weidmann
+  0.12     1102   1.650 ± 0.454         1104   1.633 ± 0.464       1.340
+  0.38      285   0.936 ± 0.442          291   0.946 ± 0.432       1.328
+  0.62      681   0.674 ± 0.173          860   0.656 ± 0.152       1.251
+  0.88     2887   0.577 ± 0.073         2845   0.568 ± 0.073       1.125
+  1.12      769   0.538 ± 0.097          633   0.535 ± 0.099       0.991
+  1.38      271   0.496 ± 0.072          265   0.497 ± 0.086       0.865
+  1.62       91   0.456 ± 0.086           91   0.484 ± 0.092       0.752
+  1.88       10   0.395 ± 0.034           16   0.411 ± 0.038       0.652
+  2.12        0     nan ± nan              3   0.401 ± 0.039       0.564
+Bilan : data\finale\m8-piscine-porte-saturee.json
+Temps d'execution : 1081.5 s
+
+# 1081.5 s, code 0
