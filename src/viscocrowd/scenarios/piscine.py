@@ -61,6 +61,7 @@ from viscocrowd.model.choix_site import (
 )
 from viscocrowd.model.chutes import EvenementChute, GestionnaireChutes, ParametresChutes
 from viscocrowd.model.egouttage import ChampEgouttage, debit_egouttage
+from viscocrowd.model.espacement import facteur_espacement
 from viscocrowd.model.fluctuations import ParametresFluctuations, ProcessusFluctuations
 from viscocrowd.model.guidage_piscine import GuidagePiscine
 from viscocrowd.model.milieu import (
@@ -790,22 +791,49 @@ def simuler_piscine(
                 plagistes = actifs[etat[actifs] == PLAGE]
                 if plagistes.size > 0:
                     sols = [p.parametres_milieux[Milieu(m)] for m in carte(x[plagistes])]
-                    direction = guidage(
-                        State(x=x[plagistes], v=v[plagistes], r=r_pas[plagistes], t=t)
+                    xp, vp, rp = x[plagistes], v[plagistes], r_pas[plagistes]
+                    tau_p = np.array([sol.relaxation for sol in sols])
+                    amax_p = np.array([sol.acceleration_max for sol in sols])
+                    e_plage = guidage(State(x=xp, v=vp, r=rp, t=t))
+                    e_eff = gestionnaire.vitesses_desirees_effectives(
+                        x=xp,
+                        vitesse_desiree_nominale=e_plage,
+                        rayons_nominaux=r[plagistes],
+                        indices=plagistes,
                     )
-                    vitesses = p.facteur_vitesse * np.array([sol.vitesse for sol in sols])
+                    if reactions is not None:
+                        e_eff = np.array(e_eff, dtype=float)
+                        e_eff[t < reactions[plagistes]] = 0.0
+                    v_nom = p.facteur_vitesse * np.array([sol.vitesse for sol in sols])
+                    if navigation is not None:
+                        v_nom = v_nom * np.asarray(facteurs_navigation[plagistes], dtype=float)
+                    v_des = v_nom
+                    if p.temps_espacement is not None:
+                        v_des = v_des * facteur_espacement(
+                            xp, rp, e_eff, guidage.temps(xp), v_des, p.temps_espacement
+                        )
+                    u_eff = v_des[:, None] * e_eff
+                    if navigation is not None:
+                        u_eff = vitesses_souhaitees(
+                            xp, vp, rp, v_nom, e_eff, tau_p, scene, navigation, guidage.temps(xp)
+                        )
+                    if reactions is not None:
+                        u_eff[t < reactions[plagistes]] = 0.0
                     gestionnaire.mettre_a_jour(
                         instant=t,
                         dt=p.dt,
-                        x=x[plagistes],
-                        v=v[plagistes],
-                        vitesse_desiree=vitesses[:, None] * direction,
-                        a_max=np.array([sol.acceleration_max for sol in sols]),
-                        tau=np.array([sol.relaxation for sol in sols]),
+                        x=xp,
+                        v=vp,
+                        vitesse_desiree=u_eff,
+                        a_max=amax_p,
+                        tau=tau_p,
                         rayons_nominaux=r[plagistes],
                         indices=plagistes,
                         correction_projection=correction_derniere[plagistes],
                     )
+                    # Un agent releve a l'instant t retrouve aussitot son rayon debout, et un
+                    # agent qui vient de tomber part de r (progression = 0 a t0 = t).
+                    r_pas = gestionnaire.rayons_effectifs(r, instant=t)
 
             nouveau = pas_semi_implicite(
                 State(x=x[actifs], v=v[actifs], r=r_pas[actifs], t=t),
