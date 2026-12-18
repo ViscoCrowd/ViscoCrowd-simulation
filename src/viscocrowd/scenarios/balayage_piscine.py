@@ -223,6 +223,13 @@ PARAMETRES = {
         "acceleration maximale dans l'eau (hypothese de poids apparent, sensibilite)",
         ("parametres_milieux", "EAU", "acceleration_max"),
     ),
+    "bruit_amplitude": ParametreBalaye(
+        "E3",
+        "m/s",
+        "ecart-type stationnaire des fluctuations dynamiques d'Ornstein-Uhlenbeck sur la "
+        "vitesse desiree (active bruit_marche avec correlation=0.5 s, borne_sigma=3)",
+        ("bruit_marche", "amplitude"),
+    ),
 }
 
 

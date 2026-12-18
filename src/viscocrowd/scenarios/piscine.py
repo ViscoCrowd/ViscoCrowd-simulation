@@ -61,6 +61,7 @@ from viscocrowd.model.choix_site import (
 )
 from viscocrowd.model.chutes import EvenementChute, GestionnaireChutes, ParametresChutes
 from viscocrowd.model.egouttage import ChampEgouttage, debit_egouttage
+from viscocrowd.model.fluctuations import ParametresFluctuations, ProcessusFluctuations
 from viscocrowd.model.guidage_piscine import GuidagePiscine
 from viscocrowd.model.milieu import (
     Milieu,
@@ -121,6 +122,9 @@ class ParametresPiscine:
     # sols de plage, mouille et sec, la part que chaque pas consomme deja
     # (`model.milieu.avec_frottement_marche`). None : adherence entiere, comme avant #201.
     frottement_marche: float | None = None
+    # Fluctuations dynamiques de la marche (facultatif, `model.fluctuations`) : processus
+    # d'Ornstein-Uhlenbeck sur la vitesse desiree, flux RNG 4. None : modele deterministe.
+    bruit_marche: ParametresFluctuations | dict | None = None
     piscine: Piscine = field(init=False, repr=False, compare=False)
 
     def __post_init__(self) -> None:
@@ -142,6 +146,15 @@ class ParametresPiscine:
             elif not isinstance(self.chutes, ParametresChutes):
                 raise ValueError(
                     "chutes doit etre un dictionnaire ou une instance de ParametresChutes"
+                )
+        if self.bruit_marche is not None:
+            if isinstance(self.bruit_marche, dict):
+                object.__setattr__(
+                    self, "bruit_marche", ParametresFluctuations(**self.bruit_marche)
+                )
+            elif not isinstance(self.bruit_marche, ParametresFluctuations):
+                raise ValueError(
+                    "bruit_marche doit etre un dictionnaire ou un ParametresFluctuations"
                 )
         if self.temps_espacement is not None and (
             type(self.temps_espacement) not in (int, float)
@@ -288,6 +301,8 @@ class ParametresPiscine:
                 facteur_eau *= self.navigation.facteur_maximal
             vitesse_eau = self.facteur_vitesse * milieux[Milieu.EAU].vitesse * facteur_eau
             vitesse_max = max(vitesse_max, vitesse_eau)
+        if self.bruit_marche is not None:
+            vitesse_max += self.bruit_marche.norme_maximale
         if self.dt * vitesse_max > self.rayon / 5:
             raise ValueError("dt trop grand : deplacement souhaite par pas > rayon/5")
         if self.egouttage is not None and self.egouttage["pas"] > self.rayon / 2:
@@ -332,6 +347,8 @@ class ParametresPiscine:
             resultat["chutes"] = asdict(self.chutes)
         if self.navigation is not None:
             resultat["navigation"] = asdict(self.navigation)
+        if self.bruit_marche is not None:
+            resultat["bruit_marche"] = asdict(self.bruit_marche)
         geometrie = {
             **self.geometrie,
             "echelles": [list(e) for e in self.piscine.echelles],
@@ -637,6 +654,16 @@ def simuler_piscine(
         direction[t < reactions[actifs]] = 0.0
         return direction
 
+    fluctuations = (
+        None
+        if p.bruit_marche is None
+        else ProcessusFluctuations(p.n_agents, p.bruit_marche, p.graine)
+    )
+
+    def perturbation_marche(etat_courant: State, dt_pas: float) -> np.ndarray:
+        autorises = None if reactions is None else (t >= reactions[actifs])
+        return fluctuations.avancer(dt_pas, actifs, autorises=autorises)
+
     # L'adherence disponible pour manoeuvrer : celle du sol, moins ce que la marche en
     # consomme (#201). Le module de chutes garde l'adherence entiere du sol, mu g : la loi
     # de glissade qui tiendrait compte de la marche reste a calibrer (#130).
@@ -653,6 +680,7 @@ def simuler_piscine(
             facteur_individuel if navigation is not None or facteur_eau is not None else None
         ),
         vitesse_souhaitee=vitesse_navigation if navigation is not None else None,
+        perturbation=perturbation_marche if fluctuations is not None else None,
     )
     # La bousculade lit la correction de projection du pas : on garde la vitesse libre
     # calculee par le pas lui-meme, au lieu de rappeler le guidage (revue de #102).
