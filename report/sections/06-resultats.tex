@@ -301,11 +301,17 @@ Sur $t_{100}$, l'écart varie davantage d'une graine à l'autre (écart-type
 sites, donc le dernier sorti. La bande mouillée est séparée de la porte par \SI{17}{\metre} de
 sol sec : les relances écrêtées ont lieu près du bassin, et le débit de la porte n'en garde pas
 de trace. La section~\ref{sec:e4} amène le sol mouillé jusqu'à une porte saturée. Le module
-de chutes, désactivé dans ce rapport, ouvrirait une autre voie. Dans une campagne exploratoire, qui
-balaie ses taux faute de source, la même bande mouillée retarde $t_{100}$ de 6 à
-\SI{25}{\second}, surtout par effet domino, mais avec 57 à 252 chutes pour 100 baigneurs
-(\texttt{docs/balayages-piscine.md}). Ce n'est pas un résultat : l'amplitude y dépend
-entièrement de taux non calibrés.
+de chutes, désactivé dans ce rapport, ouvre une autre voie exploratoire : une première mesure,
+qui évaluait la glissade sur la vitesse désirée avant régulation d'espacement, faisait glisser
+sur place les baigneurs retenus en file (57 à 252 chutes pour 100 baigneurs, et une explosion
+artificielle à $r_{\text{terre}}=r$). Une fois la glissade branchée sur la vitesse désirée
+effectivement régulée, \SI{94}{\percent} de ces chutes parasites disparaissent sans frottement de
+marche (\num{6.9} au lieu de \num{115.0} au point par défaut), l'anomalie à $r_{\text{terre}}=r$
+s'efface, et la référence finale compte \num{4.1} à \num{33.8} chutes pour
+$\lambda_{\text{chute}}\in[\num{0.5},\num{2.0}]~\si{\per\second}$, retardant $t_{100}$ de
+\num{1.5} à \SI{5.1}{\second} sur 9 à 10 graines sur 10
+(\texttt{docs/balayages-piscine.md}). Ce n'est toujours pas un résultat retenu : l'amplitude
+reste gouvernée par des taux $\lambda_{\text{chute}}$ et $\lambda_{\text{domino}}$ non calibrés.
 
 \subsection{Sensibilite aux parametres de scenario}
 \label{sec:e4}
