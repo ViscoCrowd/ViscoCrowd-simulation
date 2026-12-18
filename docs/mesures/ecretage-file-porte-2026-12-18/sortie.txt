@@ -1,0 +1,25 @@
+Diagnostic des accelerations ecretees (10 graines, pers.s par evacuation)
+
+Commit : 9f32297a58c20aebfd1ec22c65c17a6e682ea11f (modifications_locales=False)
+
+Violation paroi max : 1.776e-15 m
+
+
+== TOUTE LA PLAGE ==
+cas                   marche (pers.s)         relance        freinage          virage  part relance
+e1_sec_12              2118.3±76.1      1.18±0.20     0.01±0.01     0.39±0.24         74.4 %
+e2_mouille_3m_12       2160.6±92.8    112.53±4.56    38.66±3.61     0.48±0.37         74.2 %
+porte08_sec            3162.6±110.0     1.18±0.20     0.02±0.01     0.39±0.24         74.2 %
+porte08_mouille20      3578.4±132.0   174.79±3.86    79.59±4.03     0.54±0.37         68.6 %
+porte08_a1             3739.7±155.9   283.58±8.30   149.66±8.47    12.44±0.68         63.6 %
+
+== ZONE PORTE (1,8 x 2,0 m) ==
+cas                   marche (pers.s)         relance        freinage          virage  part relance
+e1_sec_12               114.4±6.4       0.00±0.00     0.00±0.00     0.00±0.00          0.0 %
+e2_mouille_3m_12        113.6±7.3       0.00±0.00     0.00±0.00     0.00±0.00          0.0 %
+porte08_sec             332.5±11.7      0.00±0.00     0.00±0.00     0.00±0.00          0.0 %
+porte08_mouille20       448.1±19.8     47.56±1.29     7.10±2.65     0.04±0.05         86.9 %
+porte08_a1              648.9±41.9     52.28±2.75    19.64±5.23     0.82±0.42         71.9 %
+
+Carte : carte_ecretage_porte_saturee.png
+Temps d'execution : 82.7 s
