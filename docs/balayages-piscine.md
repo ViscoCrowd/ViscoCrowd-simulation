@@ -652,6 +652,38 @@ Ce qu'on en retient :
    comme pour le domino. Sur 10 graines, une dépendance de l'ordre de 20 % ne peut pas être
    exclue.
 
+### Correctif du 18 décembre 2026 : vitesse désirée effectivement régulée
+
+L'audit du couplage entre `piscine.py` et `GestionnaireChutes` a identifié l'origine des points 3
+et 4 ci-dessus : `mettre_a_jour` recevait la vitesse désirée nominale non régulée (`2,01 m/s`),
+sans appliquer `facteur_espacement` (`T = 0,35 s`), le contournement des corps à terre ni la
+navigation. Un baigneur immobilisé en file le long du bassin (`v ≈ 0`, `U_eff ≈ 0`) subissait donc
+une demande fictive `4,02 > 3,3 m/s²` à chaque pas — particulièrement à `r_terre = r`, où les
+suivants s'alignaient derrière le corps au lieu d'être déviés par un obstacle élargi (`1,5 r`).
+
+Remesure sur les mêmes 10 graines après branchement sur `U_eff`
+([`mesures/chutes-corrigee-2026-12-18/`](mesures/chutes-corrigee-2026-12-18/)) :
+
+| Configuration | Cas | Glissades | Domino | Total | t100 mouillé (s) | Δ t50 (s) | Δ t100 (s) | Δ t100 > 0 |
+|---|---|---|---|---|---|---|---|---|
+| Sans RCOF (idem 16 nov.) | λ_chute = 0,5 /s | 0,6 | 2,4 | 3,0 | 51,28 ± 1,86 | −0,01 ± 0,10 | −0,07 ± 0,17 | 5/10 |
+| | λ_chute = 1 /s | 0,7 | 2,4 | 3,1 | 51,65 ± 1,39 | +0,18 ± 0,54 | +0,29 ± 1,05 | 6/10 |
+| | **λ_chute = 2 /s** | **1,6** | **5,3** | **6,9** | **51,24 ± 1,86** | **+0,03 ± 0,17** | **−0,11 ± 0,20** | **5/10** |
+| | λ_chute = 5 /s | 7,2 | 32,5 | 39,7 | 53,40 ± 4,29 | +0,93 ± 1,70 | +2,04 ± 3,89 | 7/10 |
+| | r_terre = 1,0 r | 2,1 | 4,3 | 6,4 | 51,33 ± 1,58 | +0,14 ± 0,31 | −0,02 ± 0,25 | 5/10 |
+| | r_terre = 2,0 r | 2,0 | 3,8 | 5,8 | 51,24 ± 1,91 | +0,01 ± 0,14 | −0,12 ± 0,18 | 4/10 |
+| Référence M7 (RCOF = 0,20) | λ_chute = 0,5 /s | 1,3 | 4,6 | 5,9 | 52,93 ± 3,36 | +1,00 ± 1,40 | +1,62 ± 2,64 | 9/10 |
+| | λ_chute = 1 /s | 1,5 | 2,6 | 4,1 | 52,80 ± 3,33 | +0,82 ± 1,39 | +1,48 ± 2,62 | 9/10 |
+| | **λ_chute = 2 /s** | **6,4** | **27,4** | **33,8** | **56,38 ± 6,35** | **+1,70 ± 1,57** | **+5,07 ± 5,99** | **10/10** |
+| | r_terre = 1,0 r | 4,7 | 10,6 | 15,3 | 53,49 ± 2,68 | +0,88 ± 0,72 | +2,17 ± 3,42 | 9/10 |
+| | r_terre = 2,0 r | 6,7 | 23,9 | 30,6 | 53,69 ± 3,58 | +1,68 ± 1,42 | +2,37 ± 2,81 | 10/10 |
+
+94 % des chutes du 16 novembre provenaient des glissades fictives à l'arrêt (6,9 au lieu de 115,0
+au point par défaut sans RCOF), et la non-monotonie paradoxale à `r_terre = r` disparaît. Sur la
+référence finale M7 (`frottement_marche = 0,20`), les effectifs redeviennent d'ordre plausible
+(4 à 6 chutes pour 100 baigneurs à `λ_chute ∈ [0,5 ; 1] /s`), tout en conservant un retard positif
+sur 9 à 10 graines sur 10.
+
 ## *Faster-is-slower* : la panique devant une porte saturée (17 novembre 2026)
 
 Question : au-delà d'un certain niveau de panique, aller plus vite fait-il sortir plus tard ?

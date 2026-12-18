@@ -86,3 +86,23 @@ class TestAnalyseScenarioEtArchive:
         assert image.exists() and image.stat().st_size > 0
         assert "relance" in capsys.readouterr().out
         assert main(["ecretage", str(archive), "--image", str(image)]) == 1
+
+    def test_style_rapport_axe_en_metres_sur_fond_blanc(self, tmp_path):
+        import matplotlib.pyplot as plt
+
+        from viscocrowd.viz.ecretage import figure_ecretage
+
+        r = simuler_piscine(parametres_reduits(duree=12.0))
+        fig, bilan = figure_ecretage(r, pas=0.5, style="rapport")
+        try:
+            ax = fig.axes[0]
+            assert ax.get_xlabel() == "x (m)"
+            assert ax.get_ylabel() == "y (m)"
+            assert bilan.duree_ecretee_totale >= 0.0
+        finally:
+            plt.close(fig)
+
+        archive = simuler_archive_reduite(tmp_path / "piscine.npz", duree=12.0)
+        image = tmp_path / "ecretage_rapport.png"
+        assert main(["ecretage", str(archive), "--image", str(image), "--style", "rapport"]) == 0
+        assert image.exists() and image.stat().st_size > 0
