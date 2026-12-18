@@ -1,9 +1,9 @@
-\section{Interpretation et analyse des resultats}
+\section{Interprétation et analyse des résultats}
 \label{sec:resultats}
 
 % Les reponses a la question posee en introduction.
 
-\subsection{Diagramme fondamental de reference}
+\subsection{Diagramme fondamental de référence}
 \label{sec:e0}
 
 Avant d'interpréter une évacuation, on compare le modèle à une mesure connue, en
@@ -27,7 +27,7 @@ Estimateur de la publication, du premier au dernier passage. Moyenne et
 écart-type sur dix graines. Sans réglage, la graine 10 se bouche à
 $b=\SI{0.8}{\metre}$ et la moyenne porte sur neuf écoulements ; les 99 autres
 simulations sont des écoulements, sans projection non convergée.
-Reproduction : \texttt{viscocrowd etalonner-goulot experiments/goulot.yaml --graines 1 2
+Reproduction : \texttt{viscocrowd etalonner-goulot experiments/goulot.yaml -{}-graines 1 2
 3 4 5 6 7 8 9 10}, avec \texttt{temps\_espacement} à \texttt{null} pour la première ligne.}
 \label{tab:e0}
 \begin{tabular}{lrrrrr}
@@ -130,11 +130,11 @@ spécifique (à droite) en fonction de la densité de Voronoï, cinq largeurs de
 \SI{1.2}{\metre}, dix graines, $T=\SI{0.35}{\second}$. Points gris : instants mesurés ;
 barres : moyenne et écart-type par classe de \num{0.25}~pers/\si{\metre\squared} (dispersion
 des états, pas incertitude). Reproduction : \texttt{viscocrowd diagramme-goulot
-experiments/goulot.yaml --figure report/figures} (manifeste, \texttt{fig08}).}
+experiments/goulot.yaml -{}-figure report/figures} (manifeste, \texttt{fig08}).}
 \label{fig:diagramme-e0}
 \end{figure}
 
-\subsection{Effet de l'extraction repartie}
+\subsection{Effet de l'extraction répartie}
 \label{sec:e1}
 
 La campagne E1 simule l'évacuation complète avec une plage entièrement sèche
@@ -161,7 +161,7 @@ $N=100$, tous sortis. Moyenne et écart-type ; $\Delta$ : écart apparié E2 -- 
 graine, et nombre de graines où il est positif. $t_{50}$, $t_{90}$, $t_{100}$ : instants de
 sortie définitive par la porte ; traversée : de la réintroduction sur la plage à la sortie ;
 $J_s=\Delta N/(\Delta t_{\text{flux}}\,b)$, entre la première et la dernière sortie.
-Reproduction : \texttt{viscocrowd comparer-piscine experiments/piscine.yaml --graines 1 2 3
+Reproduction : \texttt{viscocrowd comparer-piscine experiments/piscine.yaml -{}-graines 1 2 3
 4 5 6 7 8 9 10} ; graine par graine : identifiant \texttt{e3-frottement-marche} de
 \texttt{experiments/campagne-finale.yaml}, valeur 0,2.}
 \label{tab:e1}
@@ -208,7 +208,7 @@ contre \SI{27.3}{\second} pour le modèle régulé et \SI{25.4}{\second} pour la
 Seyfried et al. Le repère décrit une marche libre, et surestime la durée d'une vidange devant
 une porte pressée, dans le modèle comme dans l'expérience.
 
-\subsection{Effet de l'inertie du carrelage mouille}
+\subsection{Effet de l'inertie du carrelage mouillé}
 \label{sec:e2}
 
 La campagne E2 ajoute la bande de carrelage mouillé de \SI{3}{\metre} autour du bassin. Dans
@@ -253,7 +253,7 @@ fois, dix graines appariées, moyenne et écart-type, et nombre de graines où l
 positif. Navigation : la marche de Moussaïd et al.~\cite{moussaid2011} à
 $\tau=\SI{0.2}{\second}$ remplace la régulation, test de robustesse prévu avant la campagne ;
 avec elle, $\Delta t_{100}$ dépend du pas de temps et n'est pas interprété. Reproduction :
-\texttt{viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement e3-frottement-marche e3-relaxation e3-temps-espacement e3-vitesse-mouille
+\texttt{viscocrowd rejouer-campagne experiments/campagne-finale.yaml -{}-seulement e3-frottement-marche e3-relaxation e3-temps-espacement e3-vitesse-mouille
 e1-e2-navigation}.}
 \label{tab:e3-sensibilite}
 \begin{tabular}{llrrrr}
@@ -313,7 +313,7 @@ $\lambda_{\text{chute}}\in[\num{0.5},\num{2.0}]~\si{\per\second}$, retardant $t_
 (\texttt{docs/balayages-piscine.md}). Ce n'est toujours pas un résultat retenu : l'amplitude
 reste gouvernée par des taux $\lambda_{\text{chute}}$ et $\lambda_{\text{domino}}$ non calibrés.
 
-\subsection{Sensibilite aux parametres de scenario}
+\subsection{Sensibilité aux paramètres de scénario}
 \label{sec:e4}
 
 La campagne E4 fait varier un paramètre à la fois autour de la référence
@@ -327,8 +327,8 @@ n'est incomplète.
 \caption{E4 : effet de la largeur $b$ de la porte, témoin sec, dix graines (moyenne
 et écart-type). Le flux est le nombre de sorties par seconde, $J_s\,b$. Dernière
 colonne : écart apparié mouillé -- sec sur $t_{50}$, et nombre de graines où il est positif.
-Reproduction : \texttt{viscocrowd balayer-piscine experiments/piscine.yaml --parametre
-largeur\_porte --valeurs 0.8 1.0 1.2 1.6 --graines 1 2 3 4 5 6 7 8 9 10}.}
+Reproduction : \texttt{viscocrowd balayer-piscine experiments/piscine.yaml -{}-parametre
+largeur\_porte -{}-valeurs 0.8 1.0 1.2 1.6 -{}-graines 1 2 3 4 5 6 7 8 9 10}.}
 \label{tab:e4-porte}
 \small
 \begin{tabular}{rrrrrrr}
@@ -380,7 +380,7 @@ dix : le sol glissant suffit à reformer une file.
 dix graines (moyenne et écart-type). $\Delta t_{50}$ : écart apparié mouillé -- sec, et
 nombre de graines où il est positif. Avec la règle de déblocage des nageurs immobiles,
 qui ne change que la ligne $N=200$. Reproduction : \texttt{viscocrowd balayer-piscine
-experiments/piscine.yaml --parametre n\_agents --valeurs 50 100 150 200 --graines 1 2 3 4
+experiments/piscine.yaml -{}-parametre n\_agents -{}-valeurs 50 100 150 200 -{}-graines 1 2 3 4
 5 6 7 8 9 10}.}
 \label{tab:e4-population}
 \begin{tabular}{rrrrrr}
@@ -455,7 +455,7 @@ moins le frottement de marche, sol sec à \SI{3.94}{\metre\per\second\squared}. 
 sans frottement de marche, sol sec à \SI{5.9}{\metre\per\second\squared}. $^*$~Au pas fin
 $\dt/2$, comme le demandent nos critères (\num{6.52} (\num{0.87}) au pas de référence,
 section~\ref{sec:sensibilite}). Reproduction : \texttt{viscocrowd rejouer-campagne
-experiments/campagne-finale.yaml --seulement e4-mouille-porte-saturee
+experiments/campagne-finale.yaml -{}-seulement e4-mouille-porte-saturee
 e4-adherence-porte-saturee}.}
 \label{tab:e4-inertie}
 \begin{tabular}{rrrrr}
@@ -534,9 +534,9 @@ d'égouttage n'étant pas sourcés, cette expérience reste une étude de mécan
 jusqu'à la porte, sans frottement de marche), dix graines
 appariées. Zone de \SI{1.8}{\metre}$\times$\SI{2}{\metre} devant la porte ; barres :
 moyenne et écart-type par classe de \num{0.25}~pers/\si{\metre\squared}. Reproduction :
-\texttt{viscocrowd diagramme-piscine experiments/piscine.yaml --graines 1 2 3 4 5 6 7 8 9 10
---fixer largeur\_porte=0.8 largeur\_mouillee=20 adherence\_mouille=1 frottement\_marche=0
---figure report/figures} (manifeste, \texttt{fig09}).}
+\texttt{viscocrowd diagramme-piscine experiments/piscine.yaml -{}-graines 1 2 3 4 5 6 7 8 9 10
+-{}-fixer largeur\_porte=0.8 largeur\_mouillee=20 adherence\_mouille=1 frottement\_marche=0
+-{}-figure report/figures} (manifeste, \texttt{fig09}).}
 \label{fig:diagramme-piscine}
 \end{figure}
 
@@ -544,13 +544,15 @@ moyenne et écart-type par classe de \num{0.25}~pers/\si{\metre\squared}. Reprod
 \centering
 \includegraphics[width=0.92\linewidth]{fig11_ecretage_porte_saturee}
 \caption{Carte spatiale des accélérations écrêtées par l'adhérence sur la plage mouillée de
-référence jusqu'à la porte saturée de \SI{0.8}{\metre} (graine~1, cases de \SI{0.25}{\metre}).
+référence jusqu'à la porte saturée de \SI{0.8}{\metre} (graine~\num{20262027}, cases de
+\SI{0.25}{\metre}).
 En rouge : relance longitudinale écrêtée (\SI{86.9}{\percent} de l'écrêtage devant la porte sur
 dix graines) ; en bleu : freinage écrêté à l'entrée de la file (\SI{13.0}{\percent}) ; en
 ambre : virages aux coins du bassin. Reproduction : \texttt{viscocrowd simuler
-experiments/piscine.yaml --fixer largeur\_porte=0.8 largeur\_mouillee=20 --sortie
-data/p08\_m20.npz} puis \texttt{viscocrowd ecretage data/p08\_m20.npz --image
-report/figures/fig11\_ecretage\_porte\_saturee.png} (manifeste, \texttt{fig11}).}
+experiments/piscine.yaml -{}-fixer largeur\_porte=0.8 largeur\_mouillee=20 -{}-sortie
+data/p08\_m20.npz} puis \texttt{viscocrowd ecretage data/p08\_m20.npz -{}-image
+report/figures/fig11\_ecretage\_porte\_saturee.png -{}-style rapport} (manifeste,
+\texttt{fig11}).}
 \label{fig:ecretage-porte}
 \end{figure}
 
@@ -577,7 +579,9 @@ et vitesses individuelles tirées selon $\mathcal{N}(1,\num{0.15}^2)$ (tronquée
 de la référence (en haut : deux files indiennes collées au bassin puis deux lignes vers la
 porte) et la variante à navigation locale de Moussaïd et al.~\cite{moussaid2011} (en bas :
 étalement du flux sur la plage et amas réaliste devant la porte ; pointillés : limite de la
-bande mouillée de \SI{3}{\metre}). Reproduction : \texttt{docs/mesures/navigation-2026-11-17/}
+bande mouillée de \SI{3}{\metre}). Reproduction :
+\texttt{python docs/mesures/\allowbreak navigation-2026-11-17/\allowbreak tracer\_avant\_apres.py
+experiments/piscine.yaml -{}-sortie report/figures/fig10\_navigation\_avant\_apres.png}
 (manifeste, \texttt{fig10}).}
 \label{fig:navigation}
 \end{figure}

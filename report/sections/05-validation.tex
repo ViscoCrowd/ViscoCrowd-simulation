@@ -4,7 +4,7 @@
 % Une simulation qui tourne n'est pas une simulation juste.
 % Cette section doit donner des NOMBRES, pas des impressions visuelles.
 
-\subsection{Validation du moteur sur un cas de reference}
+\subsection{Validation du moteur sur un cas de référence}
 \label{sec:bille}
 
 Avant toute foule, le couple « pas semi-implicite et projection » est vérifié sur
@@ -117,7 +117,7 @@ validité, le régime centrifuge $\omega^2R/g\gtrsim1$, et la valeur suggérée
 $\omega=\SI{1}{\radian\per\second}$ n'y est pas. Les deux régimes sont testés
 séparément dans l'intégration continue.
 
-\subsection{Invariants du modele de foule}
+\subsection{Invariants du modèle de foule}
 \label{sec:invariants}
 
 Les invariants sont mesurés sur la piscine de référence, pendant les vingt évacuations de E1
@@ -154,7 +154,7 @@ contrôles. La violation des murs est au niveau de la précision machine, car
 chaque mur est une contrainte projetée exactement. Les mêmes contrôles tournent dans
 l'intégration continue sur une évacuation de 20 agents (\texttt{tests/test\_piscine\_scenario.py}).
 
-\subsection{Sensibilite a la discretisation}
+\subsection{Sensibilité à la discrétisation}
 \label{sec:sensibilite}
 
 \paragraph{Ordre du schéma.} Un agent seul part au repos sur un sol uniforme, avec
@@ -173,8 +173,8 @@ Pour un écart mouillé -- sec $\Delta$, c'est l'erreur standard de $\Delta$ lui
 \centering
 \caption{Effet du pas de temps sur la piscine de référence : écart apparié moyen
 (écart-type) au pas de \SI{0.01}{\second}, dix graines. Reproduction :
-\texttt{viscocrowd balayer-piscine experiments/piscine.yaml --parametre dt --valeurs 0.01
-0.005 0.0025 --graines 1 2 3 4 5 6 7 8 9 10}.}
+\texttt{viscocrowd balayer-piscine experiments/piscine.yaml -{}-parametre dt -{}-valeurs 0.01
+0.005 0.0025 -{}-graines 1 2 3 4 5 6 7 8 9 10}.}
 \label{tab:sensibilite-dt}
 \begin{tabular}{lrrr}
 \toprule
@@ -212,7 +212,7 @@ L'effet de la tolérance de projection sur la densité est mesuré en
 section~\ref{sec:mesure-densite} : aucun écart décelable entre \num{1e-7} et
 \SI{1e-6}{\metre}.
 
-\subsection{Comparaison a un resultat connu}
+\subsection{Comparaison à un résultat connu}
 \label{sec:comparaison}
 
 \paragraph{Débit de goulot.} Sur le protocole de Seyfried et
@@ -236,15 +236,17 @@ Le débit $J=D\,v(D)$ y culmine à \num{1.225}~P/(s\,m) pour $D=\num{1.75}~\math
 dispersion entre piétons, pas une tolérance de validation. Ces relations valent « sans
 contrainte extérieure » (p.~64). Devant un goulot (figure~\ref{fig:diagramme-e0}) ou une
 porte saturée (figure~\ref{fig:diagramme-piscine}), la vitesse mesurée vaut environ la
-moitié de celle de Weidmann, mais ce n'est pas son domaine. La mesure qui permettrait de
-conclure, en écoulement libre et à plusieurs densités imposées, n'est pas encore faite : la
-comparaison au diagramme de Weidmann n'est donc pas, à ce stade, un critère de validation.
+moitié de celle de Weidmann, mais ce n'est pas son domaine. Sur un anneau périodique en
+écoulement libre à plusieurs densités imposées (\texttt{docs/\allowbreak diagramme-fondamental.md}),
+la régulation $T=\SI{0.35}{\second}$ reproduit en revanche une décroissance monotone à moins de
+\SI{16}{\percent} de Weidmann jusqu'à \num{3}~\mathrm{P/m^2}, avant de sous-estimer la vitesse
+aux très fortes densités faute de répulsion à courte portée.
 
-\subsection{Coherence dimensionnelle}
+\subsection{Cohérence dimensionnelle}
 \label{sec:dimensions}
 
 Le tableau~\ref{tab:grandeurs} rassemble les grandeurs du scénario piscine de
-référence (\texttt{experiments/piscine.yaml}), avec leur unité et une échelle de
+référence (\texttt{experiments/\allowbreak piscine.yaml}), avec leur unité et une échelle de
 comparaison. Toutes sont exprimées en unités SI dans le code, la configuration
 et les archives ; les densités et les débits comptent des personnes (pers).
 
