@@ -1,0 +1,20 @@
+Verification sur les graines bloquees de #166 (temoin sec, N=150, b=0,8 m, panique=1,0)
+
+Commit : 9f32297a58c20aebfd1ec22c65c17a6e682ea11f (modifications_locales=False)
+
+
+== deterministe ==
+  graine 20262027 : non_sortis= 0, t100=67.70 s   , max_intervalle=1.12 s
+  graine 20262028 : non_sortis= 0, t100=77.41 s   , max_intervalle=2.99 s
+  graine 20262029 : non_sortis= 0, t100=69.97 s   , max_intervalle=1.12 s
+  graine 20262030 : non_sortis= 0, t100=73.94 s   , max_intervalle=1.37 s
+  graine 20262031 : non_sortis= 0, t100=82.71 s   , max_intervalle=8.51 s
+
+== bruit_0p15 ==
+  graine 20262027 : non_sortis= 0, t100=138.09 s  , max_intervalle=57.66 s
+  graine 20262028 : non_sortis= 0, t100=76.25 s   , max_intervalle=4.15 s
+  graine 20262029 : non_sortis= 0, t100=72.65 s   , max_intervalle=1.93 s
+  graine 20262030 : non_sortis= 0, t100=83.62 s   , max_intervalle=11.54 s
+  graine 20262031 : non_sortis= 0, t100=78.71 s   , max_intervalle=2.14 s
+
+Temps d'execution : 458.0 s

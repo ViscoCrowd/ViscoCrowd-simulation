@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "contexte": {
+    "code": {
+      "commit": "9f32297a58c20aebfd1ec22c65c17a6e682ea11f",
+      "modifications_locales": false,
+      "source": "git"
+    },
+    "sources_sha256": "5c4b1c64daa6f07f7113daec035c15b5333a3fb369711e197e2a0670f5d9c398",
+    "python": "3.12.10",
+    "plateforme": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "versions": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "pyyaml": "6.0.3"
+    }
+  },
+  "graines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "violation_paroi_max": 1.7763568394002505e-15,
+  "resume": {
+    "e1_sec_12": {
+      "plage": {
+        "duree_plage_moy": 2118.263,
+        "duree_plage_std": 76.082,
+        "duree_ecretee_moy": {
+          "relance": 1.179,
+          "freinage": 0.015,
+          "virage": 0.391
+        },
+        "duree_ecretee_std": {
+          "relance": 0.2,
+          "freinage": 0.011,
+          "virage": 0.243
+        },
+        "impulsion_perdue_moy": {
+          "relance": 0.236,
+          "freinage": 0.001,
+          "virage": 0.316
+        },
+        "part_relance_pct": 74.38
+      },
+      "porte": {
+        "duree_plage_moy": 114.359,
+        "duree_plage_std": 6.432,
+        "duree_ecretee_moy": {
+          "relance": 0.0,
+          "freinage": 0.001,
+          "virage": 0.0
+        },
+        "duree_ecretee_std": {
+          "relance": 0.0,
+          "freinage": 0.003,
+          "virage": 0.0
+        },
+        "impulsion_perdue_moy": {
+          "relance": 0.0,
+          "freinage": 0.0,
+          "virage": 0.0
+        },
+        "part_relance_pct": 0.0
+      }
+    },
+    "e2_mouille_3m_12": {
+      "plage": {
+        "duree_plage_moy": 2160.637,
+        "duree_plage_std": 92.779,
+        "duree_ecretee_moy": {
+          "relance": 112.531,
+          "freinage": 38.662,
+          "virage": 0.478
+        },
+        "duree_ecretee_std": {
+          "relance": 4.559,
+          "freinage": 3.614,
+          "virage": 0.37
+        },
+        "impulsion_perdue_moy": {
+          "relance": 95.072,
+          "freinage": 23.691,
+          "virage": 0.969
+        },
+        "part_relance_pct": 74.19
+      },
+      "porte": {
+        "duree_plage_moy": 113.645,
+        "duree_plage_std": 7.269,
+        "duree_ecretee_moy": {
+          "relance": 0.0,
+          "freinage": 0.001,
+          "virage": 0.0
+        },
+        "duree_ecretee_std": {
+          "relance": 0.0,
+          "freinage": 0.003,
+          "virage": 0.0
+        },
+        "impulsion_perdue_moy": {
+          "relance": 0.0,
+          "freinage": 0.0,
+          "virage": 0.0
+        },
+        "part_relance_pct": 0.0
+      }
+    },
+    "porte08_sec": {
+      "plage": {
+        "duree_plage_moy": 3162.625,
+        "duree_plage_std": 110.044,
+        "duree_ecretee_moy": {
+          "relance": 1.183,
+          "freinage": 0.02,
+          "virage": 0.391
+        },
+        "duree_ecretee_std": {
+          "relance": 0.203,
+          "freinage": 0.013,
+          "virage": 0.243
+        },
+        "impulsion_perdue_moy": {
+          "relance": 0.236,
+          "freinage": 0.001,
+          "virage": 0.316
+        },
+        "part_relance_pct": 74.22
+      },
+      "porte": {
+        "duree_plage_moy": 332.537,
+        "duree_plage_std": 11.711,
+        "duree_ecretee_moy": {
+          "relance": 0.0,
+          "freinage": 0.002,
+          "virage": 0.0
+        },
+        "duree_ecretee_std": {
+          "relance": 0.0,
+          "freinage": 0.004,
+          "virage": 0.0
+        },
+        "impulsion_perdue_moy": {
+          "relance": 0.0,
+          "freinage": 0.0,
+          "virage": 0.0
+        },
+        "part_relance_pct": 0.0
+      }
+    },
+    "porte08_mouille20": {
+      "plage": {
+        "duree_plage_moy": 3578.407,
+        "duree_plage_std": 132.037,
+        "duree_ecretee_moy": {
+          "relance": 174.793,
+          "freinage": 79.593,
+          "virage": 0.54
+        },
+        "duree_ecretee_std": {
+          "relance": 3.863,
+          "freinage": 4.033,
+          "virage": 0.373
+        },
+        "impulsion_perdue_moy": {
+          "relance": 154.494,
+          "freinage": 57.447,
+          "virage": 0.976
+        },
+        "part_relance_pct": 68.57
+      },
+      "porte": {
+        "duree_plage_moy": 448.126,
+        "duree_plage_std": 19.811,
+        "duree_ecretee_moy": {
+          "relance": 47.556,
+          "freinage": 7.099,
+          "virage": 0.042
+        },
+        "duree_ecretee_std": {
+          "relance": 1.289,
+          "freinage": 2.652,
+          "virage": 0.048
+        },
+        "impulsion_perdue_moy": {
+          "relance": 52.9,
+          "freinage": 5.029,
+          "virage": 0.015
+        },
+        "part_relance_pct": 86.94
+      }
+    },
+    "porte08_a1": {
+      "plage": {
+        "duree_plage_moy": 3739.73,
+        "duree_plage_std": 155.901,
+        "duree_ecretee_moy": {
+          "relance": 283.581,
+          "freinage": 149.66,
+          "virage": 12.436
+        },
+        "duree_ecretee_std": {
+          "relance": 8.304,
+          "freinage": 8.467,
+          "virage": 0.679
+        },
+        "impulsion_perdue_moy": {
+          "relance": 297.486,
+          "freinage": 111.106,
+          "virage": 2.426
+        },
+        "part_relance_pct": 63.63
+      },
+      "porte": {
+        "duree_plage_moy": 648.869,
+        "duree_plage_std": 41.925,
+        "duree_ecretee_moy": {
+          "relance": 52.285,
+          "freinage": 19.642,
+          "virage": 0.819
+        },
+        "duree_ecretee_std": {
+          "relance": 2.753,
+          "freinage": 5.234,
+          "virage": 0.418
+        },
+        "impulsion_perdue_moy": {
+          "relance": 81.208,
+          "freinage": 14.19,
+          "virage": 0.213
+        },
+        "part_relance_pct": 71.87
+      }
+    }
+  }
+}

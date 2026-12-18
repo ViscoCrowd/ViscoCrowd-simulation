@@ -11,6 +11,84 @@ Format : une entrée par décision, la plus récente en haut.
 
 ---
 
+## 2026-12-18 — Mesure directe des accélérations écrêtées, auto-mouillage de la porte et bruit dynamique
+
+**Statut.** Proposition documentée et mesurée sur dix graines (`modifications_locales: false`,
+commit `9f32297`). La référence `experiments/piscine.yaml` et les chiffres M7 sont **inchangés au
+bit près** (`tests/test_reference_piscine.py`).
+
+### 1. Séparation directe relance / freinage / virage (`observables.ecretage`, `viz.ecretage`)
+
+**Contexte.** Les § 6.3, § 6.4 et § 7 du rapport laissaient en suspens la séparation quantitative
+entre la relance écrêtée (qui abaisse la vitesse moyenne à densité donnée) et le freinage écrêté
+(qui empêche de tenir l'espacement $T$ et densifie la file).
+
+**Mesure** (`docs/mesures/ecretage-file-porte-2026-12-18/`, graines 1 à 10, violation paroi
+$\le 1{,}78 \times 10^{-15}\text{ m}$) :
+- Dans la zone de $1{,}8 \times 2{,}0\text{ m}$ devant la porte saturée de $0{,}8\text{ m}$, le
+  témoin sec et la bande mouillée de $3\text{ m}$ donnent **$0{,}00\text{ pers}\cdot\text{s}$**
+  d'écrêtage.
+- Avec le carrelage mouillé de référence jusqu'à la porte ($a_{\max,\text{eff}} = 1{,}34\text{ m/s}^2$,
+  $\Pi_{\text{rel}} = 3{,}00$, $\Pi_{\text{frein}} = 2{,}14$), on mesure **$47{,}56 \pm 1{,}29\text{ pers}\cdot\text{s}$
+  de relance ($86{,}9\,\%$)**, **$7{,}10 \pm 2{,}65\text{ pers}\cdot\text{s}$ de freinage ($13{,}0\,\%$)**
+  et **$0{,}04\text{ pers}\cdot\text{s}$ de virage ($0{,}1\,\%$)**.
+- Sur plage très glissante ($a_{\max} = 1{,}0\text{ m/s}^2$, RCOF $= 0$, configuration de la figure 9),
+  la relance monte à **$52{,}28 \pm 2{,}75\text{ pers}\cdot\text{s}$ ($71{,}9\,\%$)** et le freinage
+  triple à **$19{,}64 \pm 5{,}23\text{ pers}\cdot\text{s}$ ($27{,}0\,\%$)**.
+
+**Conclusion.** Les deux mécanismes coexistent et sont désormais chiffrés : la **relance domine à
+87 %** la perte de débit à l'adhérence de référence, tandis que le **freinage saturé** croît vite
+quand l'adhérence chute sous $1{,}34\text{ m/s}^2$, expliquant la compression de la file jusqu'à
+$3{,}9\text{ pers/m}^2$.
+
+### 2. Auto-mouillage progressif devant la porte saturée (`egouttage` + porte $0{,}8\text{ m}$)
+
+**Contexte.** Mouiller statiquement toute la plage sur $20\text{ m}$ (`largeur_mouillee = 20`)
+pouvait sembler un cas d'école pessimiste. On teste le scénario où seule la bande de $3\text{ m}$
+autour du bassin est initialement mouillée, mais où les baigneurs s'égouttent en marchant
+(`volume = 0,4 L`, `duree = 30 s`, `pas = 0,1 m`, `seuil = 0,05` puis `0,15 L/m²`, paramètres de
+`experiments/demo/trainee-plage.yaml`).
+
+**Mesure** (`docs/mesures/auto-mouillage-et-deblocage-2026-12-18/`, graines 1 à 10 appariées au
+témoin sec) :
+- Sans égouttage (`statique_3m`) : $\Delta t_{50} = +0{,}29 \pm 0{,}31\text{ s}$ (8/10),
+  $\Delta t_{100} = +0{,}48 \pm 0{,}47\text{ s}$ (8/10, non détecté).
+- Avec égouttage (`seuil = 0,05 L/m²`) : seulement **$5{,}7\,\%$** de la plage sèche devient
+  mouillée (les deux couloirs de marche et la zone d'attente devant la porte), mais
+  $\Delta t_{50} = +4{,}09 \pm 0{,}47\text{ s}$ (**10/10**, $p = 0{,}002$) et
+  $\Delta t_{100} = +9{,}42 \pm 0{,}64\text{ s}$ (**10/10**, $p = 0{,}002$), reproduisant à
+  $0{,}12\text{ s}$ près la plage entièrement mouillée sur $20\text{ m}$ ($+9{,}54 \pm 0{,}71\text{ s}$).
+  Le flux à la porte baisse en cours d'évacuation de $1{,}58\text{ pers/s}$ (première moitié) à
+  $1{,}47\text{ pers/s}$ (seconde moitié).
+- Tripler le seuil de film d'eau (`seuil = 0,15 L/m²`, $4{,}3\,\%$ de plage mouillée) donne le
+  même résultat : $\Delta t_{50} = +4{,}08 \pm 0{,}17\text{ s}$ (**10/10**) et
+  $\Delta t_{100} = +9{,}71 \pm 0{,}66\text{ s}$ (**10/10**).
+
+**Conclusion.** Il n'est pas nécessaire que toute la plage soit inondée d'avance : le ruissellement
+des premiers évacués le long des trajectoires convergentes suffit à mouiller les abords de la
+porte saturée et à déclencher intégralement la pénalité inertielle. Les paramètres d'égouttage
+restant non sourcés, ce résultat est présenté comme étude de mécanisme, hors référence.
+
+### 3. Fluctuations dynamiques d'Ornstein-Uhlenbeck (`model.fluctuations`, flux RNG 4)
+
+**Décision.** Ajout de l'option `bruit_marche: {amplitude, correlation, borne_sigma}` (`None` par
+défaut), discrétisée par la formule exacte de Gillespie (1996) pour garantir une variance
+stationnaire $\sigma_\xi^2$ indépendante de $\Delta t$, avec écrêtage radial déterministe à
+`borne_sigma * amplitude` préservant le garde-fou $\Delta t \, v_{\max} \le r / 5$. Sans régulation
+à porte de $0{,}8\text{ m}$ et panique $1{,}5$, $\sigma_\xi = 0{,}20\text{ m/s}$ réduit la queue de
+bouchons $P(\Delta > 1\text{ s})$ de $3{,}64\,\%$ à $1{,}21\,\%$ sur le mouillé (et le plus long
+intervalle moyen de $1{,}82$ à $1{,}24\text{ s}$).
+
+### 4. Écoulement libre sur la plage ouverte (M8, #124)
+
+**Mesure** (`docs/mesures/diagramme-plage-libre-2026-12-18/`, zone `x ∈ [34 ; 42] m`,
+`y ∈ [5 ; 15,5] m`, à $6\text{ m}$ de la porte, graines 1 à 10) : l'extraction répartie plafonnant
+les arrivées à $2{,}74\text{ pers/s}$, $100\,\%$ des instants de la référence restent sous
+$0{,}25\text{ pers/m}^2$, à $1{,}98\text{ m/s}$ sur le mouillé comme sur le sec ($98\,\%$ de $U$).
+Hors de la file de la porte, le carrelage mouillé ne ralentit pas la marche établie.
+
+---
+
 ## 2026-12-08 — Population hétérogène : pas de source suffisante, la limite est écrite (#194)
 
 **Statut.** Recherche bibliographique, sans code. La population reste homogène ; la limite

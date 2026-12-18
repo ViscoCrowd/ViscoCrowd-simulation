@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "contexte": {
+    "code": {
+      "commit": "9f32297a58c20aebfd1ec22c65c17a6e682ea11f",
+      "modifications_locales": false,
+      "source": "git"
+    },
+    "sources_sha256": "5c4b1c64daa6f07f7113daec035c15b5333a3fb369711e197e2a0670f5d9c398",
+    "python": "3.12.10",
+    "plateforme": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "versions": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "pyyaml": "6.0.3"
+    }
+  },
+  "graines": [
+    20262027,
+    20262028,
+    20262029,
+    20262030,
+    20262031
+  ],
+  "resultats": {
+    "deterministe": [
+      {
+        "non_sortis": 0,
+        "t100": 67.70461492264018,
+        "bouchage": {
+          "n_sortis": 150,
+          "incomplete": 0,
+          "mediane": 0.2991153029397786,
+          "max": 1.1247592267399966,
+          "p_bouchon": 0.006711409395973154
+        },
+        "graine": 20262027
+      },
+      {
+        "non_sortis": 0,
+        "t100": 77.40749557145593,
+        "bouchage": {
+          "n_sortis": 150,
+          "incomplete": 0,
+          "mediane": 0.31084957420067383,
+          "max": 2.987263923906781,
+          "p_bouchon": 0.053691275167785234
+        },
+        "graine": 20262028
+      },
+      {
+        "non_sortis": 0,
+        "t100": 69.97227510226492,
+        "bouchage": {
+          "n_sortis": 150,
+          "incomplete": 0,
+          "mediane": 0.317700762427819,
+          "max": 1.1165127438752407,
+          "p_bouchon": 0.006711409395973154
+        },
+        "graine": 20262029
+      },
+      {
+        "non_sortis": 0,
+        "t100": 73.94091534678591,
+        "bouchage": {
+          "n_sortis": 150,
+          "incomplete": 0,
+          "mediane": 0.33302191937049486,
+          "max": 1.3743365550506113,
+          "p_bouchon": 0.040268456375838924
+        },
+        "graine": 20262030
+      },
+      {
+        "non_sortis": 0,
+        "t100": 82.70781665137805,
+        "bouchage": {
+          "n_sortis": 150,
+          "incomplete": 0,
+          "mediane": 0.30844657994496316,
+          "max": 8.510681299662359,
+          "p_bouchon": 0.053691275167785234
+        },
+        "graine": 20262031
+      }
+    ],
+    "bruit_0p15": [
+      {
+        "non_sortis": 0,
+        "t100": 138.09057784211464,
+        "bouchage": {
+          "n_sortis": 150,
+          "incomplete": 0,
+          "mediane": 0.36153730283310637,
+          "max": 57.65517341173454,
+          "p_bouchon": 0.03355704697986577
+        },
+        "graine": 20262027
+      },
+      {
+        "non_sortis": 0,
+        "t100": 76.25197243678228,
+        "bouchage": {
+          "n_sortis": 150,
+          "incomplete": 0,
+          "mediane": 0.3306253688898124,
+          "max": 4.145448255313454,
+          "p_bouchon": 0.026845637583892617
+        },
+        "graine": 20262028
+      },
+      {
+        "non_sortis": 0,
+        "t100": 72.65201077348766,
+        "bouchage": {
+          "n_sortis": 150,
+          "incomplete": 0,
+          "mediane": 0.3203720226009992,
+          "max": 1.9348883397626793,
+          "p_bouchon": 0.026845637583892617
+        },
+        "graine": 20262029
+      },
+      {
+        "non_sortis": 0,
+        "t100": 83.62181888825035,
+        "bouchage": {
+          "n_sortis": 150,
+          "incomplete": 0,
+          "mediane": 0.3422708232683185,
+          "max": 11.54062162593413,
+          "p_bouchon": 0.026845637583892617
+        },
+        "graine": 20262030
+      },
+      {
+        "non_sortis": 0,
+        "t100": 78.71100735453223,
+        "bouchage": {
+          "n_sortis": 150,
+          "incomplete": 0,
+          "mediane": 0.33616057081030704,
+          "max": 2.1354766212704845,
+          "p_bouchon": 0.040268456375838924
+        },
+        "graine": 20262031
+      }
+    ]
+  }
+}
