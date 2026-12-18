@@ -103,3 +103,33 @@ def test_commande_lit_les_surcharges(tmp_path, capsys):
         == 1
     )
     assert "--fixer attend" in capsys.readouterr().err
+
+
+def test_zone_explicite_identique_a_la_zone_par_defaut(configuration, piscine):
+    """Passer explicitement les bornes de `zone_porte` redonne les classes par defaut."""
+    config = configuration | {"parametres": configuration["parametres"] | {"n_agents": 10}}
+    z = dp.zone_porte(piscine)
+    implicite = dp.agreger(
+        dp.mesurer(config, [1], recul=10.0, zone=None, debut=0.0, pas_mesure=10), 0.25
+    )
+    explicite = dp.agreger(
+        dp.mesurer(config, [1], recul=10.0, zone=z, debut=0.0, pas_mesure=10), 0.25
+    )
+    for sol in ("sec", "mouille"):
+        np.testing.assert_array_equal(explicite[sol].effectifs, implicite[sol].effectifs)
+        np.testing.assert_allclose(explicite[sol].vitesse, implicite[sol].vitesse, equal_nan=True)
+
+
+def test_zone_ecoulement_libre_sur_plage(configuration, tmp_path):
+    """Une zone en amont de la porte (recul 18 m, x dans [34, 42] m) mesure la marche libre."""
+    from viscocrowd.observables.densite import Rectangle
+    from viscocrowd.viz.figures import figure_diagramme_piscine
+
+    config = configuration | {"parametres": configuration["parametres"] | {"n_agents": 10}}
+    zone = Rectangle(34.0, 42.0, 5.0, 15.5)
+    series = dp.mesurer(config, [1], recul=18.0, zone=zone, debut=0.0, pas_mesure=10)
+    classes = dp.agreger(series, 0.25)
+    assert int(np.sum(classes["sec"].effectifs)) > 0
+    chemin = figure_diagramme_piscine(classes, "plage libre", tmp_path, nom="test_plage_libre")
+    assert chemin == tmp_path / "test_plage_libre.png"
+    assert chemin.stat().st_size > 0
