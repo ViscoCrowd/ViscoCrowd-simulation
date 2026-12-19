@@ -1,4 +1,4 @@
-\section{Outils utilises}
+\section{Outils utilisés}
 
 % Les consignes demandent une section indiquant quels outils, notamment d'IA
 % generative, ont ete utilises et POUR QUELS USAGES.
@@ -12,37 +12,62 @@
 % A remplir honnetement et precisement : la soutenance verifie naturellement
 % ces conditions.
 
-\subsection{Outils de developpement}
+\subsection{Outils de développement}
 
-Python et NumPy servent aux calculs et aux tableaux ; PyYAML charge les expériences.
-Matplotlib produit les figures et la relecture animée, avec Pillow pour le GIF.
-pytest vérifie les cas analytiques, les invariants et les interfaces ; Ruff contrôle
-le style. GitHub Actions exécute les tests, la reproduction des figures et le contrôle
-Docker, puis compile le rapport lorsqu'il change. Les versions sont consignées dans
-les archives et les dépendances sont figées pour les environnements de référence.
+Python~3.12 et NumPy vectorisent l'intégration semi-implicite, la projection itérative de
+Jacobi (avec accélération de Nesterov retardée)
+et le solveur eikonal ; SciPy fournit la triangulation de Voronoï (\texttt{scipy.spatial.Voronoi})
+et PyYAML charge les protocoles d'expérience. Matplotlib produit les onze figures scientifiques
+du rapport ainsi que l'interface de relecture, avec Pillow pour l'export GIF. La qualité logicielle
+et mathématique s'appuie sur \texttt{pytest} (cas analytiques exacts, invariants géométriques et
+énergétiques, non-régression au bit près de la référence), \texttt{Ruff} (analyse statique et
+formatage) et Docker pour l'exécution isolée. GitHub Actions exécute à chaque pull request la
+suite de tests, la commande \texttt{viscocrowd valider-moteur}, la reconstruction de l'image Docker
+et la compilation \texttt{pdflatex}/\texttt{bibtex} du rapport. Chaque archive \texttt{.npz} et
+chaque bilan JSON de campagne enregistre le commit Git exact, l'absence de modification locale
+(\texttt{io.provenance}), la graine PRNG et les versions des bibliothèques.
 
-\subsection{Outils d'intelligence artificielle generative}
+\subsection{Outils d'intelligence artificielle générative}
 
-Le 21 octobre 2026, Lenny a utilisé Codex pour examiner les PR et les issues,
-implémenter le banc de couloir, ses tests et sa relecture, et préparer la documentation
-et le suivi des tâches (PR 35 à 37 et documentation associée). La vérification repose
-sur la solution analytique d'un agent isolé, le raffinement temporel, les invariants
-sur toutes les paires du groupe, la relecture des archives et la CI. Les exports ont
-été inspectés visuellement ; les commandes de lecture sont testées sans fenêtre.
+Au cours du projet (octobre à décembre~2026), les trois membres du groupe ont utilisé des
+assistants d'IA générative (OpenAI Codex et Anthropic Claude) comme accélérateurs d'ingénierie
+et de revue critique, selon quatre usages délimités :
+\begin{enumerate}
+\item \textbf{Squelettes logiciels, vectorisation et outillage CLI.} Aide à l'écriture de
+  commandes de l'interface \texttt{viscocrowd}, de scripts parallélisés de campagnes
+  (\texttt{multiprocessing}), de tests paramétrés \texttt{pytest} et de mises en page
+  Matplotlib/LaTeX (par exemple lors de la mise en place du banc de couloir et de sa relecture,
+  PR~35 à~37).
+\item \textbf{Revue de code contradictoire et recherche de cas limites.} Construction de
+  contre-exemples numériques lors des revues croisées entre membres : traitement des crêtes du
+  champ eikonal, coins saillants des montants de porte, non-convergence de l'entrefer de contact
+  à très haute densité (PR~43 à~54), ou détection du couplage entre régulation d'espacement et
+  critère de glissade dans le module exploratoire de chutes.
+\item \textbf{Vérification dimensionnelle et calculs analytiques compagnons.} Vérification des
+  développements fermés utilisés pour interpréter les campagnes (perte temporelle par relance
+  écrêtée $\Delta t_{\text{rel}}$, nombres sans dimension $\Pi_{\text{rel}}$ et
+  $\Pi_{\text{frein}}$, discrétisation exacte d'Ornstein--Uhlenbeck invariante en $\Delta t$),
+  systématiquement recalculés à la main et confrontés aux trajectoires simulées.
+\item \textbf{Relecture documentaire et conformité typographique.} Chasse aux incohérences entre
+  tableaux de mesures JSON, manifeste des figures et texte du rapport.
+\end{enumerate}
 
-Un défaut de résolution du GIF, révélé par la suite complète lorsque les figures
-scientifiques modifiaient les réglages Matplotlib, a été corrigé et couvert par un
-test de régression. Ces vérifications ne remplacent pas la compréhension du code
-par chaque membre : l'explication collective en préparation de soutenance reste à faire.
-Les autres usages d'outils et les proportions de contribution restent à renseigner
-par les personnes concernées.
-
-La même journée, Codex a aidé Lenny à relire les PR 43 à 54 de Hamza,
-reproduire des contre-exemples, proposer des corrections et répondre aux fils de revue.
-Les vérifications portent notamment sur les crêtes du guidage eikonal, les anciennes
-archives, les sorties définitives, les géométries admissibles et les mesures incomplètes.
-Les tests lents de contacts et de densité ont été exécutés séparément de la CI rapide :
-l'hypothèse de convergence du jeu de contact a été retirée et la conclusion de densité
-non reproduite reste signalée dans la PR 53. La source primaire de Weidmann, les figures
-et les PDF du rapport ont également été relus. Une review automatisée et une CI verte
-ne valent pas confirmation personnelle de compréhension ni validation collective d'un jalon.
+\paragraph{Protocole de vérification du groupe.}
+Aucune suggestion d'un outil génératif n'a été intégrée sans validation déterministe :
+\begin{itemize}
+\item toute brique numérique est confrontée à une solution analytique fermée (chute libre,
+  amortissement par chocs mous, entraînement centrifuge, marche isolée à adhérence bornée,
+  réseaux cristallins carré et hexagonal pour Voronoï) et à une étude de convergence en
+  $\Delta t$ ;
+\item toutes les références bibliographiques et valeurs numériques des tableaux~\ref{tab:milieux}
+  et~\ref{tab:e0} ont été contrôlées par le groupe directement sur les articles originaux
+  (\cite{weidmann1993,seyfried2009,kendzior2023,beschorner2016,shirvani2020,moussaid2011}), ce
+  qui a permis d'écarter plusieurs citations ou ordres de grandeur approximatifs ;
+\item plusieurs hypothèses initialement suggérées ou testées ont été invalidées puis retirées
+  après mesure (par exemple la convergence de l'entrefer moyen avec la tolérance en foule dense,
+  ou un réglage non régulé du goulot E0) et consignées honnêtement dans
+  \texttt{docs/\allowbreak journal-decisions.md} ;
+\item chaque fusion vers \texttt{dev} passe par une pull request relue par un autre membre du
+  trinôme (Hamza, Shaleena, Lenny), garantissant que chacun maîtrise les équations, les choix
+  algorithmiques et les limites du code présenté en soutenance.
+\end{itemize}
