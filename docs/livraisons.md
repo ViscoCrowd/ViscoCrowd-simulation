@@ -6,7 +6,7 @@ et la création de son tag annoté et de sa release. Les critères du jalon rest
 [planning](planning/README.md) suit les tâches et [CONTRIBUTING § 3.4](../CONTRIBUTING.md#34-passer-de-dev-à-main)
 décrit les opérations de publication.
 
-## Registre au 8 décembre 2026
+## Registre au 19 décembre 2026
 
 | Jalon | État technique | Publication |
 |---|---|---|
@@ -15,12 +15,13 @@ décrit les opérations de publication.
 | 2 — exclusion | Validé avec limites connues ; corrections et figures #21–#23, correctifs #28 | [`jalon-2`](https://github.com/ViscoCrowd/ViscoCrowd-simulation/releases/tag/jalon-2), publication de rattrapage du 21 octobre ; [provenance, mesures et limites](releases/jalon-2.md) |
 | 3 — guidage et milieux | Livré : C6 et G1–G5 ; valeurs de référence figées le 6 novembre (#109), a_max de l'eau provisoire | [`jalon-3`](https://github.com/ViscoCrowd/ViscoCrowd-simulation/releases/tag/jalon-3), commit de fusion `190d29e4b60a0864e20b75288dcc854f7f4dddfc` de la PR #112 le 9 novembre, `dev` resynchronisée dans #113 ; [notes de version](releases/jalon-3.md) |
 | 4 — scénario piscine | Livré : P1–P6. Scénario, franchissements et sorties (#55, #81) ; repère `N / (J w)` et état absorbant (#105) ; montants de porte arrondis (#125, #85) ; déblocage des nageurs immobiles (#131, #127) ; passages, blocages et absence de franchissements fantômes testés sur 11 configurations (#210) | `jalon-4`, commit de fusion de la PR de publication #212, le 1er décembre ; [notes de version](releases/jalon-4.md). `jalon-4.1`, même jour : `jalon-4` plus le correctif de la relecture à l'écran (#217), sur une branche `release/` ; [notes](releases/jalon-4.1.md). `jalon-4.2`, le 8 décembre : version intermédiaire de `dev` entier, avec la référence à frottement de marche (#214, #219) et le plan de la campagne finale (#221), sans clore le jalon 5 ; [notes](releases/jalon-4.2.md) |
-| 5 — campagnes | En cours : E0 étalonné et régulation de Tordeux branchée sur la piscine (M4 : #100, #116, #141) ; E1/E2 refaits avec la porte arrondie (M5 : #128) ; balayages (M6 : #104, #119, #136, #137) ; effet inertiel confirmé sur les graines 11 à 20 (#172, #187) ; diagrammes fondamentaux (M8 : #126, #133, #149, #203, #205) ; sensibilité au pas de temps (M9 : #138) ; référence avec frottement de marche (#214, #219) ; *faster-is-slower* sur 10 graines (#226) ; maître-nageur confirmé sur les graines 11 à 20, départs échelonnés et choix local non (#227). Restent la campagne finale (M7, #59, plan #221), la sensibilité à N et aux graines sur la configuration finale (M9) et le domaine de validité (M8) | Présent dans les versions `jalon-4` et `jalon-4.2`, non revendiqué comme livré |
-| 6 — livrables | Rapport rédigé jusqu'à la conclusion et au résumé (#180) ; figures finales (R2), relecture complète (R5) et transparents (R7) à faire | Présent dans les versions `jalon-4` et `jalon-4.2`, non publié |
+| 5 — campagnes | **Complet sur les branches candidates (#232 à #237), prêt pour publication** : M1–M3 qualifiés (#51, #53, #101) ; M4 étalonné sur E0 (`T = 0,35 s`, #100, #116, #141) ; M5–M7 livrés sur la référence finale à frottement de marche avec confirmation sur les graines 11 à 20 (#232) ; M8 complet sur goulot, porte saturée, anneau et plage ouverte + séparation directe relance/freinage par `viscocrowd ecretage` (#234, #235) ; M9 vérifié à `Δt/2`, `Δt/4` et sur la porte saturée réaliste (#232, #233), ainsi qu'en auto-mouillage par égouttage et bruit d'Ornstein–Uhlenbeck (#234, #235) | Candidat `jalon-5` préparé : [notes de version](releases/jalon-5.md). Tag annoté et GitHub Release à créer sur `main` après relecture croisée et fusion de la pile #232–#238 dans `dev`, puis PR `dev` → `main` en *merge commit* |
+| 6 — livrables | Rapport LaTeX complet compilé en CI : sections 1 à 7, résumé, critères adimensionnels ($\Pi_{\text{rel}}, \Pi_{\text{frein}}, b_c$), figures `fig01` à `fig11` conformes au § 6 du cahier des charges, annexes A1, A2 et A3 (#233, #235, #237). Restent la relecture collective finale avant remise (R5), le dépôt Moodle du 5 janvier 2027 (R6) et les transparents de soutenance du 18 janvier 2027 (R7) | Non publié (prévu pour la version figée du dépôt Moodle le 5 janvier 2027) |
 
-Le module de chutes (#78, #82, #102) est lui aussi présent dans la version `jalon-3` sans y
-être revendiqué. Son inclusion dans le rendu a été validée par l'enseignant le 3 novembre
-(C1, #19) ; il reste désactivé par défaut et non calibré.
+Le module de chutes (#78, #82, #102, #132, #135), dont le couplage avec la vitesse désirée
+effectivement régulée a été corrigé et remesuré sur dix graines dans #236, est inclus dans le rendu
+avec l'accord de l'enseignant du 3 novembre (C1, #19) ; il reste désactivé par défaut et non
+calibré faute de source empirique pour ses taux.
 
 Les anciennes versions restent consultables ; elles ne doivent pas être présentées comme
 la version courante ni comme une validation des travaux ultérieurs. La date de création d'un
