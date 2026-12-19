@@ -254,7 +254,8 @@ positif. Navigation : la marche de Moussaïd et al.~\cite{moussaid2011} à
 $\tau=\SI{0.2}{\second}$ remplace la régulation, test de robustesse prévu avant la campagne ;
 avec elle, $\Delta t_{100}$ dépend du pas de temps et n'est pas interprété. Reproduction :
 \texttt{viscocrowd rejouer-campagne experiments/campagne-finale.yaml --seulement e3-frottement-marche e3-relaxation e3-temps-espacement e3-vitesse-mouille
-e1-e2-navigation}.}
+e1-e2-navigation} ; lignes $\mu_{\text{m}}=\num{0.134}$ et \num{0.168}, et
+$\tau=\SI{0.8}{\second}$ : \texttt{docs/mesures/frottement-prevenu-2026-12-19/}.}
 \label{tab:e3-sensibilite}
 \begin{tabular}{llrrrr}
 \toprule
@@ -263,8 +264,11 @@ Paramètre & Valeur & $\Delta t_{50}$ (s) & $>0$ & $\Delta t_{100}$ (s) & $>0$ \
 Référence & & 0,47 (0,36) & 9/10 & 0,72 (0,81) & 9/10 \\
 \midrule
 Frottement de marche $\mu_{\text{m}}$ & 0 & $-0{,}01$ (0,07) & 7/10 & $-0{,}08$ (0,17) & 4/10 \\
+ & 0,134 & 0,15 (0,12) & 9/10 & 0,07 (0,21) & 7/10 \\
+ & 0,168 & 0,21 (0,17) & 9/10 & 0,23 (0,38) & 7/10 \\
  & 0,25 & 1,22 (0,38) & 10/10 & 4,30 (2,36) & 9/10 \\
 Temps de relaxation $\tau$ (s) & 0,3 & 0,57 (0,24) & 10/10 & 1,53 (1,00) & 10/10 \\
+ & 0,8 & 0,23 (0,24) & 9/10 & 0,27 (1,38) & 7/10 \\
  & 1,0 & 0,02 (0,14) & 6/10 & 0,52 (1,20) & 8/10 \\
 Temps d'espacement $T$ (s) & 0,25 & 0,40 (0,37) & 9/10 & 2,05 (1,05) & 10/10 \\
  & 0,5 & 0,43 (0,22) & 10/10 & 0,80 (0,64) & 9/10 \\
@@ -282,13 +286,26 @@ l'ajoutions. À $\mu_{\text{m}}=\num{0.25}$, borne haute de la course, l'écart 
 \SI{1.22}{\second}. Le résultat principal dépend donc d'une hypothèse, le partage de la
 traction entre la marche et la manœuvre, dont seules les valeurs sont sourcées.
 
+Il dépend aussi de ce que les baigneurs savent du sol. La valeur de \num{0.20} est celle de
+marcheurs qui ne s'attendent pas à glisser. Prévenus, des marcheurs abaissent d'eux-mêmes le
+frottement qu'ils requièrent, de 16 à \SI{33}{\percent}~\cite{cham2002}, soit
+$\mu_{\text{m}}=\num{0.168}$ à \num{0.134}. Le retard garde alors son signe sur neuf graines sur
+dix, mais il tombe à \num{0.21} et \SI{0.15}{\second}, sous notre seuil de pertinence de
+\SI{0.3}{\second}. Devant la porte saturée de la section~\ref{sec:e4}, avec la plage mouillée
+jusqu'à elle, l'effet diminue sans disparaître : la porte perd encore \num{9} et
+\SI{5}{\percent} de son débit, et $\Delta t_{100}$ vaut \num{5.5 \pm 0.8} et
+\SI{3.0 \pm 0.5}{\second}, sur dix graines sur dix.
+
 \paragraph{Il suppose des baigneurs qui accélèrent franchement.}
 Plus $\tau$ est long, plus la relance demandée, $U/\tau$, se rapproche de ce que permet le
-mouillé. Le calcul précédent prévoit un écart mouillé -- sec de \num{0.44}, \num{0.33} et
-\SI{0.08}{\second} par relance pour $\tau=\num{0.3}$, \num{0.5} et \SI{1}{\second} ; on
-mesure \num{0.57}, \num{0.47} et \SI{0.02}{\second} sur $\Delta t_{50}$. La tendance est la
-bonne. À $\tau=\SI{1}{\second}$, l'écart mesuré n'est plus distinguable (six graines sur dix),
-et il est plus petit que la perte calculée pour une seule relance : nous ne l'expliquons pas.
+mouillé. Le calcul précédent prévoit un écart mouillé -- sec de \num{0.44}, \num{0.33},
+\num{0.16} et \SI{0.08}{\second} par relance pour $\tau=\num{0.3}$, \num{0.5}, \num{0.8} et
+\SI{1}{\second} ; on mesure \num{0.57}, \num{0.47}, \num{0.23} et \SI{0.02}{\second} sur
+$\Delta t_{50}$. La tendance est la bonne. L'écart garde son signe jusqu'à
+$\tau=\SI{0.8}{\second}$, la borne haute de nos critères de robustesse. À
+$\tau=\SI{1}{\second}$, il n'est plus distinguable (six graines sur dix) : son intervalle de
+confiance à \SI{95}{\percent}, de \num{-0.08} à \SI{0.11}{\second}, contient aussi bien zéro que
+la perte calculée.
 Sur $t_{50}$, l'effet ne dépend presque pas du temps d'espacement $T$ de la régulation. Il
 garde son signe avec la navigation de Moussaïd et al., sur neuf graines sur dix
 ($p=\num{0.021}$). Une marche plus prudente sur le mouillé, à \SI{0.7}{\metre\per\second} au
@@ -408,7 +425,7 @@ Pour mettre l'hypothèse inertielle à l'épreuve, on mouille toute la plage, ju
 saturée de \SI{0.8}{\metre} (tableau~\ref{tab:e4-inertie}). Avec le carrelage mouillé de la
 référence, la porte perd \SI{14}{\percent} de son débit, la moitié des baigneurs sort
 \SI{3.8}{\second} plus tard et le dernier \SI{9.5}{\second} plus tard, soit
-\SI{13}{\percent} de plus, sur les dix graines. C'est confirmé sur dix nouvelles graines (11
+\SI{14}{\percent} de plus, sur les dix graines. C'est confirmé sur dix nouvelles graines (11
 à 20), fixées avant la relance : $\Delta t_{50}=\SI{3.74 \pm 0.70}{\second}$ et
 $\Delta t_{100}=\SI{8.89 \pm 0.86}{\second}$, positifs sur les dix, et \SI{13}{\percent} de
 débit perdu. Le mouillé ne soulage donc pas la porte : il la ralentit, comme l'annonce
@@ -473,7 +490,7 @@ Un témoin attribue cet effet à la file. À la même adhérence de
 \SI{1}{\metre\per\second\squared}, mais sur la seule bande de \SI{3}{\metre}, loin de la
 porte, avec la même porte saturée et la même régulation, la porte garde son débit
 ($\Delta J_s = \num{0.001 \pm 0.022}$~pers/(\si{\metre\second})) et la dernière sortie ne
-recule que de \SI{0.55 \pm 0.55}{\second}, contre \SI{13.80}{\second} quand le mouillé
+recule que de \SI{0.54 \pm 0.55}{\second}, contre \SI{13.80}{\second} quand le mouillé
 atteint la file. De même, à l'adhérence de référence, la bande de \SI{3}{\metre} ne coûte que
 \SI{0.48}{\second} sur $t_{100}$, contre \SI{9.54}{\second} pour la plage mouillée jusqu'à la
 porte. Ces écarts ne tiennent pas au pas de temps : à $\dt/2$, $\Delta t_{100}$ et

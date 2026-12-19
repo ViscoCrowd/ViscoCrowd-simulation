@@ -43,7 +43,7 @@ provient de la \emph{relance} dans le va-et-vient de la file (retrouver
 \SI{1}{\metre\per\second\squared}), qui comprime la file au-delà de la garde de régulation.
 
 \paragraph{L'effet tampon n'a pas été mis en évidence.} Rien, dans nos campagnes de
-référence, ne montre la traversée soulager la porte : le mouillé retarde toujours
+référence, ne montre la traversée soulager la porte : le mouillé y retarde
 l'évacuation, d'une demi-seconde quand il reste au bord du bassin, de près de dix secondes
 quand il atteint la file. Mesuré directement devant une porte saturée de \SI{0.8}{\metre}, laisser les nageurs
 choisir le site le moins encombré ne change pas son débit : au plus \SI{1}{\percent}, sur sept
@@ -56,9 +56,11 @@ panique (deux graines sur dix contre une). Trois paires discordantes ne suffisen
 conclure : la question reste ouverte.
 
 Notre réponse est donc la suivante : \emph{dans ce modèle, le carrelage mouillé retarde
-toujours l'évacuation, mais il ne ralentit la porte que s'il touche sa file ; il agit alors
+l'évacuation, mais il ne ralentit la porte que s'il touche sa file ; il agit alors
 par inertie, et la file devient plus dense et plus lente}. Cette réponse repose sur une
-hypothèse : que la marche consomme une part de l'adhérence du sol.
+hypothèse : que la marche consomme une part de l'adhérence du sol. Le retard dû à la seule
+bande mouillée vaut pour un temps de relaxation de \num{0.3} à \SI{0.8}{\second} ; à
+\SI{1}{\second}, il n'est plus distinguable.
 
 \subsection{Analyse critique}
 
@@ -71,11 +73,18 @@ ralentir. Le frottement requis par un pas est mesuré~\cite{beschorner2016,vidal
 le retirer de l'adhérence, comme si la marche et la manœuvre se partageaient la traction du
 sol, est notre hypothèse, qu'aucune expérience sur une foule ne vérifie. À \num{0.25} au lieu
 de \num{0.20}, l'effet sur la référence fait plus que doubler ($\Delta t_{50}=\SI{1.22}{\second}$).
+À l'inverse, des baigneurs qui s'attendent à glisser requièrent 16 à \SI{33}{\percent} de
+frottement en moins~\cite{cham2002} : le retard de référence tombe alors entre \num{0.15} et
+\SI{0.21}{\second}, sous notre seuil de pertinence, et la perte de débit de la porte saturée
+passe de 14 à 9 ou \SI{5}{\percent}. Le ralentissement de la porte résiste à cette incertitude ;
+l'ampleur du retard de référence, non.
 
 \paragraph{L'effet suppose des baigneurs qui accélèrent franchement.} Seul le plafond
-d'accélération distingue le mouillé du sec. Avec un temps de relaxation de \SI{1}{\second}
-au lieu de \SI{0.5}{\second}, la relance demandée se rapproche de ce que permet le mouillé, et
-l'effet de la bande n'est plus distinguable (\SI{0.02}{\second}, six graines sur dix). Aucune
+d'accélération distingue le mouillé du sec. Quand le temps de relaxation s'allonge, la relance
+demandée se rapproche de ce que permet le mouillé : l'effet de la bande passe de
+\SI{0.47}{\second} à $\tau=\SI{0.5}{\second}$ à \SI{0.23}{\second} à \SI{0.8}{\second} (neuf
+graines sur dix), et il n'est plus distinguable à \SI{1}{\second} (\SI{0.02}{\second}, six
+graines sur dix). Aucune
 source ne donne $\tau$ pour une foule pieds nus qui évacue : notre valeur est celle de
 Helbing et al.~\cite{helbing2000}.
 
