@@ -79,6 +79,32 @@ class TestAnalyseScenarioEtArchive:
         b_porte = analyser_ecretage(r, zone=Rectangle(46.0, 47.8, 9.25, 11.25))
         assert 0.0 <= b_porte.duree_plage <= b_tout.duree_plage
 
+    @pytest.mark.parametrize(
+        "option, valeur",
+        [("chutes", {"lambda_chute": 5.0}), ("bruit_marche", {"amplitude": 0.2})],
+    )
+    def test_option_non_reconstruite_refusee(self, tmp_path, capsys, option, valeur):
+        """Chutes et bruit changent U_i sans etre archives : un bilan serait faux sans le dire."""
+        surcharges = {"duree": 2.0, option: valeur}
+        with pytest.raises(ValueError, match=option):
+            analyser_ecretage(simuler_piscine(parametres_reduits(**surcharges)))
+
+        archive = simuler_archive_reduite(tmp_path / "piscine.npz", **surcharges)
+        with pytest.raises(ValueError, match=option):
+            analyser_ecretage(lire_trajectoire(archive))
+        image = tmp_path / "ecretage.png"
+        assert main(["ecretage", str(archive), "--image", str(image)]) == 1
+        assert option in capsys.readouterr().err
+        assert not image.exists()
+
+    def test_bruit_d_amplitude_nulle_accepte(self):
+        """Une amplitude nulle ne change pas U_i : le bilan reste celui sans bruit."""
+        sans = analyser_ecretage(simuler_piscine(parametres_reduits()))
+        nul = analyser_ecretage(
+            simuler_piscine(parametres_reduits(bruit_marche={"amplitude": 0.0}))
+        )
+        assert nul.duree_ecretee == sans.duree_ecretee
+
     def test_commande_cli_produit_une_image_et_refuse_ecrasement(self, tmp_path, capsys):
         archive = simuler_archive_reduite(tmp_path / "piscine.npz", duree=12.0)
         image = tmp_path / "ecretage.png"
