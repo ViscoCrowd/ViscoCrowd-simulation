@@ -263,7 +263,9 @@ Pour séparer spatialement et quantitativement ce que coûte l'adhérence rédui
 figures/ecretage.png --style rapport` trace la carte des accélérations écrêtées (`|a_voulue| >
 a_max`, en `pers·s` et `pers·m/s`). Une option de bruit dynamique corrélé d'Ornstein–Uhlenbeck
 (`bruit_marche`, mise à jour exacte de Gillespie invariante en `dt`, flux PRNG dédié) permet en
-outre d'étudier le déblocage intermittent des arches stériques hors régulation.
+outre d'étudier les interruptions de la porte hors régulation
+([mesure du 22 décembre](docs/mesures/bruit-arches-2026-12-22/)). La fiche de chaque comparaison, à
+une référence ou entre deux sols, est dans [`docs/comparaisons.md`](docs/comparaisons.md).
 
 Les couleurs distinguent eau, franchissement et plage ; les agents sortis sont masqués.
 Les sites occupés deviennent orange, même si le franchissement est encore en cours à la
@@ -405,7 +407,7 @@ Matplotlib, par exemple TkAgg avec Tk installé. Le conteneur Docker configuré 
 
 ### Synthèse des résultats physiques (référence finale M7)
 
-1. **Régime de référence (`b = 1,2 m`, bande mouillée de `3 m`, `frottement_marche = 0,20`)** — Tant que la porte dépasse la largeur critique $b_c = Q_{\text{ext}} / J_{s,\text{sat}} \approx 0{,}9\text{--}1{,}0\text{ m}$, l'extraction aquatique limite le flux (`2,74 pers/s`) et maintient la plage ouverte sous `0,25 pers/m²` à `98 %` de $U$. Le carrelage mouillé retarde l'évacuation d'une demi-seconde ($\Delta t_{50} = +0{,}47 \pm 0{,}36\text{ s}$, `9/10` graines puis `10/10` en confirmation sur `11..20`), conforme à la perte théorique d'une relance écrêtée au sortir de l'eau (`0,33 s`).
+1. **Régime de référence (`b = 1,2 m`, bande mouillée de `3 m`, `frottement_marche = 0,20`)** — Tant que la porte dépasse la largeur critique $b_c = Q_{\text{ext}} / J_{s,\text{sat}} \approx 0{,}9\text{--}1{,}0\text{ m}$, l'extraction aquatique limite le flux (`2,74 pers/s`) et maintient la plage ouverte sous `0,25 pers/m²`, à `97` ou `98 %` de $U$. Le carrelage mouillé retarde l'évacuation d'une demi-seconde ($\Delta t_{50} = +0{,}47 \pm 0{,}36\text{ s}$, `9/10` graines puis `10/10` en confirmation sur `11..20`), conforme à la perte théorique d'une relance écrêtée au sortir de l'eau (`0,33 s`).
 2. **Porte saturée (`b = 0,8 m`) atteinte par le sol mouillé** — L'effet inertiel l'emporte franchement : la porte perd **14 % de son débit** et $t_{100}$ recule de **+9,54 ± 0,71 s** (`10/10` sur `1..10`, confirmé à `+8,89 ± 0,86 s`, `10/10` sur `11..20`, invariant à `Δt/2`). Même sur une plage initialement sèche, le seul ruissellement des baigneurs (`egouttage`) ne mouille que **5,7 %** du sol mais reproduit intégralement ce retard (**+9,42 ± 0,64 s**, `10/10`).
 3. **Mécanisme dominant et absence d'effet tampon** — Le diagnostic `viscocrowd ecretage` dans la boîte `1,8 × 2,0 m` devant la porte saturée établit que **86,9 %** de la saturation d'adhérence vient des **relances** dans le va-et-vient de la file (`47,6 pers·s`) contre **13,0 %** pour le **freinage** (`7,1 pers·s`, montant à `27,0 %` à `1 m/s²` conformément au critère $\Pi_{\text{frein}} = U / (2 T a_{\max}) > 1$). Aucun effet tampon haussant le débit n'est mis en évidence.
 
