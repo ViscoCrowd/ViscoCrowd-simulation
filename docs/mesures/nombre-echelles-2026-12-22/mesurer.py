@@ -67,9 +67,11 @@ def verdict(d: np.ndarray, seuil: float) -> str:
     if n < 8:
         lecture = "n < 8, pas de conclusion"
     elif q > (0 if n == 8 else 1):
-        lecture = "non detecte"
+        lecture = "critere 1 non rempli"
     else:
-        lecture = "detecte, " + ("pertinent" if abs(d.mean()) >= seuil else "sous le seuil")
+        lecture = "critere 1 rempli (exploratoire), " + (
+            "pertinent" if abs(d.mean()) >= seuil else "sous le seuil"
+        )
     return f"positif {pos}/{n}, p = {p:.3f} : {lecture}"
 
 
