@@ -1,0 +1,8 @@
+commit d6a6a9ce4a09dbfaabf9cb7f0e626af9bc4e81df, modifications_locales = False
+ici Windows-11-10.0.26300-SP0, #226 macOS-27.0.1-arm64-arm-64bit-Mach-O
+t50  ecart max 0.0023 s, median 0.0000 s ; moyennes sec 55.58 contre 55.58, mouille 56.11 contre 56.11
+     mouille - sec : +0.53 +- 0.88 ici, +0.53 +- 0.88 dans #226
+t90  ecart max 0.0373 s, median 0.0000 s ; moyennes sec 88.69 contre 88.69, mouille 89.54 contre 89.53
+     mouille - sec : +0.85 +- 1.07 ici, +0.84 +- 1.07 dans #226
+t100 ecart max 0.0287 s, median 0.0000 s ; moyennes sec 98.01 contre 98.01, mouille 98.73 contre 98.73
+     mouille - sec : +0.72 +- 1.10 ici, +0.72 +- 1.09 dans #226
