@@ -180,27 +180,33 @@ Pour un écart mouillé -- sec $\Delta$, c'est l'erreur standard de $\Delta$ lui
 \toprule
 Grandeur & $\dt/2-\dt$ & $\dt/4-\dt$ & Erreur standard \\
 \midrule
-$t_{50}$ (s) & 0,001 (0,049) & 0,001 (0,059) & 0,165 \\
-$t_{100}$ (s) & $-0{,}012$ (0,169) & 0,007 (0,169) & 0,592 \\
-$J_s$ (pers/(m$\cdot$s)) & 0,001 (0,010) & 0,000 (0,010) & 0,032 \\
-$\Delta t_{50}$ (s) & $-0{,}011$ (0,029) & $-0{,}010$ (0,041) & 0,023 \\
-$\Delta t_{100}$ (s) & 0,048 (0,144) & 0,048 (0,097) & 0,053 \\
+$t_{50}$ (s) & 0,014 (0,046) & 0,026 (0,047) & 0,143 \\
+$t_{100}$ (s) & 0,034 (0,120) & 0,038 (0,122) & 0,606 \\
+$J_s$ (pers/(m$\cdot$s)) & $-0{,}002$ (0,008) & $-0{,}002$ (0,008) & 0,032 \\
+$\Delta t_{50}$ (s) & 0,004 (0,081) & 0,017 (0,089) & 0,114 \\
+$\Delta t_{100}$ (s) & 0,047 (0,167) & 0,046 (0,167) & 0,255 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Sur les grandeurs brutes, l'effet du pas est au moins dix fois plus petit que l'erreur
-standard. Sur les écarts $\Delta$, il reste dessous, mais seulement d'un facteur 1 à 3 : le pas
-de \SI{0.01}{\second} suffit, sans grande marge pour un effet aussi petit que celui de la
-bande mouillée. Dans la configuration où l'effet est net (plage glissante jusqu'à la porte,
-section~\ref{sec:e4}), diviser le pas par deux change $\Delta t_{100}$ de \SI{0.005}{\second}
-sur \SI{13.95}{\second}, et le débit pas du tout. $\Delta t_{50}$ y bouge de
-\SI{0.45}{\second}, 1,7 fois son erreur standard, sans changer la conclusion.
+L'effet du pas reste au moins cinq fois plus petit que l'erreur standard, sur les grandeurs
+brutes comme sur les écarts $\Delta$ : le pas de \SI{0.01}{\second} suffit pour la comparaison
+principale. Dans la configuration où l'effet est le plus fort (plage à
+\SI{1}{\metre\per\second\squared} jusqu'à la porte saturée, sans frottement de marche,
+section~\ref{sec:e4}), diviser le pas par deux change $\Delta t_{100}$ de
+\SI{0.24}{\second} sur \SI{13.80}{\second}, et le débit de \num{0.006}~pers/(m$\cdot$s),
+moins d'une demi-erreur standard. $\Delta t_{50}$, lui, passe de \num{6.52} à
+\SI{6.09}{\second}, soit 1,6 fois son erreur standard. Comme le prévoient nos critères, il
+est publié au pas fin, et il reste positif sur les dix graines aux deux pas. Ce décalage
+n'est pas nouveau : la même configuration le donnait déjà avant l'ajout du frottement de
+marche. Avec le carrelage mouillé de la référence jusqu'à la même porte, $\Delta t_{50}$ et
+$\Delta t_{100}$ ne bougent que de \num{0.01} et \SI{0.10}{\second} à $\dt/2$ (\num{0.09} et
+\num{0.43} erreur standard), et le débit de 0,3 erreur standard.
 
 \paragraph{Effectif, graines et tolérance.} Le nombre de baigneurs varie de 50 à 200
 (tableau~\ref{tab:e4-population}) : $t_{100}$ croît de \SIrange{16.5}{17.2}{\second} par
-tranche de 50, et l'effet de la bande mouillée reste du centième de seconde à tous les
-effectifs. Chaque point est calculé sur dix graines : sur le goulot E0, trois graines
+tranche de 50, et l'effet de la bande mouillée sur $t_{50}$ reste de \num{0.3} à
+\SI{0.5}{\second} à tous les effectifs. Chaque point est calculé sur dix graines : sur le goulot E0, trois graines
 déplaçaient l'écart à la mesure de Seyfried jusqu'à 4~points de pourcentage selon le triplet choisi.
 L'effet de la tolérance de projection sur la densité est mesuré en
 section~\ref{sec:mesure-densite} : aucun écart décelable entre \num{1e-7} et
@@ -257,8 +263,9 @@ Temps de relaxation $\tau$ & 0,5 & \si{\second} & \cite{helbing2000} \\
 Vitesse de marche $s$, plage & 1,34 & \si{\metre\per\second} & \cite{weidmann1993} \\
 Vitesse dans l'eau $s$ & 0,69 & \si{\metre\per\second} & environ la moitié de la marche \\
 Facteur de panique $\kappa$ & 1,5 & -- & $\kappa s\approx\SI{2.0}{\metre\per\second}$ sur la plage \\
-Accélération maximale, sec & 5,9 & \si{\metre\per\second\squared} & $0{,}60\,g$ \\
-Accélération maximale, mouillé & 3,3 & \si{\metre\per\second\squared} & $0{,}34\,g$ \\
+Frottement consommé par la marche $\mu_{\text{m}}$ & 0,20 & -- & \cite{beschorner2016} \\
+Accélération maximale, sec & 3,94 & \si{\metre\per\second\squared} & $(0{,}60-0{,}20)\,g$ \\
+Accélération maximale, mouillé & 1,34 & \si{\metre\per\second\squared} & $(0{,}34-0{,}20)\,g$ \\
 Accélération maximale, eau & 1,67 & \si{\metre\per\second\squared} & $\approx 0{,}34\,g\times 0{,}5$ \\
 Temps d'espacement $T$ & 0,35 & \si{\second} & jeu de \SI{0.7}{\metre} à \SI{2}{\metre\per\second} \\
 Durée de franchissement, rebord & 4,0 & \si{\second} & hypothèse \\
