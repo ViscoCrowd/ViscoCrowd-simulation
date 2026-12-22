@@ -17,7 +17,7 @@
 Python~3.12 et NumPy vectorisent l'intégration semi-implicite, la projection itérative de
 Jacobi (avec accélération de Nesterov retardée)
 et le solveur eikonal ; SciPy fournit la triangulation de Voronoï (\texttt{scipy.spatial.Voronoi})
-et PyYAML charge les protocoles d'expérience. Matplotlib produit les onze figures scientifiques
+et PyYAML charge les protocoles d'expérience. Matplotlib produit les huit figures scientifiques
 du rapport ainsi que l'interface de relecture, avec Pillow pour l'export GIF. La qualité logicielle
 et mathématique s'appuie sur \texttt{pytest} (cas analytiques exacts, invariants géométriques et
 énergétiques, non-régression au bit près de la référence), \texttt{Ruff} (analyse statique et
@@ -59,15 +59,17 @@ Aucune suggestion d'un outil génératif n'a été intégrée sans validation d�
   amortissement par chocs mous, entraînement centrifuge, marche isolée à adhérence bornée,
   réseaux cristallins carré et hexagonal pour Voronoï) et à une étude de convergence en
   $\Delta t$ ;
-\item toutes les références bibliographiques et valeurs numériques des tableaux~\ref{tab:milieux}
-  et~\ref{tab:e0} ont été contrôlées par le groupe directement sur les articles originaux
-  (\cite{weidmann1993,seyfried2009,kendzior2023,beschorner2016,shirvani2020,moussaid2011}), ce
-  qui a permis d'écarter plusieurs citations ou ordres de grandeur approximatifs ;
+\item les valeurs reprises de \cite{weidmann1993,seyfried2009,beschorner2016,shirvani2020,moussaid2011}
+  ont été contrôlées sur le texte des publications, ce qui a permis d'écarter plusieurs citations ou
+  ordres de grandeur approximatifs ; d'autres sources n'ont été lues que par leur
+  résumé~\cite{cham2002} ou à travers un autre texte~\cite{bernardini2020}, et
+  \texttt{report/references.bib} le signale ;
 \item plusieurs hypothèses initialement suggérées ou testées ont été invalidées puis retirées
   après mesure (par exemple la convergence de l'entrefer moyen avec la tolérance en foule dense,
   ou un réglage non régulé du goulot E0) et consignées honnêtement dans
   \texttt{docs/\allowbreak journal-decisions.md} ;
-\item chaque fusion vers \texttt{dev} passe par une pull request relue par un autre membre du
-  trinôme (Hamza, Shaleena, Lenny), garantissant que chacun maîtrise les équations, les choix
-  algorithmiques et les limites du code présenté en soutenance.
+\item toute contribution passe par une pull request et par l'intégration continue. La relecture
+  par un autre membre du trinôme est la règle demandée, sans être bloquante : au 22~décembre 2026,
+  130 des 179 pull requests fusionnées dans \texttt{dev} portent la revue d'un autre membre sur
+  GitHub.
 \end{itemize}

@@ -50,10 +50,10 @@ choisir le site le moins encombré ne change pas son débit : au plus \SI{1}{\pe
 ou huit graines sur dix, et sans différence entre le sol mouillé et le sol sec. La porte n'écoule
 alors qu'une file, et ce qui se passe en amont ne la soulage pas. L'extraction répartie, elle, compte : la porte ne limite l'évacuation que sous un
 mètre de large, et au-delà, ce sont les franchissements et la population qui fixent la durée
-(section~\ref{sec:e4}). Une étude exploratoire sans régulation, devant une porte de
-\SI{0.8}{\metre}, montre des bouchons plus fréquents sur sol sec que sur sol mouillé à faible
-panique (deux graines sur dix contre une). Trois paires discordantes ne suffisent pas à
-conclure : la question reste ouverte.
+(section~\ref{sec:e4}). Sans régulation, devant une porte de \SI{0.8}{\metre} et à faible
+panique, le sol qui se bouche le plus change d'un calcul à l'autre : deux graines sur dix sur le
+sec contre une sur le mouillé sous macOS, une contre quatre sous Windows avec le même modèle. Ces
+essais ne disent donc rien d'un effet tampon : la question reste ouverte.
 
 Notre réponse est donc la suivante : \emph{dans ce modèle, le carrelage mouillé retarde
 l'évacuation, mais il ne ralentit la porte que s'il touche sa file ; il agit alors
@@ -109,8 +109,9 @@ profondeur~\cite{chen2012}. Celle qui porte sur les personnes âgées fait march
 franchissement d'une échelle selon l'âge. Le modèle décrit donc une foule d'adultes valides.
 
 \paragraph{Le modèle est déterministe et sans force de contact.} Seul le placement initial est
-tiré au hasard. Un bouchon qui forme une arche stable devant la porte ne cède donc jamais,
-alors que les bouchons réels sont intermittents. L'exclusion dure par projection traduit un
+tiré au hasard. Sans régulation, certaines arches cèdent après \num{12} à \SI{16}{\second}, mais d'autres
+bloquent la porte jusqu'à la fin du calcul, alors que les bouchons réels sont intermittents.
+L'exclusion dure par projection traduit un
 choc parfaitement mou : il n'y a ni force de contact, ni poussée qui se transmettrait le long
 d'une file. Les intensités que nous en reconstruisons dépendent du pas de temps et ne sont
 que des ordres de grandeur. Le modèle est enfin bidimensionnel : nager et marcher dans l'eau
@@ -118,9 +119,11 @@ ne diffèrent que par la vitesse et l'adhérence.
 
 \paragraph{Les trajectoires sur la plage sont peu réalistes.} Le guidage par le plus court
 chemin fait marcher les baigneurs en file contre le bord du bassin. Une navigation locale
-(Moussaïd et al.) corrige la marche, mais elle éloigne le banc E0 de la mesure de Seyfried ;
-nous l'avons laissée hors de la référence plutôt que de refaire toutes les campagnes sans
-l'avoir étalonnée. Avec elle, l'effet du mouillé sur la référence garde son signe
+(Moussaïd et al.) corrige la marche. Réétalonnée sur E0, elle respecte notre critère, de justesse
+sur le plus petit effectif, mais elle fait alors marcher la foule de l'anneau deux à trois fois
+plus vite que Weidmann aux fortes densités, et son effet sur $t_{100}$ dépend du pas de temps
+(section~\ref{sec:navigation}). Nous l'avons donc gardée comme test de robustesse, hors de la
+référence. Avec elle, l'effet du mouillé sur la référence garde son signe
 ($\Delta t_{50}=\SI{0.76 \pm 0.65}{\second}$, neuf graines sur dix).
 
 \subsection{Pistes d'amélioration}
@@ -138,8 +141,9 @@ l'avoir étalonnée. Avec elle, l'effet du mouillé sur la référence garde son
         l'équation eikonale avec une vitesse pénalisée par la densité locale~\cite{hughes2002},
         ou étalonner simultanément la navigation de Moussaïd et al.\ sur E0 et sur l'anneau
         en introduisant une zone d'espace personnel avant contact.
-  \item \textbf{Étendre l'étude des bouchons intermittents} : exploiter le bruit dynamique
-        d'Ornstein--Uhlenbeck ajouté en option pour caractériser la loi de survie
+  \item \textbf{Étendre l'étude des bouchons intermittents} : lancer assez de graines pour
+        savoir si le bruit d'Ornstein--Uhlenbeck ajouté en option empêche les blocages
+        définitifs (section~\ref{sec:navigation}), caractériser la loi de survie
         $P(\Delta>\tau)$ des arches devant les portes étroites et tester l'ouverture d'une
         issue de secours secondaire.
   \item \textbf{Mesurer les paramètres sans source} : chronométrer en piscine réelle les durées

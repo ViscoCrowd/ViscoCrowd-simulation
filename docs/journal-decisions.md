@@ -72,19 +72,31 @@ restant non sourcés, ce résultat est présenté comme étude de mécanisme, ho
 ### 3. Fluctuations dynamiques d'Ornstein-Uhlenbeck (`model.fluctuations`, flux RNG 4)
 
 **Décision.** Ajout de l'option `bruit_marche: {amplitude, correlation, borne_sigma}` (`None` par
-défaut), discrétisée par la formule exacte de Gillespie (1996) pour garantir une variance
-stationnaire $\sigma_\xi^2$ indépendante de $\Delta t$, avec écrêtage radial déterministe à
-`borne_sigma * amplitude` préservant le garde-fou $\Delta t \, v_{\max} \le r / 5$. Sans régulation
-à porte de $0{,}8\text{ m}$ et panique $1{,}5$, $\sigma_\xi = 0{,}20\text{ m/s}$ réduit la queue de
-bouchons $P(\Delta > 1\text{ s})$ de $3{,}64\,\%$ à $1{,}21\,\%$ sur le mouillé (et le plus long
+défaut), discrétisée par la formule exacte de Gillespie (1996), avec écrêtage radial déterministe à
+`borne_sigma * amplitude` préservant le garde-fou $\Delta t \, v_{\max} \le r / 5$. Sans la borne,
+la variance stationnaire vaut $\sigma_\xi^2$ quel que soit $\Delta t$ ; avec la borne par défaut
+($3\sigma$), elle est plus basse de 3,5 à 4,2 %. Sans régulation à porte de $0{,}8\text{ m}$ et
+panique $1{,}5$, $\sigma_\xi = 0{,}20\text{ m/s}$ réduit la queue de bouchons $P(\Delta > 1\text{ s})$ de $3{,}64\,\%$ à $1{,}21\,\%$ sur le mouillé (et le plus long
 intervalle moyen de $1{,}82$ à $1{,}24\text{ s}$).
+
+**Correction du 22 décembre** (`docs/mesures/bruit-arches-2026-12-22/`). La baisse à panique $1{,}5$
+est détectée graine par graine sur le mouillé (9/9, $p = 0{,}004$), pas sur le sec (6/8). Nous
+avions aussi écrit que le bruit débloquait des arches figées de 11,5 à 57,7 s : c'est **faux**. Ces
+interruptions sont apparues *avec* le bruit, et les mêmes graines passaient sans lui. À panique 1,
+5 évacuations sur 20 se bloquent sans bruit et 0 sur 40 avec, mais cinq paires discordantes ne
+permettent pas de conclure (8 au moins, critère 1 du § 3). Les graines bloquées ne sont pas celles
+de #226 : à code identique, macOS et Windows divergent après 22 à 38 s. Sans régulation, on ne cite
+donc plus un blocage graine par graine. Avec la régulation,
+20 évacuations refaites sur les deux systèmes diffèrent de 0,04 s au plus, et leur écart
+mouillé − sec de 0,01 s au plus.
 
 ### 4. Écoulement libre sur la plage ouverte (M8, #124)
 
 **Mesure** (`docs/mesures/diagramme-plage-libre-2026-12-18/`, zone `x ∈ [34 ; 42] m`,
 `y ∈ [5 ; 15,5] m`, à $6\text{ m}$ de la porte, graines 1 à 10) : l'extraction répartie plafonnant
 les arrivées à $2{,}74\text{ pers/s}$, $100\,\%$ des instants de la référence restent sous
-$0{,}25\text{ pers/m}^2$, à $1{,}98\text{ m/s}$ sur le mouillé comme sur le sec ($98\,\%$ de $U$).
+$0{,}25\text{ pers/m}^2$, à $1{,}98\text{ m/s}$ sur le mouillé et $1{,}95\text{ m/s}$ sur le sec
+($98$ et $97\,\%$ de $U$).
 Hors de la file de la porte, le carrelage mouillé ne ralentit pas la marche établie.
 
 ---

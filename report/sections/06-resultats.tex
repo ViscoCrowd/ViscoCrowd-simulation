@@ -243,8 +243,9 @@ grandeur de l'allongement de la traversée (\SI{0.42}{\second}) et de $\Delta t_
 achevée, la mesure du diagramme fondamental en écoulement libre au milieu de la plage
 ($x\in[34,42]$~\si{\metre}, à \SI{6}{\metre} de la porte, dix graines) confirme que l'extraction
 maintient la densité sous \num{0.25}~pers/\si{\metre\squared} sur la totalité des instants, et
-que les baigneurs y marchent à \SI{1.98}{\metre\per\second} (\SI{98}{\percent} de $U$) sur
-carrelage mouillé comme sur sol sec (\texttt{docs/diagramme-fondamental.md}).
+que les baigneurs y marchent presque à la vitesse souhaitée : \SI{1.98}{\metre\per\second} sur
+carrelage mouillé et \SI{1.95}{\metre\per\second} sur sol sec, soit \num{98} et
+\SI{97}{\percent} de $U$ (\texttt{docs/diagramme-fondamental.md}).
 
 \begin{table}[ht]
 \centering
@@ -625,10 +626,17 @@ contrôles empêchent toutefois d'en faire la référence (\texttt{docs/navigati
         angles de vue à chaque pas sollicite artificiellement le plafond d'adhérence.
 \end{enumerate}
 
-Enfin, dans les essais sans régulation devant une porte de \SI{0.8}{\metre}, l'ajout de
-fluctuations dynamiques d'Ornstein--Uhlenbeck sur la vitesse désirée ($\tau_\xi=\SI{0.5}{\second}$,
-mise à jour exacte de Gillespie indépendante de $\dt$) réduit les interruptions d'écoulement
-longues : au facteur de panique $1{,}5$, une amplitude $\sigma_\xi=\SI{0.20}{\metre\per\second}$
-abaisse la proportion d'intervalles entre sorties supérieurs à \SI{1}{\second} de
-\SI{3.64}{\percent} à \SI{1.21}{\percent} sur le mouillé (et le plus long intervalle moyen de
-\SI{1.82}{\second} à \SI{1.24}{\second}, dix graines).
+Enfin, nous avons ajouté en option des fluctuations d'Ornstein--Uhlenbeck sur la vitesse désirée
+($\tau_\xi=\SI{0.5}{\second}$, mise à jour exacte de Gillespie) et les avons essayées sans
+régulation, devant une porte de \SI{0.8}{\metre}. Au facteur de panique $1{,}5$, où rien ne se
+bloque, une amplitude $\sigma_\xi=\SI{0.20}{\metre\per\second}$ abaisse sur le mouillé la
+proportion d'intervalles entre sorties supérieurs à \SI{1}{\second} de \SI{3.64}{\percent} à
+\SI{1.21}{\percent} (en baisse sur les neuf graines où elle change, $p=0{,}004$, lecture
+exploratoire) ; sur le sec, la baisse n'est pas détectée (six graines sur huit). Au facteur de
+panique 1, avec \num{150} baigneurs, cinq évacuations sur vingt restent bloquées sans bruit et
+aucune des quarante avec bruit. Cinq paires discordantes ne suffisent pas à conclure, et le bruit
+ne raccourcit pas les interruptions : la plus longue atteint \SI{40.6}{\second}. Ces blocages
+dépendent en outre de la machine : à code identique, trois évacuations sur vingt se bloquaient
+sous macOS, pour d'autres graines, car les écarts d'arrondi s'amplifient dans une foule sans
+régulation. Avec la régulation, vingt évacuations refaites sur les deux systèmes ne diffèrent que
+de \SI{0.04}{\second} au plus (\texttt{docs/mesures/bruit-arches-2026-12-22/}).
