@@ -19,40 +19,48 @@ repart moins vite sur le mouillé, et la traversée de la plage s'allonge d'envi
 relance. La bande mouillée est à \SI{17}{\metre} de la porte, qui n'en garde pas de trace.
 
 \paragraph{Quand le carrelage mouillé touche la file d'une porte saturée, l'effet inertiel
-l'emporte.} Mouillée jusqu'à la porte de \SI{0.8}{\metre}, la plage lui fait perdre
-\SI{14}{\percent} de son débit, et l'évacuation s'allonge de \SI{9.5}{\second}
-(tableau~\ref{tab:e4-inertie}). Ces écarts sont positifs sur les dix graines de la campagne,
-puis sur dix nouvelles graines fixées avant la relance, ce qui en fait le résultat le plus
-solide de ce travail. Ils croissent vite quand l'adhérence baisse : \SI{4}{\percent} de débit
-perdu à \SI{2}{\metre\per\second\squared}, \SI{19}{\percent} à
-\SI{1}{\metre\per\second\squared}. Un témoin à la même adhérence, mais limitée à la bande de
-\SI{3}{\metre}, ne change pas le débit : c'est bien le sol glissant sous la file qui agit. Le
-diagramme fondamental mesuré devant la porte, dans le cas le plus glissant, se déplace alors
-dans le sens de l'hypothèse inertielle (figure~\ref{fig:diagramme-piscine}). La branche
-congestionnée monte jusqu'à \num{3.9}~pers/\si{\metre\squared}, et à densité égale, entre
-\num{1.1} et \num{1.7}~pers/\si{\metre\squared}, la file avance 20 à \SI{24}{\percent} moins
-vite. Notre interprétation, qui reste à mesurer directement, est que ce n'est pas le
-freinage qui coûte, puisque la projection arrête le baigneur contre celui qui le précède,
-mais la \emph{relance} : retrouver \SI{1}{\metre\per\second} depuis l'arrêt prend
-\SI{0.75}{\second} sur le carrelage mouillé au lieu de \SI{0.34}{\second} sur le sec.
+l'emporte.} Sous la largeur critique $b_c\approx\SIrange{0.9}{1.0}{\metre}$ fixée par le débit
+d'extraction du bassin, la porte devient le facteur limitant. Mouillée jusqu'à la porte de
+\SI{0.8}{\metre}, la plage lui fait perdre \SI{14}{\percent} de son débit, et l'évacuation
+s'allonge de \SI{9.5}{\second} (tableau~\ref{tab:e4-inertie}). Ces écarts sont positifs sur
+les dix graines de la campagne, puis sur dix nouvelles graines fixées avant la relance, ce qui
+en fait le résultat le plus solide de ce travail. Ils suivent le critère adimensionnel
+$\Pi_{\text{frein}}=U/(2T\,a_{\max})$ : quasi nuls à \SI{3.3}{\metre\per\second\squared}
+($\Pi_{\text{frein}}<1$), ils atteignent \SI{4}{\percent} de débit perdu à
+\SI{2}{\metre\per\second\squared} et \SI{19}{\percent} à \SI{1}{\metre\per\second\squared}. Un
+témoin à la même adhérence limitée à la bande de \SI{3}{\metre} ne change pas le débit, mais
+l'activation de l'égouttage des baigneurs suffit à mouiller les \SI{5.7}{\percent} de la plage
+menant à la porte et reproduit intégralement le retard (\SI{9.42 \pm 0.64}{\second}, dix graines
+sur dix). Devant la porte, le diagramme fondamental se déplace dans le sens de l'hypothèse
+inertielle (figure~\ref{fig:diagramme-piscine}) : la densité monte jusqu'à
+\num{3.9}~pers/\si{\metre\squared} et, à densité égale entre \num{1.1} et
+\num{1.7}~pers/\si{\metre\squared}, la file avance 20 à \SI{24}{\percent} moins vite. La mesure
+directe des accélérations écrêtées dans cette zone (figure~\ref{fig:ecretage-porte}) sépare
+les deux mécanismes : à l'adhérence de référence, \SI{86.9}{\percent} du temps d'écrêtage
+provient de la \emph{relance} dans le va-et-vient de la file (retrouver
+\SI{1}{\metre\per\second} depuis l'arrêt prend \SI{0.75}{\second} au lieu de
+\SI{0.34}{\second}), et \SI{13.0}{\percent} du \emph{freinage} (\SI{27.0}{\percent} à
+\SI{1}{\metre\per\second\squared}), qui comprime la file au-delà de la garde de régulation.
 
 \paragraph{L'effet tampon n'a pas été mis en évidence.} Rien, dans nos campagnes de
-référence, ne montre la traversée soulager la porte : le mouillé retarde toujours
+référence, ne montre la traversée soulager la porte : le mouillé y retarde
 l'évacuation, d'une demi-seconde quand il reste au bord du bassin, de près de dix secondes
 quand il atteint la file. Mesuré directement devant une porte saturée de \SI{0.8}{\metre}, laisser les nageurs
 choisir le site le moins encombré ne change pas son débit : au plus \SI{1}{\percent}, sur sept
 ou huit graines sur dix, et sans différence entre le sol mouillé et le sol sec. La porte n'écoule
 alors qu'une file, et ce qui se passe en amont ne la soulage pas. L'extraction répartie, elle, compte : la porte ne limite l'évacuation que sous un
 mètre de large, et au-delà, ce sont les franchissements et la population qui fixent la durée
-(section~\ref{sec:e4}). Une étude exploratoire sans régulation, devant une porte de
-\SI{0.8}{\metre}, montre des bouchons plus fréquents sur sol sec que sur sol mouillé à faible
-panique (deux graines sur dix contre une). Trois paires discordantes ne suffisent pas à
-conclure : la question reste ouverte.
+(section~\ref{sec:e4}). Sans régulation, devant une porte de \SI{0.8}{\metre} et à faible
+panique, le sol qui se bouche le plus change d'un calcul à l'autre : deux graines sur dix sur le
+sec contre une sur le mouillé sous macOS, une contre quatre sous Windows avec le même modèle. Ces
+essais ne disent donc rien d'un effet tampon : la question reste ouverte.
 
 Notre réponse est donc la suivante : \emph{dans ce modèle, le carrelage mouillé retarde
-toujours l'évacuation, mais il ne ralentit la porte que s'il touche sa file ; il agit alors
+l'évacuation, mais il ne ralentit la porte que s'il touche sa file ; il agit alors
 par inertie, et la file devient plus dense et plus lente}. Cette réponse repose sur une
-hypothèse : que la marche consomme une part de l'adhérence du sol.
+hypothèse : que la marche consomme une part de l'adhérence du sol. Le retard dû à la seule
+bande mouillée vaut pour un temps de relaxation de \num{0.3} à \SI{0.8}{\second} ; à
+\SI{1}{\second}, il n'est plus distinguable.
 
 \subsection{Analyse critique}
 
@@ -65,11 +73,18 @@ ralentir. Le frottement requis par un pas est mesuré~\cite{beschorner2016,vidal
 le retirer de l'adhérence, comme si la marche et la manœuvre se partageaient la traction du
 sol, est notre hypothèse, qu'aucune expérience sur une foule ne vérifie. À \num{0.25} au lieu
 de \num{0.20}, l'effet sur la référence fait plus que doubler ($\Delta t_{50}=\SI{1.22}{\second}$).
+À l'inverse, des baigneurs qui s'attendent à glisser requièrent 16 à \SI{33}{\percent} de
+frottement en moins~\cite{cham2002} : le retard de référence tombe alors entre \num{0.15} et
+\SI{0.21}{\second}, sous notre seuil de pertinence, et la perte de débit de la porte saturée
+passe de 14 à 9 ou \SI{5}{\percent}. Le ralentissement de la porte résiste à cette incertitude ;
+l'ampleur du retard de référence, non.
 
 \paragraph{L'effet suppose des baigneurs qui accélèrent franchement.} Seul le plafond
-d'accélération distingue le mouillé du sec. Avec un temps de relaxation de \SI{1}{\second}
-au lieu de \SI{0.5}{\second}, la relance demandée se rapproche de ce que permet le mouillé, et
-l'effet de la bande n'est plus distinguable (\SI{0.02}{\second}, six graines sur dix). Aucune
+d'accélération distingue le mouillé du sec. Quand le temps de relaxation s'allonge, la relance
+demandée se rapproche de ce que permet le mouillé : l'effet de la bande passe de
+\SI{0.47}{\second} à $\tau=\SI{0.5}{\second}$ à \SI{0.23}{\second} à \SI{0.8}{\second} (neuf
+graines sur dix), et il n'est plus distinguable à \SI{1}{\second} (\SI{0.02}{\second}, six
+graines sur dix). Aucune
 source ne donne $\tau$ pour une foule pieds nus qui évacue : notre valeur est celle de
 Helbing et al.~\cite{helbing2000}.
 
@@ -94,8 +109,9 @@ profondeur~\cite{chen2012}. Celle qui porte sur les personnes âgées fait march
 franchissement d'une échelle selon l'âge. Le modèle décrit donc une foule d'adultes valides.
 
 \paragraph{Le modèle est déterministe et sans force de contact.} Seul le placement initial est
-tiré au hasard. Un bouchon qui forme une arche stable devant la porte ne cède donc jamais,
-alors que les bouchons réels sont intermittents. L'exclusion dure par projection traduit un
+tiré au hasard. Sans régulation, certaines arches cèdent après \num{12} à \SI{16}{\second}, mais d'autres
+bloquent la porte jusqu'à la fin du calcul, alors que les bouchons réels sont intermittents.
+L'exclusion dure par projection traduit un
 choc parfaitement mou : il n'y a ni force de contact, ni poussée qui se transmettrait le long
 d'une file. Les intensités que nous en reconstruisons dépendent du pas de temps et ne sont
 que des ordres de grandeur. Le modèle est enfin bidimensionnel : nager et marcher dans l'eau
@@ -103,26 +119,34 @@ ne diffèrent que par la vitesse et l'adhérence.
 
 \paragraph{Les trajectoires sur la plage sont peu réalistes.} Le guidage par le plus court
 chemin fait marcher les baigneurs en file contre le bord du bassin. Une navigation locale
-(Moussaïd et al.) corrige la marche, mais elle éloigne le banc E0 de la mesure de Seyfried ;
-nous l'avons laissée hors de la référence plutôt que de refaire toutes les campagnes sans
-l'avoir étalonnée. Avec elle, l'effet du mouillé sur la référence garde son signe
+(Moussaïd et al.) corrige la marche. Réétalonnée sur E0, elle respecte notre critère, de justesse
+sur le plus petit effectif, mais elle fait alors marcher la foule de l'anneau deux à trois fois
+plus vite que Weidmann aux fortes densités, et son effet sur $t_{100}$ dépend du pas de temps
+(section~\ref{sec:navigation}). Nous l'avons donc gardée comme test de robustesse, hors de la
+référence. Avec elle, l'effet du mouillé sur la référence garde son signe
 ($\Delta t_{50}=\SI{0.76 \pm 0.65}{\second}$, neuf graines sur dix).
 
 \subsection{Pistes d'amelioration}
 
 \begin{itemize}
-  \item \textbf{Tester directement l'effet tampon} en étalant les départs par un temps de
-        réaction à l'alarme, et en comparant le mouillé au sec à porte saturée.
-  \item \textbf{Ajouter des fluctuations} au mouvement, pour que les bouchons puissent céder
-        comme dans les expériences, et mesurer la durée des bouchons par la distribution des
-        intervalles entre sorties plutôt que par $t_{100}$ seul.
-  \item \textbf{Étalonner la navigation locale} sur le banc E0, comme la régulation, pour
-        obtenir à la fois des trajectoires réalistes et le bon débit.
-  \item \textbf{Mesurer les paramètres sans source} : chronométrer des sorties de bassin par
-        l'échelle et par le rebord, et calibrer les taux de chute avant de les activer.
-  \item \textbf{Mesurer les accélérations écrêtées} dans la file, pour confirmer que la
-        relance, et non le freinage, porte l'effet inertiel.
-  \item \textbf{Mettre à l'épreuve le partage de l'adhérence} entre la marche et la
-        manœuvre, sur lequel repose l'effet du carrelage mouillé : mesurer, pieds nus sur
-        sol mouillé, le frottement requis par une relance et par un virage.
+  \item \textbf{Raffiner le partage biomécanique de l'adhérence} : remplacer le retrait
+        constant $\mu_{\text{m}}=\num{0.20}$ par un cercle de friction dépendant de la vitesse
+        effective $\mu_{\text{m}}(\norm{\vit}/v_0)$ et mesurer, pieds nus sur sol mouillé, la
+        traction réellement disponible lors d'une relance depuis l'arrêt ou d'un virage.
+  \item \textbf{Calibrer l'égouttage et une loi tribologique continue} : relier continûment
+        le coefficient de frottement $\mu(h)$ à l'épaisseur locale du film d'eau $h(\pos,t)$
+        (courbe de Stribeck) plutôt qu'à un seuil binaire, et mesurer le volume réellement
+        égoutté par un baigneur.
+  \item \textbf{Coupler dynamiquement le guidage à la congestion} : réévaluer périodiquement
+        l'équation eikonale avec une vitesse pénalisée par la densité locale~\cite{hughes2002},
+        ou étalonner simultanément la navigation de Moussaïd et al.\ sur E0 et sur l'anneau
+        en introduisant une zone d'espace personnel avant contact.
+  \item \textbf{Étendre l'étude des bouchons intermittents} : lancer assez de graines pour
+        savoir si le bruit d'Ornstein--Uhlenbeck ajouté en option empêche les blocages
+        définitifs (section~\ref{sec:navigation}), caractériser la loi de survie
+        $P(\Delta>\tau)$ des arches devant les portes étroites et tester l'ouverture d'une
+        issue de secours secondaire.
+  \item \textbf{Mesurer les paramètres sans source} : chronométrer en piscine réelle les durées
+        de franchissement des échelles et du rebord (protocole préparé dans le dépôt) et
+        calibrer les taux du module de chutes avant toute exploitation quantitative.
 \end{itemize}
