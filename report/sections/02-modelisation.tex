@@ -158,7 +158,9 @@ soit \SI{1.34}{\metre\per\second\squared} sur le carrelage mouillé et
 \SI{3.94}{\metre\per\second\squared} sur le sol sec ; l'eau n'est pas concernée. Les valeurs
 sont sourcées, mais la soustraction, où la marche et la manœuvre se partagent la traction du
 sol, est notre hypothèse. L'effet du mouillé en dépend entièrement
-(section~\ref{sec:e2}).
+(section~\ref{sec:e2}). La valeur est aussi celle de marcheurs qui ne s'attendent pas à
+glisser : prévenus, ils requièrent 16 à \SI{33}{\percent} de frottement en
+moins~\cite{cham2002}. Nous gardons \num{0.20}, et nous mesurons ce cas dans la même section.
 
 \paragraph{Vitesses et relaxation.}
 Dans un petit bain de \SI{0.7}{\metre} d'eau calme, la vitesse de progression
@@ -194,15 +196,39 @@ Sol sec & 1,34 & 0,5 & 5,9 & 3,94 & \cite{weidmann1993,kendzior2023,beschorner20
 \end{tabular}
 \end{table}
 
-\paragraph{Où se loge l'inertie.}
-À la vitesse souhaitée de panique, $U\approx\SI{2.01}{\metre\per\second}$,
-repartir de l'arrêt demande $U/\tau\approx\SI{4.0}{\metre\per\second\squared}$.
-Le sol sec en laisse \SI{3.94}{\metre\per\second\squared} : il n'écrête que le tout début de
-la relance. Le mouillé n'en laisse que \SI{1.34}{\metre\per\second\squared} : un agent y
-repart à accélération constante jusqu'à \SI{1.34}{\metre\per\second}, et n'y peut ni freiner
-ni tourner aussi vite qu'il le voudrait. Ce contraste porte l'effet d'inertie de la
-problématique. Sans le frottement de marche, le mouillé laisserait
-\SI{3.3}{\metre\per\second\squared}, à peine moins que la demande.
+\paragraph{Où se loge l'inertie et critère adimensionnel de saturation.}
+À la vitesse souhaitée de panique, $U=\kappa s_m\approx\SI{2.01}{\metre\per\second}$,
+deux nombres sans dimension situent le régime de chaque sol :
+\begin{equation}
+\label{eq:nombre-inertie}
+\Pi_{\text{rel}} = \frac{U}{\tau\,a_{\max}},
+\qquad
+\Pi_{\text{frein}} = \frac{U}{2 T\,a_{\max}},
+\qquad\text{avec}\quad a_{\max}=(\mu-\mu_{\text{m}})\,g.
+\end{equation}
+Le premier compare la relance demandée depuis l'arrêt, $U/\tau\approx\SI{4.02}{\metre\per\second\squared}$,
+à l'adhérence disponible. Sur sol sec ($a_{\max}=\SI{3.94}{\metre\per\second\squared}$,
+$\Pi_{\text{rel}}\approx\num{1.02}$), seul le tout début de la relance est écrêté ; sur
+carrelage mouillé ($a_{\max}=\SI{1.34}{\metre\per\second\squared}$,
+$\Pi_{\text{rel}}\approx\num{3.00}$), l'agent repart à accélération constante jusqu'à
+$v_1=U-a_{\max}\tau=\SI{1.34}{\metre\per\second}$ et subit par rapport à une relaxation non
+saturée un retard cinématique exact de
+\begin{equation}
+\label{eq:perte-relance}
+\Delta t_{\text{rel}} = \frac{(U-a_{\max}\tau)_+^2}{2\,a_{\max}\,U},
+\end{equation}
+soit \SI{0.33}{\second} par relance complète (contre \SI{0.1}{\milli\second} sur le sec).
+Le second nombre, $\Pi_{\text{frein}}$, compare la décélération cinématique $U^2/(2g_0)=U/(2T)\approx\SI{2.87}{\metre\per\second\squared}$
+requise pour s'arrêter sur la distance nominale de régulation $g_0=U T$ derrière un meneur à
+l'arrêt : sur le sec ($\Pi_{\text{frein}}\approx\num{0.73}<1$), la loi d'espacement suffit à
+retenir l'agent avant le contact ; sur le mouillé ($\Pi_{\text{frein}}\approx\num{2.14}>1$), la
+régulation sature et l'agent glisse jusqu'au contact, ce qui comprime la file. L'égalité
+$\Pi_{\text{frein}}=1$ prévoit un seuil critique
+$a_{\max}^*=U/(2T)\approx\SI{2.87}{\metre\per\second\squared}$ : c'est pourquoi un sol sans
+frottement de marche ($a_{\max}=\SI{3.3}{\metre\per\second\squared}$,
+$\Pi_{\text{frein}}\approx\num{0.87}<1$) restait presque insensible au mouillé, tandis que toute
+adhérence sous \SI{2}{\metre\per\second\squared} ($\Pi_{\text{frein}}\geq\num{1.44}$) densifie et
+ralentit la file devant la porte (section~\ref{sec:e4}).
 
 \subsection{Principe d'exclusion}
 \label{sec:exclusion}
@@ -293,9 +319,28 @@ sortie est interpolé sur la ligne. Le nombre d'agents dans chacun des quatre
 vérifiée à chaque pas (section~\ref{sec:validation}).
 
 Un module de chutes (glissade, bousculade, propagation en domino, relevage et
-contournement d'une personne à terre) existe dans le code. Il est désactivé dans toutes les
-simulations de ce rapport et ses taux ne sont pas calibrés : il n'intervient
-dans aucun résultat présenté.
+contournement d'une personne à terre), un module d'égouttage dynamique de l'eau emportée sur
+la plage et un bruit de marche d'Ornstein--Uhlenbeck existent dans le code en options
+facultatives (\texttt{null} par défaut). La référence les laisse désactivés afin d'isoler le
+mécanisme inertiel sans paramètres non sourcés ; leur effet est discuté à part en
+sections~\ref{sec:e4} et~\ref{sec:conclusion}.
+
+\paragraph{Bilan de capacité à deux étages.}
+En reliant la sortie du bassin à la porte, la plage couple en série une source de flux borné
+$Q_{\text{ext}}(t)\leq N_{\text{éch}}/T_{\text{éch}} + n_{\text{reb}}(t)/T_{\text{reb}}$
+(environ \SI{2.74}{pers\per\second} en régime alimenté dans la géométrie de référence) et un
+goulot de capacité $Q_{\text{porte}}(b)$. L'égalité $Q_{\text{porte}}(b_c)=Q_{\text{ext}}$
+définit une largeur critique
+\begin{equation}
+\label{eq:largeur-critique}
+b_c = \frac{Q_{\text{ext}}}{J_{s,\text{sat}}},
+\end{equation}
+autour de \SIrange{0.9}{1.0}{\metre} (sous \SI{0.9}{\metre}, l'exclusion de disques de rayon
+$r=\SI{0.2}{\metre}$ impose en outre une file unique de débit maximal théorique
+$q_1=U/(2r+T U)\approx\SI{1.82}{pers\per\second}$). Pour $b>b_c$, l'évacuation est limitée par
+l'extraction aquatique : la plage reste diluée et la porte absorbe les arrivées sans file
+durable. Pour $b<b_c$, la porte sature, une file remonte sur la plage et l'adhérence du sol sous
+cette file gouverne directement le débit de sortie.
 
 \subsection{Hypothèses principales}
 

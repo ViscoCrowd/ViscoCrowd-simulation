@@ -1,0 +1,226 @@
+{
+  "version": 1,
+  "contexte": {
+    "code": {
+      "commit": "9f32297a58c20aebfd1ec22c65c17a6e682ea11f",
+      "modifications_locales": false,
+      "source": "git"
+    },
+    "sources_sha256": "5c4b1c64daa6f07f7113daec035c15b5333a3fb369711e197e2a0670f5d9c398",
+    "python": "3.12.10",
+    "plateforme": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "versions": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "pyyaml": "6.0.3"
+    }
+  },
+  "graines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "recul": 18.0,
+  "zone": [
+    34.0,
+    42.0,
+    5.0,
+    15.5
+  ],
+  "pas_mesure": 10,
+  "pas_classe": 0.25,
+  "violation_paroi_max": 1.7763568394002505e-15,
+  "cas": {
+    "reference": {
+      "points": {
+        "sec": 4583,
+        "mouille": 4635
+      },
+      "classes": {
+        "mouille": {
+          "bornes": [
+            0.0,
+            0.25
+          ],
+          "effectifs": [
+            4635.0
+          ],
+          "densite": [
+            0.0539
+          ],
+          "vitesse": [
+            1.9779
+          ],
+          "debit": [
+            0.1075
+          ],
+          "ecart_vitesse": [
+            0.1603
+          ],
+          "ecart_debit": [
+            0.0527
+          ]
+        },
+        "sec": {
+          "bornes": [
+            0.0,
+            0.25
+          ],
+          "effectifs": [
+            4583.0
+          ],
+          "densite": [
+            0.0572
+          ],
+          "vitesse": [
+            1.9468
+          ],
+          "debit": [
+            0.1114
+          ],
+          "ecart_vitesse": [
+            0.1548
+          ],
+          "ecart_debit": [
+            0.0548
+          ]
+        }
+      }
+    },
+    "glissant_a1": {
+      "points": {
+        "sec": 4585,
+        "mouille": 4858
+      },
+      "classes": {
+        "mouille": {
+          "bornes": [
+            0.0,
+            0.25
+          ],
+          "effectifs": [
+            4858.0
+          ],
+          "densite": [
+            0.051
+          ],
+          "vitesse": [
+            1.9796
+          ],
+          "debit": [
+            0.1022
+          ],
+          "ecart_vitesse": [
+            0.2005
+          ],
+          "ecart_debit": [
+            0.0529
+          ]
+        },
+        "sec": {
+          "bornes": [
+            0.0,
+            0.25
+          ],
+          "effectifs": [
+            4585.0
+          ],
+          "densite": [
+            0.0571
+          ],
+          "vitesse": [
+            1.9458
+          ],
+          "debit": [
+            0.1113
+          ],
+          "ecart_vitesse": [
+            0.1585
+          ],
+          "ecart_debit": [
+            0.0547
+          ]
+        }
+      }
+    },
+    "navigation": {
+      "points": {
+        "sec": 3860,
+        "mouille": 4122
+      },
+      "classes": {
+        "mouille": {
+          "bornes": [
+            0.0,
+            0.25,
+            0.5
+          ],
+          "effectifs": [
+            4083.0,
+            39.0
+          ],
+          "densite": [
+            0.0837,
+            0.282
+          ],
+          "vitesse": [
+            1.7028,
+            2.003
+          ],
+          "debit": [
+            0.1597,
+            0.5648
+          ],
+          "ecart_vitesse": [
+            0.4723,
+            0.0147
+          ],
+          "ecart_debit": [
+            0.1516,
+            0.04
+          ]
+        },
+        "sec": {
+          "bornes": [
+            0.0,
+            0.25,
+            0.5
+          ],
+          "effectifs": [
+            3793.0,
+            67.0
+          ],
+          "densite": [
+            0.0884,
+            0.275
+          ],
+          "vitesse": [
+            1.7962,
+            2.0242
+          ],
+          "debit": [
+            0.1694,
+            0.5564
+          ],
+          "ecart_vitesse": [
+            0.337,
+            0.049
+          ],
+          "ecart_debit": [
+            0.1493,
+            0.0417
+          ]
+        }
+      }
+    }
+  }
+}

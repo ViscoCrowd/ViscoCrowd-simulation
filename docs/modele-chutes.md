@@ -29,6 +29,19 @@ présentées dans une campagne exploratoire, qui balaie les quatre hypothèses s
 effet net (t100 retardé de 6 à 25 s), mais avec des nombres de chutes qui ne sont pas
 plausibles.
 
+**Mise à jour du 18 décembre 2026 (couplage à la vitesse désirée régulée).** La revue finale du
+couplage entre `scenarios/piscine.py` et `model/chutes.py` a révélé que `mettre_a_jour` recevait
+la vitesse désirée nominale avant régulation d'espacement (`temps_espacement`), contournement
+local et navigation (`vitesses_souhaitees`). Un baigneur arrêté dans une file (`v ≈ 0`,
+`U_eff ≈ 0`) était donc évalué à chaque pas comme réclamant `2,01 / 0,5 = 4,02 m/s²`, tandis
+qu'un freinage d'urgence (`v ≈ 2,01 m/s`, `U_eff → 0`) donnait une demande nulle. Une fois
+branché sur `U_eff` ([`mesures/chutes-corrigee-2026-12-18/`](mesures/chutes-corrigee-2026-12-18/)),
+94 % des chutes parasites du 16 novembre disparaissent sans RCOF (6,9 chutes au lieu de 115,0 au
+point par défaut), l'anomalie non expliquée à `r_terre = r` s'efface, et la référence finale M7
+(`frottement_marche = 0,20`) compte 4,1 à 33,8 chutes pour `λ_chute ∈ [0,5 ; 2,0] /s`
+(`Δ t100 = +1,48` à `+5,07 s`, 9 à 10 graines sur 10). Les taux `λ_chute` et `λ_domino` restant
+non calibrés, le module demeure désactivé par défaut.
+
 ---
 
 ## Pourquoi ce module change la nature du projet
