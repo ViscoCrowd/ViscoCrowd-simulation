@@ -76,23 +76,40 @@ a_demandée = |U - v| / τ          accélération voulue pour rejoindre la vite
 a_disponible = μ(x) · g           traction maximale offerte par le sol
 ```
 
-### Calibration — valeurs sourcées
+### Calibration — valeurs transposées
 
-C'est le point fort de ce module : μ n'est pas un paramètre inventé, il est **mesuré** dans la
-littérature, sur des surfaces de piscine précisément, et **pieds nus** — ce qui est exactement
-notre situation.
+μ n'est pas un paramètre inventé : ses deux valeurs viennent de seuils publiés, établis **pieds
+nus** sur des surfaces **mouillées** (Kendzior, 2023, article lu en entier le 22 décembre 2026).
+Les appliquer à une plage de piscine, et surtout au sol sec, est en revanche notre hypothèse.
 
-| Surface | DCOF mesuré | Perception | `a_max = μg` |
+| Conclusion de l'étude (p. 12) | DCOF mouillé | Ce que nous en faisons | `a_max = μg` |
 |---|---|---|---|
-| Carrelage mouillé lisse | ≤ 0,34 | « glissant à très glissant » par **tous** les sujets testés | ≈ 2,5–3,3 m·s⁻² |
-| Surface à bonne adhérence | ≥ 0,60 | « non glissant » par tous les sujets | ≈ 5,9 m·s⁻² |
+| Perçu « glissant à très glissant » | ≤ 0,34 | Adhérence du carrelage mouillé : 0,34 | 3,3 m·s⁻² |
+| Perçu « non glissant » | ≥ 0,60 | Adhérence du **sol sec** : 0,60 | 5,9 m·s⁻² |
 
-Source : étude du *National Floor Safety Institute* sur 70 sujets, surfaces mouillées pieds nus,
-conçue pour les sols de piscines, baignoires et spas, avec trois tribomètres homologués
-(Kendzior, 2023). Les seuils 0,34 et 0,60 sont des résultats de l'étude, pas des conventions.
+Protocole : 70 sujets font quelques pas courts sur cinq surfaces posées dans un bac, avec une
+main courante, au laboratoire du *National Floor Safety Institute* (NFSI). Toutes sont mouillées
+par une solution à 0,1 % de laurylsulfate de sodium, donc de l'eau savonneuse. Le DCOF est mesuré
+par trois tribomètres homologués par le NFSI.
 
-**Un rapport d'environ 2 entre adhérence sèche et mouillée** : voilà le contraste que notre
-modèle doit porter, et il est désormais justifié plutôt que choisi.
+| Surface | DCOF mouillé (trois appareils) | Note moyenne des sujets (10 = le plus glissant) |
+|---|---|---|
+| 1. Carreau émaillé mat | 0,30 à 0,34 | 5,3 |
+| 2. Référence NFSI à forte adhérence | 0,60 à 0,73 | 2,0 |
+| 3. Référence NFSI à faible adhérence | 0,17 à 0,19 | 3,8 |
+| 4. Acier émaillé (baignoire) | 0,74 à 0,83 | 2,2 |
+| 5. Carreau de grès cérame poli | 0,26 à 0,32 | 8,7 |
+
+Ce que l'étude **ne dit pas** :
+
+- **Rien sur le sol sec.** Les deux seuils portent sur des surfaces mouillées. Le rapport
+  d'environ 2 entre nos adhérences sèche et mouillée est donc **choisi**, pas mesuré.
+- **Rien sur une plage de piscine réelle.** L'article vise ces sols, mais n'en teste aucun.
+- **Rien entre 0,34 et 0,60.** Ces nombres sont les mesures des surfaces 1 et 2 par l'un des
+  trois appareils ; aucune surface intermédiaire n'a été essayée.
+- **La perception ne suit pas toujours la mesure.** La surface 3, au DCOF le plus bas, est jugée
+  moins glissante que les surfaces 1 et 5. L'article écrit que « tous » les sujets perçoivent
+  comme glissantes les surfaces sous 0,34 ; les notes de son tableau 2 sont plus dispersées.
 
 ### Probabilité de chute
 
@@ -309,7 +326,8 @@ Aux critères déjà prévus s'ajoutent :
 
 - Kendzior, R. J. (2023). *Assessment of Perceived and Measured Tribometer Readings in Evaluating
   Wet Barefoot Slip Resistance: A Gait-Based Approach*. Standardization: Journal of Research and
-  Innovation. — [Consensus](https://consensus.app/papers/details/db6bd8574ea856e5ad2a3d0271aa241b/)
+  Innovation, 2(2), 9–14. [doi:10.58831/2831-7920-2.2.9](https://doi.org/10.58831/2831-7920-2.2.9).
+  **Vérifié sur la source primaire le 22 décembre 2026.**
 - Chatterjee, S. et al. (2022). *Development of a Tribofidelic Human Heel Surrogate for Barefoot
   Slip Testing*. Journal of Bionic Engineering. — [Consensus](https://consensus.app/papers/details/47ae466b32a95bafad09c8dcc1f48180/)
 - Beschorner, K. E. et al. (2022). *Validating the ability of a portable shoe-floor friction
@@ -325,7 +343,7 @@ Aux critères déjà prévus s'ajoutent :
 - Guo, C. et al. (2024). *An evacuation model considering pedestrian crowding and stampede under
   terrorist attacks*. Reliability Engineering & System Safety. — [Consensus](https://consensus.app/papers/details/e3f2bce0982158c089981e5e76852d6a/)
 
-> ⚠️ **Toutes ces références doivent être vérifiées sur la source primaire** avant d'être citées
-> dans le rapport. Les métadonnées ci-dessus viennent d'un moteur de recherche académique : elles
+> ⚠️ **Sauf mention contraire, ces références doivent être vérifiées sur la source primaire**
+> avant d'être citées dans le rapport. Les métadonnées ci-dessus viennent d'un moteur de recherche académique : elles
 > servent à retrouver les articles, pas à les remplacer. Les consignes exigent que vous puissiez
 > justifier chaque affirmation du rendu.
