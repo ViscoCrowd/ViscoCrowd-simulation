@@ -159,9 +159,9 @@ def main() -> None:
             archive_tmp,
             fixes={"largeur_porte": 0.8, "largeur_mouillee": 20.0},
         )
-        fig, _ = figure_ecretage(donnees_fig, pas=0.25)
+        fig, _ = figure_ecretage(donnees_fig, pas=0.25, style="rapport")
     chemin_img = DOSSIER / "carte_ecretage_porte_saturee.png"
-    fig.savefig(chemin_img, dpi=160)
+    fig.savefig(chemin_img, dpi=200)
     plt.close(fig)
 
     ecrire_json(

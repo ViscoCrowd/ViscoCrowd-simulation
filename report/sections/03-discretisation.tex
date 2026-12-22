@@ -255,8 +255,9 @@ par extrapolation, se lit immédiatement comme une vitesse parasite.
   Son interprétation comme variation relative de densité suppose une dilatation
   isotrope homogène, non vérifiée dans ce banc : seules les paires proches du
   contact sont mesurées, sans densité de référence ni prise en compte des vides
-  entre groupes. Ce chiffre n'est donc pas une borne du biais de densité au goulot.
-  Sa mesure et sa comparaison à une incertitude restent requises avant les campagnes.
+  entre groupes. Ce chiffre n'est donc pas une borne du biais de densité au goulot :
+  sa mesure directe et sa comparaison à l'incertitude inter-graines font l'objet de
+  la section~\ref{sec:mesure-densite}.
 \item \textbf{Chaînes longues.} Seules accélérées, elles gardent une restitution
   de l'ordre de \num{1e-6} de l'énergie d'arrivée.
 \item \textbf{Empilement maximal testé.} Sur les configurations denses étudiées,
@@ -272,7 +273,7 @@ $\norm{\vit}\,\dt\ll r$. Avec $r\approx\SI{0.2}{\metre}$ et
 $\norm{\vit}\leq\SI{1.5}{\metre\per\second}$, $\dt=\SI{1e-2}{\second}$ donne
 \SI{1.5}{\centi\metre} par pas, moins d'un dixième de rayon. À
 $\dt=\SI{4e-2}{\second}$, des disques traversent leurs voisins entre deux pas et
-la projection ne peut plus rien sur les cas de contact concernés. Le banc de couloir refuse tout pas qui
+la projection ne peut plus rien sur les cas de contact concernés. Les scénarios refusent tout pas qui
 dépasse $r/5$ de déplacement souhaité ou mesuré, et imposent
 $\dt\leq\min\tau$ pour que la relaxation reste monotone. Ces garde-fous ne
 remplacent pas l'étude de sensibilité : la convergence d'ordre un en $\dt$ est
