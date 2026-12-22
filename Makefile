@@ -102,6 +102,7 @@ demo:  ## Regenere les films de la soutenance dans data/demo/ (experiments/demo)
 	$(VISCO_PY) -m viscocrowd.cli trainee experiments/demo/trainee-plage.yaml \
 		--image data/demo/trainee.png --instant 40
 	$(VISCO_PY) -m viscocrowd.cli attente data/demo/plage-glissante.npz --image data/demo/attente.png
+	$(VISCO_PY) -m viscocrowd.cli ecretage data/demo/plage-glissante.npz --image data/demo/ecretage.png --style rapport
 	$(VISCO_PY) -m viscocrowd.cli simuler experiments/demo/duel-plage-glissante.yaml \
 		--sortie data/demo/plage-adherente.npz --fixer adherence_mouille=3.3
 	$(VISCO_PY) -m viscocrowd.cli bouchons data/demo/plage-glissante.npz data/demo/plage-adherente.npz \

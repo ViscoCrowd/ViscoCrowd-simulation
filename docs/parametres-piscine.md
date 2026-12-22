@@ -91,7 +91,7 @@ section « Chutes »), qui mesure leur influence :
 ## Navigation
 
 `navigation: null` : la navigation locale de Moussaïd et al. (2011) est **désactivée** dans
-la référence. Son activation est à décider dans #158 (`docs/navigation.md`). Activée par
+la référence. Elle reste désactivée, décision de #158 (`docs/navigation.md`). Activée par
 `navigation: {}`, elle prend les valeurs de l'article :
 
 | Paramètre | Défaut | Unité | Statut | Effet mesuré |

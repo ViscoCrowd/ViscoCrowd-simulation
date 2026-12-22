@@ -184,7 +184,9 @@ figures:
   - identifiant: fig10_navigation_avant_apres
     titre: "Comparaison des trajectoires sur la plage : reference eikonale contre navigation locale"
     section_rapport: "Interpretation et analyse des resultats (§ 6.5)"
-    produite_par: "python docs/mesures/navigation-2026-11-17/mesurer.py experiments/piscine.yaml"
+    produite_par: >
+      python docs/mesures/navigation-2026-11-17/tracer_avant_apres.py experiments/piscine.yaml
+      --sortie report/figures/fig10_navigation_avant_apres.png
     scenario: piscine
     configuration: experiments/piscine.yaml
     parametres:
@@ -207,7 +209,7 @@ figures:
     produite_par: >
       viscocrowd simuler experiments/piscine.yaml --fixer largeur_porte=0.8 largeur_mouillee=20
       --sortie data/p08_m20.npz && viscocrowd ecretage data/p08_m20.npz
-      --image report/figures/fig11_ecretage_porte_saturee.png
+      --image report/figures/fig11_ecretage_porte_saturee.png --style rapport
     scenario: piscine
     configuration: experiments/piscine.yaml
     parametres:
