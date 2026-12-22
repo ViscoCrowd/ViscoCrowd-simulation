@@ -1,8 +1,9 @@
 # Navigation locale des baigneurs (#158)
 
 **Statut** : module facultatif (`navigation:` dans le YAML de la piscine et du goulot E0,
-`null` par défaut). La référence n'est pas modifiée : l'activer est une décision de groupe
-(#158), à prendre au vu de la validation ci-dessous.
+`null` par défaut). Décision de groupe (#158, close le 22 décembre 2026) : la référence garde
+T = 0,35 s, et la navigation à τ = 0,20 s sert de test de robustesse, au vu de la validation
+ci-dessous.
 
 ## Le problème
 

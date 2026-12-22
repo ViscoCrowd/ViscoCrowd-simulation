@@ -147,18 +147,22 @@ un petit bain, d'où $0{,}34\,g\times 0{,}5\approx\SI{1.67}{\metre\per\second\sq
 
 \paragraph{Frottement consommé par la marche.}
 Ce frottement disponible ne sert pas tout entier à manœuvrer : chaque pas en consomme une
-part, même à vitesse constante. Le frottement requis par la marche normale vaut
-\num{0.207 \pm 0.027}~\cite{beschorner2016}, et \num{0.24} en course pieds nus à
-\SI{3.5}{\metre\per\second}~\cite{vidal2017}. Sur les deux sols de marche, nous retirons
-$\mu_{\text{m}}=\num{0.20}$ de l'adhérence :
+part, même à vitesse constante. L'accélération $\dot{\vit}$ de l'équation~\eqref{eq:relaxation}
+décrit en effet la variation du centre de masse moyennée sur le cycle de marche
+($\sim\SI{0.5}{\second}$), alors que la perte d'adhérence se joue à l'échelle intra-foulée,
+aux pics de cisaillement de l'attaque du talon et de la poussée. Le frottement requis par ces
+pics vaut \num{0.207 \pm 0.027} en marche normale~\cite{beschorner2016} et \num{0.24} en course
+pieds nus à \SI{3.5}{\metre\per\second}~\cite{vidal2017}. Sur les deux sols de marche, une
+fermeture additive au premier ordre sépare la moyenne sur la foulée et le pic intra-foulée en
+retirant $\mu_{\text{m}}=\num{0.20}$ de l'adhérence :
 \[
 a_{\max}=(\mu-\mu_{\text{m}})\,g,
 \]
 soit \SI{1.34}{\metre\per\second\squared} sur le carrelage mouillé et
 \SI{3.94}{\metre\per\second\squared} sur le sol sec ; l'eau n'est pas concernée. Les valeurs
-sont sourcées, mais la soustraction, où la marche et la manœuvre se partagent la traction du
-sol, est notre hypothèse. L'effet du mouillé en dépend entièrement
-(section~\ref{sec:e2}). La valeur est aussi celle de marcheurs qui ne s'attendent pas à
+sont sourcées, mais ce budget additif à $\mu_{\text{m}}$ constant (indépendant de la vitesse
+instantanée $\norm{\vit}$) reste notre hypothèse de fermeture multi-échelle. L'effet du mouillé
+en dépend entièrement (section~\ref{sec:e2}). La valeur est aussi celle de marcheurs qui ne s'attendent pas à
 glisser : prévenus, ils requièrent 16 à \SI{33}{\percent} de frottement en
 moins~\cite{cham2002}. Nous gardons \num{0.20}, et nous mesurons ce cas dans la même section.
 
@@ -311,7 +315,7 @@ capacité d'un agent :
   est libre de tout agent actif. Le site reste occupé jusque-là.
 \end{itemize}
 Les durées ne reposent sur aucune source : ce sont des hypothèses, dont
-l'influence doit être mesurée par balayage (E4). Un agent dont le centre franchit la ligne de la porte
+l'influence est mesurée par balayage en section~\ref{sec:e4}. Un agent dont le centre franchit la ligne de la porte
 passe dans l'état \emph{sorti}, qui est absorbant : il quitte la contrainte
 d'exclusion et le guidage, et ne peut plus gêner la porte. Son instant de
 sortie est interpolé sur la ligne. Le nombre d'agents dans chacun des quatre
@@ -356,7 +360,8 @@ Les hypothèses à garder en tête pour lire les résultats sont les suivantes :
 \item les contacts sont des chocs mous sans frottement, et aucune force de
   compression n'est modélisée ;
 \item les durées de franchissement et le poids apparent dans l'eau sont des
-  hypothèses non sourcées, dont l'influence reste à mesurer par balayage ;
+  hypothèses non sourcées ; l'influence des durées sur les temps de sortie est
+  chiffrée par balayage en section~\ref{sec:e4} ;
 \item le délai, la portée et le seuil d'immobilité du déblocage sont aussi des
   hypothèses sans source ; la règle n'agit qu'en cas de blocage, une fois sur
   vingt évacuations de la référence, sans en changer les sorties ;

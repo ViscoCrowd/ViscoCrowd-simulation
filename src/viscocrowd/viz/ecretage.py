@@ -178,7 +178,7 @@ def _figure_ecretage_rapport(donnees, bilan: BilanEcretage, pas: float) -> objec
     )
     ax.legend(
         handles=poignees,
-        loc="upper left",
+        loc="upper right",
         framealpha=0.94,
         facecolor="white",
         edgecolor="0.75",
