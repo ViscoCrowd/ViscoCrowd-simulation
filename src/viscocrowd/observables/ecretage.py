@@ -135,15 +135,39 @@ def _extraire_piscine(
     return source.t, source.x, source.v, source.etats, p
 
 
+def _refuser_options_non_reconstruites(p: ParametresPiscine) -> None:
+    """Refuse les options qui changent U_i sans que la trajectoire garde de quoi le refaire.
+
+    Un agent au sol n'a plus de vitesse desiree et ses voisins le contournent ; le bruit
+    s'ajoute a U_i a chaque pas. Ni l'etat au sol ni le bruit ne sont archives : le bilan
+    compterait par exemple comme relance l'immobilite d'un agent tombe.
+    """
+    options = []
+    if p.chutes is not None:
+        options.append("chutes")
+    if p.bruit_marche is not None and p.bruit_marche.amplitude > 0.0:
+        options.append("bruit_marche")
+    if options:
+        raise ValueError(
+            "l'analyse d'ecretage ne reconstruit pas la vitesse desiree avec "
+            f"{' et '.join(options)} : relancer la simulation sans cette option"
+        )
+
+
 def analyser_ecretage(
     source,
     *,
     zone: Rectangle | None = None,
     pas: float = 0.25,
 ) -> BilanEcretage:
-    """Mesure les accelerations ecretees sur la plage pour `ResultatPiscine` ou `Trajectoire`."""
+    """Mesure les accelerations ecretees sur la plage pour `ResultatPiscine` ou `Trajectoire`.
+
+    Refuse les chutes et le bruit de marche (`_refuser_options_non_reconstruites`). Le temps
+    de reaction ne pose pas ce probleme : personne n'est sur la plage avant d'avoir reagi.
+    """
     exiger_scalaire_fini("pas", pas, strictement_positif=True)
     t, x, v, etats, p = _extraire_piscine(source)
+    _refuser_options_non_reconstruites(p)
     piscine = p.piscine
     emprise_x = piscine.longueur_emprise + piscine.profondeur_porte
     emprise_y = piscine.largeur_emprise

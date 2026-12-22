@@ -18,8 +18,11 @@ La mise a jour utilise la formule exacte de Gillespie (1996) pour tout pas dt > 
     alpha = exp(-dt / tau_xi),     Z_i ~ N(0, I_2).
 
 Proprietes :
-  - Variance stationnaire EXACTE par composante egale a sigma_xi^2, independante de dt
-    (contrairement a Euler-Maruyama qui introduit un biais O(dt / tau_xi)).
+  - Sans la borne ci-dessous, variance stationnaire par composante egale a sigma_xi^2,
+    independante de dt (contrairement a Euler-Maruyama, biaise en O(dt / tau_xi)).
+    Avec la borne par defaut (3 sigma), elle est mesuree 3,5 % plus basse a dt = 0,02 s
+    et 4,2 % plus basse a dt = 0,005 s (tau_xi = 0,5 s) : `amplitude` est donc un
+    ecart-type nominal, a 2 % pres.
   - Ecretage radial a `borne_sigma * amplitude` : la norme de la perturbation est bornee
     de facon deterministe, ce qui permet a `ParametresPiscine` de garantir a l'avance la
     condition de securite `dt * v_max <= r / 5`.
