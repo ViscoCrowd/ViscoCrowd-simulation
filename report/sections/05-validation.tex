@@ -238,9 +238,13 @@ contrainte extérieure » (p.~64). Devant un goulot (figure~\ref{fig:diagramme-e
 porte saturée (figure~\ref{fig:diagramme-piscine}), la vitesse mesurée vaut environ la
 moitié de celle de Weidmann, mais ce n'est pas son domaine. Sur un anneau périodique en
 écoulement libre à plusieurs densités imposées (\texttt{docs/\allowbreak diagramme-fondamental.md}),
-la régulation $T=\SI{0.35}{\second}$ reproduit en revanche une décroissance monotone à moins de
-\SI{16}{\percent} de Weidmann jusqu'à \num{3}~P/m$^2$, avant de sous-estimer la vitesse
-aux très fortes densités faute de répulsion à courte portée.
+la régulation $T=\SI{0.35}{\second}$ donne bien une vitesse qui baisse avec la densité, mais
+trop rapide : de 28 à \SI{33}{\percent} au-dessus de Weidmann entre \num{2.5} et \num{4}~P/m$^2$.
+En dessous, l'écart dépend du départ. Partis en voies, les agents gardent leur vitesse souhaitée
+jusqu'à \num{2}~P/m$^2$, où Weidmann a déjà perdu \SI{55}{\percent} ; partis en désordre, ils
+ralentissent, mais restent \SI{15}{\percent} au-dessus à \num{1}~P/m$^2$ et environ
+\SI{36}{\percent} à \num{1.5} et \num{2}~P/m$^2$. L'anneau n'est donc pas une validation : il
+montre une limite du modèle, où deux voisins côte à côte ne se freinent pas.
 
 \subsection{Cohérence dimensionnelle}
 \label{sec:dimensions}
