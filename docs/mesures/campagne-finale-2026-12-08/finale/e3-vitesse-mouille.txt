@@ -1,0 +1,13 @@
+$ viscocrowd balayer-piscine experiments/piscine.yaml --parametre vitesse_mouille --valeurs 0.7 --graines 1 2 3 4 5 6 7 8 9 10 --sortie data/finale/e3-vitesse-mouille.json
+E3 — balayage de vitesse_mouille (m/s)
+  vitesse souhaitee sur le carrelage mouille
+Parametres fixes hors YAML : aucun ; graines [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+Delta = mouille - temoin (meme piscine toute seche, meme graine) ; moyenne ± ecart
+non sortis : total sur les graines, mouille/temoin, a la fin de la duree
+chutes : moyenne par evacuation, toutes causes, mouille/temoin
+  valeur t100 mouille (s)     Delta t50 (s)     Delta t90 (s)    Delta t100 (s) Delta debit (pers/(m.s))  non sortis      chutes Delta t100 > 0
+     0.7     51.94 ± 1.61     1.600 ± 0.731     0.992 ± 0.680     0.621 ± 0.953     0.081 ± 0.059         0/0     0.0/0.0        8/10
+Mesures graine par graine : data\finale\e3-vitesse-mouille.json
+Temps d'execution : 473.1 s
+
+# 473.1 s, code 0

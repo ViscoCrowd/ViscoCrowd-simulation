@@ -1,0 +1,13 @@
+$ viscocrowd diagramme-piscine experiments/piscine.yaml --graines 1 2 3 4 5 6 7 8 9 10 --sortie data/finale/m8-piscine.json
+M8, piscine devant la porte — graines [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], fixes aucun
+ecart-type = dispersion des etats, pas incertitude (points correles)
+   rho  pts sec          v sec  pts mouille      v mouille  v Weidmann
+  0.12     2603   1.968 ± 0.109         2755   1.969 ± 0.110       1.340
+  0.38     1273   1.608 ± 0.267         1142   1.614 ± 0.271       1.328
+  0.62      249   1.279 ± 0.200          243   1.281 ± 0.208       1.251
+  0.88       40   1.121 ± 0.167           59   1.118 ± 0.167       1.125
+  1.12        6   1.152 ± 0.091           10   1.128 ± 0.072       0.991
+Bilan : data\finale\m8-piscine.json
+Temps d'execution : 650.4 s
+
+# 650.4 s, code 0

@@ -1,0 +1,14 @@
+$ viscocrowd balayer-piscine experiments/piscine.yaml --parametre largeur_mouillee --valeurs 3 20 --fixer largeur_porte=0.8 --graines 11 12 13 14 15 16 17 18 19 20 --sortie data/finale-11-20/e4-mouille-porte-saturee.json
+E3 — balayage de largeur_mouillee (m)
+  largeur de la bande mouillee autour du bassin (distance mouille-porte = plage_sortie - largeur)
+Parametres fixes hors YAML : largeur_porte = 0.8 ; graines [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+Delta = mouille - temoin (meme piscine toute seche, meme graine) ; moyenne ± ecart
+non sortis : total sur les graines, mouille/temoin, a la fin de la duree
+chutes : moyenne par evacuation, toutes causes, mouille/temoin
+  valeur t100 mouille (s)     Delta t50 (s)     Delta t90 (s)    Delta t100 (s) Delta debit (pers/(m.s))  non sortis      chutes Delta t100 > 0
+       3     71.04 ± 1.02     0.317 ± 0.306     0.135 ± 0.504     0.030 ± 0.528     0.012 ± 0.021         0/0     0.0/0.0        5/10
+      20     79.90 ± 0.93     3.742 ± 0.696     8.600 ± 0.897     8.887 ± 0.863    -0.294 ± 0.033         0/0     0.0/0.0       10/10
+Mesures graine par graine : data\finale-11-20\e4-mouille-porte-saturee.json
+Temps d'execution : 1293.1 s
+
+# 1293.1 s, code 0
