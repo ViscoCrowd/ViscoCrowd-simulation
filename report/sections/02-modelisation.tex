@@ -225,14 +225,21 @@ soit \SI{0.33}{\second} par relance complète (contre \SI{0.1}{\milli\second} su
 Le second nombre, $\Pi_{\text{frein}}$, compare la décélération cinématique $U^2/(2g_0)=U/(2T)\approx\SI{2.87}{\metre\per\second\squared}$
 requise pour s'arrêter sur la distance nominale de régulation $g_0=U T$ derrière un meneur à
 l'arrêt : sur le sec ($\Pi_{\text{frein}}\approx\num{0.73}<1$), la loi d'espacement suffit à
-retenir l'agent avant le contact ; sur le mouillé ($\Pi_{\text{frein}}\approx\num{2.14}>1$), la
-régulation sature et l'agent glisse jusqu'au contact, ce qui comprime la file. L'égalité
-$\Pi_{\text{frein}}=1$ prévoit un seuil critique
-$a_{\max}^*=U/(2T)\approx\SI{2.87}{\metre\per\second\squared}$ : c'est pourquoi un sol sans
-frottement de marche ($a_{\max}=\SI{3.3}{\metre\per\second\squared}$,
-$\Pi_{\text{frein}}\approx\num{0.87}<1$) restait presque insensible au mouillé, tandis que toute
-adhérence sous \SI{2}{\metre\per\second\squared} ($\Pi_{\text{frein}}\geq\num{1.44}$) densifie et
-ralentit la file devant la porte (section~\ref{sec:e4}).
+retenir l'agent avant le contact ; sur le mouillé ($\Pi_{\text{frein}}\approx\num{2.15}>1$), la
+régulation sature et l'agent glisse jusqu'au contact, ce qui comprime la file. Les deux nombres
+croissent comme $1/a_{\max}$ et franchissent l'unité à des adhérences voisines,
+$U/\tau\approx\SI{4.0}{\metre\per\second\squared}$ et
+$U/(2T)\approx\SI{2.9}{\metre\per\second\squared}$ : à eux seuls, ils ne départagent pas la relance
+et le freinage. Sans frottement de marche ($a_{\max}=\SI{3.3}{\metre\per\second\squared}$), la
+relance n'est presque plus écrêtée ($\Pi_{\text{rel}}\approx\num{1.22}$, soit
+\SI{0.01}{\second} perdu par relance d'après l'équation~\eqref{eq:perte-relance}) et le freinage
+ne l'est pas ($\Pi_{\text{frein}}\approx\num{0.87}$) : ce sol restait presque insensible au
+mouillé. Sous \SI{2}{\metre\per\second\squared} ($\Pi_{\text{rel}}\geq\num{2.0}$,
+$\Pi_{\text{frein}}\geq\num{1.44}$), la file devant la porte se densifie et ralentit. La mesure
+directe des accélérations écrêtées (section~\ref{sec:e4}) attribue l'essentiel de la perte de
+débit à la relance ; le freinage saturé ne pèse qu'aux très faibles adhérences, où il porte la
+hausse de densité. Faute de calcul entre \num{2} et \SI{3.3}{\metre\per\second\squared}, le seuil
+$\Pi_{\text{frein}}=1$ reste une prévision, non une mesure.
 
 \subsection{Principe d'exclusion}
 \label{sec:exclusion}
