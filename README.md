@@ -148,8 +148,9 @@ interruption, utiliser `viscocrowd campagne ... --sortie data/campagne`, puis la
 commande avec `--reprendre`. Le [guide des campagnes](docs/campagnes.md) décrit le plan,
 les graines, le contrôle de provenance et le suivi explicite des échecs.
 
-**Temps d'exécution mesuré le 19 décembre 2026** — la suite complète compte **1 358 tests**
-(`1 346` tests rapides et invariants + `12` scénarios `slow`). Sur le runner Linux parallélisé de
+La suite complète compte **1 366 tests** au 24 décembre 2026 (`1 354` tests rapides et
+invariants + `12` scénarios `slow`). **Temps d'exécution mesuré le 19 décembre 2026**, sur
+1 358 tests : sur le runner Linux parallélisé de
 la CI (`pytest -n auto --dist loadfile`), l'ensemble des tests rapides et des invariants physiques
 passe en moins de 3 minutes (environ 7 min 54 s en exécution séquentielle sur un seul processus
 sous Windows 11, Python 3.12.10), et les 12 scénarios `slow` passent en ~2 min sur 8 processus.
