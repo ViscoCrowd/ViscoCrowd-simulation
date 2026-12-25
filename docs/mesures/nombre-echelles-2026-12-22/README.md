@@ -27,9 +27,10 @@ détecté.
   à chaque valeur. Δt50 va de 0,25 à 0,40 s, autour du seuil de pertinence de 0,3 s.
 - **Ajouter des échelles ne raccourcit pas nettement l'évacuation.** De 2 à 8 échelles, t50 baisse de
   0,42 ± 0,56 s (7 graines sur 10) et t100 de 2,2 ± 2,4 s (8 sur 10) : le critère 1 (9 sur 10) n'est
-  pas rempli.
-- **Sans échelle, t100 est plus court qu'avec deux** : −3,0 ± 2,5 s, sur 9 graines sur 10. Une échelle
-  mal placée peut donc allonger la fin de l'évacuation. La cause n'a pas été cherchée.
+  pas rempli. Parmi 4, 6 et 8 échelles, seul `n = 6` le remplit face à `n = 2`, sur t50 (9 graines
+  sur 10), avec un écart sous le seuil de pertinence (−0,29 ± 0,42 s).
+- **Sans échelle, t100 est plus court qu'avec deux** : −3,0 ± 2,5 s, sur 9 graines sur 10. La cause
+  n'a pas été cherchée.
 
 Les durées de franchissement (4 s au rebord, 2 s à l'échelle) n'ont pas de source. Ces chiffres
 décrivent le modèle, pas une vraie piscine.
