@@ -1,0 +1,1022 @@
+{
+  "version": 1,
+  "contexte": {
+    "code": {
+      "commit": "87c62d43668aaee30d7442605564e3ac491a88aa",
+      "modifications_locales": false,
+      "source": "git"
+    },
+    "sources_sha256": "5c4b1c64daa6f07f7113daec035c15b5333a3fb369711e197e2a0670f5d9c398",
+    "python": "3.12.10",
+    "plateforme": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "versions": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "pyyaml": "6.0.3"
+    }
+  },
+  "evacuations": [
+    {
+      "echelles": 0,
+      "sol": "sec",
+      "graine": 1,
+      "non_sortis": 0,
+      "t50": 32.35093193653145,
+      "t100": 51.42029209455427,
+      "par_echelle": 0,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 0,
+      "sol": "sec",
+      "graine": 2,
+      "non_sortis": 0,
+      "t50": 32.355710486571404,
+      "t100": 50.86181648981846,
+      "par_echelle": 0,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 0,
+      "sol": "sec",
+      "graine": 3,
+      "non_sortis": 0,
+      "t50": 33.30436293053892,
+      "t100": 52.04382741124719,
+      "par_echelle": 0,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 0,
+      "sol": "sec",
+      "graine": 4,
+      "non_sortis": 0,
+      "t50": 31.33512531624268,
+      "t100": 50.629569857601226,
+      "par_echelle": 0,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 0,
+      "sol": "sec",
+      "graine": 5,
+      "non_sortis": 0,
+      "t50": 31.282486934393265,
+      "t100": 48.87905341696695,
+      "par_echelle": 0,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 0,
+      "sol": "sec",
+      "graine": 6,
+      "non_sortis": 0,
+      "t50": 31.18748004760226,
+      "t100": 51.293189568065436,
+      "par_echelle": 0,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 0,
+      "sol": "sec",
+      "graine": 7,
+      "non_sortis": 0,
+      "t50": 32.38900851953354,
+      "t100": 53.94408729169773,
+      "par_echelle": 0,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 0,
+      "sol": "sec",
+      "graine": 8,
+      "non_sortis": 0,
+      "t50": 32.0889576873143,
+      "t100": 51.44051392292935,
+      "par_echelle": 0,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 0,
+      "sol": "sec",
+      "graine": 9,
+      "non_sortis": 0,
+      "t50": 32.68466815106256,
+      "t100": 50.300893359277126,
+      "par_echelle": 0,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 0,
+      "sol": "sec",
+      "graine": 10,
+      "non_sortis": 0,
+      "t50": 31.60162254631713,
+      "t100": 49.716508719093085,
+      "par_echelle": 0,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 0,
+      "sol": "mouille",
+      "graine": 1,
+      "non_sortis": 0,
+      "t50": 32.353042479936406,
+      "t100": 51.215368193695376,
+      "par_echelle": 0,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 0,
+      "sol": "mouille",
+      "graine": 2,
+      "non_sortis": 0,
+      "t50": 32.69447523263024,
+      "t100": 51.78086563936523,
+      "par_echelle": 0,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 0,
+      "sol": "mouille",
+      "graine": 3,
+      "non_sortis": 0,
+      "t50": 33.437361803963164,
+      "t100": 52.067986575973976,
+      "par_echelle": 0,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 0,
+      "sol": "mouille",
+      "graine": 4,
+      "non_sortis": 0,
+      "t50": 31.717691323294105,
+      "t100": 51.2288618518206,
+      "par_echelle": 0,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 0,
+      "sol": "mouille",
+      "graine": 5,
+      "non_sortis": 0,
+      "t50": 31.35179930917811,
+      "t100": 48.94040055236208,
+      "par_echelle": 0,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 0,
+      "sol": "mouille",
+      "graine": 6,
+      "non_sortis": 0,
+      "t50": 31.667769438840057,
+      "t100": 51.78004104045006,
+      "par_echelle": 0,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 0,
+      "sol": "mouille",
+      "graine": 7,
+      "non_sortis": 0,
+      "t50": 32.70727780506997,
+      "t100": 54.253590690114535,
+      "par_echelle": 0,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 0,
+      "sol": "mouille",
+      "graine": 8,
+      "non_sortis": 0,
+      "t50": 32.403237573421244,
+      "t100": 51.70031260855632,
+      "par_echelle": 0,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 0,
+      "sol": "mouille",
+      "graine": 9,
+      "non_sortis": 0,
+      "t50": 32.73004155196739,
+      "t100": 51.29700999307648,
+      "par_echelle": 0,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 0,
+      "sol": "mouille",
+      "graine": 10,
+      "non_sortis": 0,
+      "t50": 32.04140541307801,
+      "t100": 49.97519756694898,
+      "par_echelle": 0,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 2,
+      "sol": "sec",
+      "graine": 1,
+      "non_sortis": 0,
+      "t50": 31.997475586228795,
+      "t100": 51.94470709263364,
+      "par_echelle": 29,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 2,
+      "sol": "sec",
+      "graine": 2,
+      "non_sortis": 0,
+      "t50": 32.187391318045286,
+      "t100": 52.60977116354633,
+      "par_echelle": 32,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 2,
+      "sol": "sec",
+      "graine": 3,
+      "non_sortis": 0,
+      "t50": 33.17377043509573,
+      "t100": 52.61977116354633,
+      "par_echelle": 29,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 2,
+      "sol": "sec",
+      "graine": 4,
+      "non_sortis": 0,
+      "t50": 31.330537780328157,
+      "t100": 52.45312546369237,
+      "par_echelle": 26,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 2,
+      "sol": "sec",
+      "graine": 5,
+      "non_sortis": 0,
+      "t50": 31.13570791344529,
+      "t100": 58.42312546369237,
+      "par_echelle": 30,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 2,
+      "sol": "sec",
+      "graine": 6,
+      "non_sortis": 0,
+      "t50": 31.164249675136094,
+      "t100": 54.393125463692535,
+      "par_echelle": 30,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 2,
+      "sol": "sec",
+      "graine": 7,
+      "non_sortis": 0,
+      "t50": 32.480128308337676,
+      "t100": 55.13977116354633,
+      "par_echelle": 29,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 2,
+      "sol": "sec",
+      "graine": 8,
+      "non_sortis": 0,
+      "t50": 31.77934564257412,
+      "t100": 56.53977116354633,
+      "par_echelle": 28,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 2,
+      "sol": "sec",
+      "graine": 9,
+      "non_sortis": 0,
+      "t50": 32.576927779934834,
+      "t100": 49.83910993080729,
+      "par_echelle": 24,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 2,
+      "sol": "sec",
+      "graine": 10,
+      "non_sortis": 0,
+      "t50": 31.601471865382127,
+      "t100": 52.55458591257027,
+      "par_echelle": 28,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 2,
+      "sol": "mouille",
+      "graine": 1,
+      "non_sortis": 0,
+      "t50": 32.21064275369929,
+      "t100": 52.663619851832,
+      "par_echelle": 30,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 2,
+      "sol": "mouille",
+      "graine": 2,
+      "non_sortis": 0,
+      "t50": 32.5865882839964,
+      "t100": 55.15721807280267,
+      "par_echelle": 33,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 2,
+      "sol": "mouille",
+      "graine": 3,
+      "non_sortis": 0,
+      "t50": 33.19135419486307,
+      "t100": 52.59605524604514,
+      "par_echelle": 29,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 2,
+      "sol": "mouille",
+      "graine": 4,
+      "non_sortis": 0,
+      "t50": 31.738308097823776,
+      "t100": 53.18059870277639,
+      "par_echelle": 26,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 2,
+      "sol": "mouille",
+      "graine": 5,
+      "non_sortis": 0,
+      "t50": 31.332340006298566,
+      "t100": 57.0805987027764,
+      "par_echelle": 31,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 2,
+      "sol": "mouille",
+      "graine": 6,
+      "non_sortis": 0,
+      "t50": 31.675421461750386,
+      "t100": 55.16059870277645,
+      "par_echelle": 30,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 2,
+      "sol": "mouille",
+      "graine": 7,
+      "non_sortis": 0,
+      "t50": 32.69852685272497,
+      "t100": 59.757218072802665,
+      "par_echelle": 31,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 2,
+      "sol": "mouille",
+      "graine": 8,
+      "non_sortis": 0,
+      "t50": 32.05902080661613,
+      "t100": 54.54652019208072,
+      "par_echelle": 29,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 2,
+      "sol": "mouille",
+      "graine": 9,
+      "non_sortis": 0,
+      "t50": 32.94527406471884,
+      "t100": 50.500882570675394,
+      "par_echelle": 24,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 2,
+      "sol": "mouille",
+      "graine": 10,
+      "non_sortis": 0,
+      "t50": 32.04038753235711,
+      "t100": 54.01096713855764,
+      "par_echelle": 27,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 4,
+      "sol": "sec",
+      "graine": 1,
+      "non_sortis": 0,
+      "t50": 31.635394110201677,
+      "t100": 56.09922008692157,
+      "par_echelle": 54,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 4,
+      "sol": "sec",
+      "graine": 2,
+      "non_sortis": 0,
+      "t50": 32.367496016077155,
+      "t100": 56.54030494190275,
+      "par_echelle": 55,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 4,
+      "sol": "sec",
+      "graine": 3,
+      "non_sortis": 0,
+      "t50": 32.53596662595509,
+      "t100": 52.033003658104576,
+      "par_echelle": 50,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 4,
+      "sol": "sec",
+      "graine": 4,
+      "non_sortis": 0,
+      "t50": 31.32433738766527,
+      "t100": 56.78030494190274,
+      "par_echelle": 54,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 4,
+      "sol": "sec",
+      "graine": 5,
+      "non_sortis": 0,
+      "t50": 31.114344697197602,
+      "t100": 55.939220086921566,
+      "par_echelle": 58,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 4,
+      "sol": "sec",
+      "graine": 6,
+      "non_sortis": 0,
+      "t50": 31.273972363298576,
+      "t100": 52.94410308603584,
+      "par_echelle": 49,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 4,
+      "sol": "sec",
+      "graine": 7,
+      "non_sortis": 0,
+      "t50": 31.550688443389216,
+      "t100": 54.4303049419024,
+      "par_echelle": 52,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 4,
+      "sol": "sec",
+      "graine": 8,
+      "non_sortis": 0,
+      "t50": 31.33991712182893,
+      "t100": 63.529220086922045,
+      "par_echelle": 54,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 4,
+      "sol": "sec",
+      "graine": 9,
+      "non_sortis": 0,
+      "t50": 31.796483924996245,
+      "t100": 53.650304941902405,
+      "par_echelle": 52,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 4,
+      "sol": "sec",
+      "graine": 10,
+      "non_sortis": 0,
+      "t50": 31.615397621405585,
+      "t100": 50.83922008692157,
+      "par_echelle": 58,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 4,
+      "sol": "mouille",
+      "graine": 1,
+      "non_sortis": 0,
+      "t50": 31.82939692710773,
+      "t100": 56.2366697917278,
+      "par_echelle": 53,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 4,
+      "sol": "mouille",
+      "graine": 2,
+      "non_sortis": 0,
+      "t50": 32.72605347368626,
+      "t100": 57.64774626285323,
+      "par_echelle": 53,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 4,
+      "sol": "mouille",
+      "graine": 3,
+      "non_sortis": 0,
+      "t50": 32.58391884224992,
+      "t100": 51.90347502083328,
+      "par_echelle": 50,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 4,
+      "sol": "mouille",
+      "graine": 4,
+      "non_sortis": 0,
+      "t50": 31.302316236611635,
+      "t100": 57.377746262853236,
+      "par_echelle": 55,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 4,
+      "sol": "mouille",
+      "graine": 5,
+      "non_sortis": 0,
+      "t50": 31.74076478097331,
+      "t100": 56.606669791727796,
+      "par_echelle": 58,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 4,
+      "sol": "mouille",
+      "graine": 6,
+      "non_sortis": 0,
+      "t50": 31.704366168553477,
+      "t100": 53.11053302979032,
+      "par_echelle": 48,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 4,
+      "sol": "mouille",
+      "graine": 7,
+      "non_sortis": 0,
+      "t50": 31.848721107947195,
+      "t100": 55.19774626285324,
+      "par_echelle": 53,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 4,
+      "sol": "mouille",
+      "graine": 8,
+      "non_sortis": 0,
+      "t50": 31.738158813306207,
+      "t100": 63.71666979172764,
+      "par_echelle": 54,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 4,
+      "sol": "mouille",
+      "graine": 9,
+      "non_sortis": 0,
+      "t50": 32.11719169618587,
+      "t100": 56.497746262853234,
+      "par_echelle": 52,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 4,
+      "sol": "mouille",
+      "graine": 10,
+      "non_sortis": 0,
+      "t50": 32.02273253170838,
+      "t100": 51.70616883918905,
+      "par_echelle": 56,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 6,
+      "sol": "sec",
+      "graine": 1,
+      "non_sortis": 0,
+      "t50": 31.826390312695025,
+      "t100": 50.89068849461577,
+      "par_echelle": 60,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 6,
+      "sol": "sec",
+      "graine": 2,
+      "non_sortis": 0,
+      "t50": 31.935528400944982,
+      "t100": 52.41686017594429,
+      "par_echelle": 63,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 6,
+      "sol": "sec",
+      "graine": 3,
+      "non_sortis": 0,
+      "t50": 32.86458696998091,
+      "t100": 51.38409621844883,
+      "par_echelle": 62,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 6,
+      "sol": "sec",
+      "graine": 4,
+      "non_sortis": 0,
+      "t50": 30.896445918949535,
+      "t100": 51.32839989930921,
+      "par_echelle": 64,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 6,
+      "sol": "sec",
+      "graine": 5,
+      "non_sortis": 0,
+      "t50": 30.856606200223823,
+      "t100": 48.5437154918427,
+      "par_echelle": 60,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 6,
+      "sol": "sec",
+      "graine": 6,
+      "non_sortis": 0,
+      "t50": 30.89068770214054,
+      "t100": 52.72494387370476,
+      "par_echelle": 64,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 6,
+      "sol": "sec",
+      "graine": 7,
+      "non_sortis": 0,
+      "t50": 31.00041083057418,
+      "t100": 53.60774367861022,
+      "par_echelle": 61,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 6,
+      "sol": "sec",
+      "graine": 8,
+      "non_sortis": 0,
+      "t50": 31.647069252562382,
+      "t100": 53.23997846505357,
+      "par_echelle": 66,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 6,
+      "sol": "sec",
+      "graine": 9,
+      "non_sortis": 0,
+      "t50": 32.17690007793383,
+      "t100": 53.523715491842694,
+      "par_echelle": 63,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 6,
+      "sol": "sec",
+      "graine": 10,
+      "non_sortis": 0,
+      "t50": 31.52332061761031,
+      "t100": 50.259521526910596,
+      "par_echelle": 66,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 6,
+      "sol": "mouille",
+      "graine": 1,
+      "non_sortis": 0,
+      "t50": 32.16302303342984,
+      "t100": 51.43934034203589,
+      "par_echelle": 60,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 6,
+      "sol": "mouille",
+      "graine": 2,
+      "non_sortis": 0,
+      "t50": 32.50994497435219,
+      "t100": 58.67112480182027,
+      "par_echelle": 63,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 6,
+      "sol": "mouille",
+      "graine": 3,
+      "non_sortis": 0,
+      "t50": 33.08247756199006,
+      "t100": 52.09562965200102,
+      "par_echelle": 61,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 6,
+      "sol": "mouille",
+      "graine": 4,
+      "non_sortis": 0,
+      "t50": 31.119645221115164,
+      "t100": 52.80112480182027,
+      "par_echelle": 64,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 6,
+      "sol": "mouille",
+      "graine": 5,
+      "non_sortis": 0,
+      "t50": 31.16180104582227,
+      "t100": 50.30112480182027,
+      "par_echelle": 61,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 6,
+      "sol": "mouille",
+      "graine": 6,
+      "non_sortis": 0,
+      "t50": 31.49510651726062,
+      "t100": 52.99599430060126,
+      "par_echelle": 63,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 6,
+      "sol": "mouille",
+      "graine": 7,
+      "non_sortis": 0,
+      "t50": 31.393971552304336,
+      "t100": 54.101878792812236,
+      "par_echelle": 63,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 6,
+      "sol": "mouille",
+      "graine": 8,
+      "non_sortis": 0,
+      "t50": 32.03780193043998,
+      "t100": 54.16592548037539,
+      "par_echelle": 66,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 6,
+      "sol": "mouille",
+      "graine": 9,
+      "non_sortis": 0,
+      "t50": 32.43997379953335,
+      "t100": 58.49112480182027,
+      "par_echelle": 63,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 6,
+      "sol": "mouille",
+      "graine": 10,
+      "non_sortis": 0,
+      "t50": 32.173085989920494,
+      "t100": 50.455003274175645,
+      "par_echelle": 65,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 8,
+      "sol": "sec",
+      "graine": 1,
+      "non_sortis": 0,
+      "t50": 31.871204859419432,
+      "t100": 52.43613456444924,
+      "par_echelle": 70,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 8,
+      "sol": "sec",
+      "graine": 2,
+      "non_sortis": 0,
+      "t50": 31.596110298472997,
+      "t100": 51.47689231594959,
+      "par_echelle": 69,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 8,
+      "sol": "sec",
+      "graine": 3,
+      "non_sortis": 0,
+      "t50": 31.901817960375112,
+      "t100": 52.35510880466861,
+      "par_echelle": 75,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 8,
+      "sol": "sec",
+      "graine": 4,
+      "non_sortis": 0,
+      "t50": 31.41046023427101,
+      "t100": 51.09002029143601,
+      "par_echelle": 67,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 8,
+      "sol": "sec",
+      "graine": 5,
+      "non_sortis": 0,
+      "t50": 31.430907399262253,
+      "t100": 51.12448561809864,
+      "par_echelle": 68,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 8,
+      "sol": "sec",
+      "graine": 6,
+      "non_sortis": 0,
+      "t50": 31.519906730221212,
+      "t100": 52.29472597012232,
+      "par_echelle": 70,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 8,
+      "sol": "sec",
+      "graine": 7,
+      "non_sortis": 0,
+      "t50": 30.967646580952216,
+      "t100": 53.755458209116654,
+      "par_echelle": 71,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 8,
+      "sol": "sec",
+      "graine": 8,
+      "non_sortis": 0,
+      "t50": 31.56551787010651,
+      "t100": 52.36075724876245,
+      "par_echelle": 73,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 8,
+      "sol": "sec",
+      "graine": 9,
+      "non_sortis": 0,
+      "t50": 31.24116134366854,
+      "t100": 49.96296074300404,
+      "par_echelle": 72,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 8,
+      "sol": "sec",
+      "graine": 10,
+      "non_sortis": 0,
+      "t50": 31.42734911815218,
+      "t100": 50.56140056508333,
+      "par_echelle": 72,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 8,
+      "sol": "mouille",
+      "graine": 1,
+      "non_sortis": 0,
+      "t50": 32.17818945900016,
+      "t100": 52.61006329125732,
+      "par_echelle": 70,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 8,
+      "sol": "mouille",
+      "graine": 2,
+      "non_sortis": 0,
+      "t50": 32.023907901080115,
+      "t100": 52.55035669073968,
+      "par_echelle": 71,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 8,
+      "sol": "mouille",
+      "graine": 3,
+      "non_sortis": 0,
+      "t50": 32.18179929192005,
+      "t100": 52.89258315463368,
+      "par_echelle": 75,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 8,
+      "sol": "mouille",
+      "graine": 4,
+      "non_sortis": 0,
+      "t50": 31.365204004368728,
+      "t100": 51.37589898613008,
+      "par_echelle": 65,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 8,
+      "sol": "mouille",
+      "graine": 5,
+      "non_sortis": 0,
+      "t50": 31.65634947791568,
+      "t100": 51.46195757329928,
+      "par_echelle": 68,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 8,
+      "sol": "mouille",
+      "graine": 6,
+      "non_sortis": 0,
+      "t50": 31.87884168938238,
+      "t100": 52.82974009694367,
+      "par_echelle": 70,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 8,
+      "sol": "mouille",
+      "graine": 7,
+      "non_sortis": 0,
+      "t50": 31.646486738412676,
+      "t100": 54.18068373686726,
+      "par_echelle": 71,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 8,
+      "sol": "mouille",
+      "graine": 8,
+      "non_sortis": 0,
+      "t50": 32.242174604018196,
+      "t100": 53.00106038837309,
+      "par_echelle": 74,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 8,
+      "sol": "mouille",
+      "graine": 9,
+      "non_sortis": 0,
+      "t50": 31.782566344290565,
+      "t100": 51.86470516484552,
+      "par_echelle": 72,
+      "violation_paroi": 7.216449660063518e-16
+    },
+    {
+      "echelles": 8,
+      "sol": "mouille",
+      "graine": 10,
+      "non_sortis": 0,
+      "t50": 31.316700550005006,
+      "t100": 50.08845410123472,
+      "par_echelle": 72,
+      "violation_paroi": 7.216449660063518e-16
+    }
+  ]
+}

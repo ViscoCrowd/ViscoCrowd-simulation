@@ -41,8 +41,9 @@ avec ce module ne peut servir de résultat avant sa calibration. L'enseignant a 
 inclusion dans le rendu le 3 novembre (#19), pas ses valeurs. Le témoin sec garde les
 **mêmes** chutes que le mouillé, si bien que Δ ne mesure que le sol.
 
-Le nombre d'échelles n'est pas balayé : il faudrait d'abord choisir où placer les échelles
-ajoutées, ce qui est un choix de scénario à faire en groupe.
+Le nombre d'échelles est balayé à part, de 0 à 8, avec des échelles réparties sur les deux grands
+côtés ([mesure du 22 décembre](mesures/nombre-echelles-2026-12-22/)) : le retard du mouillé sur t50
+reste positif à chaque valeur, et ajouter des échelles ne raccourcit pas nettement l'évacuation.
 
 **Durées de franchissement.** Comme pour les autres paramètres, le témoin sec reçoit la même
 durée que le mouillé : Δ ne mesure toujours que le sol, et le témoin est recalculé à chaque
