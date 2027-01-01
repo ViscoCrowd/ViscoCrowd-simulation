@@ -12,6 +12,7 @@ ce sont des cas choisis pour montrer un mécanisme, et l'en-tête de chaque YAML
 | `pose-longue.png` | `simuler` puis `pose-longue` | `duel-plage-glissante.yaml` | Toutes les trajectoires d'un coup : files aux échelles, couloir vers la porte |
 | `trainee.png` | `trainee` | `trainee-plage.yaml` | La référence, plus l'égouttage des baigneurs : chaque trace est trop mince pour mouiller seule, mais les trajets superposés mouillent les deux files qui mènent à la porte (4,5 % de la plage, #165) |
 | `attente.png` | `simuler` puis `attente` | `duel-plage-glissante.yaml` | Où la foule s'arrête : au pied des échelles et en deux bras devant la porte, presque nulle part ailleurs (#178) |
+| `ecretage.png` | `simuler` puis `ecretage --style rapport` | `duel-plage-glissante.yaml` | Où et pourquoi l'adhérence limite la foule : relances écrêtées en rouge au bord du bassin et dans le va-et-vient de la porte, freinages en bleu à l'entrée de la file (#234, #237) |
 | `bouchons.png` | `simuler` deux fois, puis `bouchons` | `duel-plage-glissante.yaml`, adhérence du mouillé à 1 et 3,3 m/s² | Sur le sol glissant, chaque intervalle entre deux sorties s'allonge (médiane 0,72 contre 0,57 s), sans aucun bouchon : c'est la relance qui coûte, pas une arche (#177) |
 | `pression.png` | `pression` | `pression-porte-saturee.yaml` | Sans régulation, porte de 0,8 m, panique 2 : la foule se comprime et des chaînes de force forment une arche devant la porte (#164). Sur la référence régulée, presque aucun contact |
 

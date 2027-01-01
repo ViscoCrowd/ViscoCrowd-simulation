@@ -1,0 +1,6 @@
+commit 6cf0b72dc5c6a472054696737a89bcb0d75fd69f, modifications_locales = False
+40 evacuations, incompletes : 0
+sec      plus long intervalle  1.79 -> 1.56 s ; plus 3/10, moins 7/10, p = 0.344
+sec      P(> 1 s)              3.13 -> 1.82 % ; plus 2/8, moins 6/8, p = 0.289
+mouille  plus long intervalle  1.82 -> 1.24 s ; plus 1/10, moins 9/10, p = 0.021
+mouille  P(> 1 s)              3.64 -> 1.21 % ; plus 0/9, moins 9/9, p = 0.004

@@ -168,16 +168,25 @@
 % --- Modele de chute, glissade et relevage -----------------------------------
 % Ces references calibrent les parametres du module de chute : coefficient de
 % frottement sur sol mouille pieds nus, temps de relevage, mecanismes de chute
-% en foule. A VERIFIER SUR LA SOURCE PRIMAIRE avant citation dans le rapport.
+% en foule. A VERIFIER SUR LA SOURCE PRIMAIRE avant citation dans le rapport, sauf
+% mention contraire.
 
+% Verifiee sur la source primaire le 22/12/2026, article lu en entier (p. 9-14). 70 sujets
+% pieds nus, cinq surfaces de laboratoire (carreaux, acier emaille, references NFSI), toutes
+% mouillees a l'eau savonneuse (0,1 % de SLS) : ni sol de piscine, ni sol sec. DCOF <= 0,34
+% percu glissant, >= 0,60 percu non glissant (p. 12). Ce sont les mesures des surfaces 1 et 2
+% au GS-1 (tableau 1) : rien n'a ete teste entre les deux. Reserve : la surface au DCOF le
+% plus bas (0,17 a 0,19) n'est que la troisieme des cinq au classement des sujets.
 @article{kendzior2023,
   author  = {Kendzior, Russell J.},
   title   = {Assessment of Perceived and Measured Tribometer Readings in
              Evaluating Wet Barefoot Slip Resistance: A Gait-Based Approach},
   journal = {Standardization: Journal of Research and Innovation},
+  volume  = {2},
+  number  = {2},
+  pages   = {9--14},
   year    = {2023},
-  note    = {70 sujets, surfaces de piscine mouillees pieds nus ;
-             DCOF <= 0,34 percu glissant, >= 0,60 percu non glissant}
+  doi     = {10.58831/2831-7920-2.2.9}
 }
 
 % Vitesse dans l'eau (C6, issue #26). Verifiee le 25/10/2026 sur la version acceptee
@@ -233,6 +242,59 @@
   pages   = {104563},
   year    = {2020},
   doi     = {10.1016/j.ssci.2019.104563}
+}
+
+% Frottement consomme par la marche (#201, #214). Notices relues le 09/12/2026 sur les pages
+% d'archive citees dans #201. La page CDC liste les auteurs par ordre alphabetique (Albert,
+% Beschorner, Redfern) ; l'article est cite partout comme Beschorner et al.
+% RCOF de la marche normale : 0,207 +- 0,027 (texte integral lu dans #201).
+@article{beschorner2016,
+  author  = {Beschorner, Kurt E. and Albert, Devon L. and Redfern, Mark S.},
+  title   = {Required Coefficient of Friction During Level Walking Is Predictive of
+             Slipping},
+  journal = {Gait \& Posture},
+  volume  = {48},
+  pages   = {256--260},
+  year    = {2016},
+  url     = {https://stacks.cdc.gov/view/cdc/213442}
+}
+
+% RCOF 0,19 +- 0,03 a 1,46 m/s ; sur un sol annonce glissant, cadence plus elevee, longueur de
+% pas inchangee, vitesse non diminuee (texte integral lu dans #201).
+@techreport{cham2009,
+  author      = {Cham, R.},
+  title       = {Biomechanics of Slips in Older Adults},
+  institution = {National Institute for Occupational Safety and Health},
+  type        = {Grant Final Report},
+  number      = {R01-OH-007592},
+  address     = {Atlanta, GA},
+  year        = {2009},
+  url         = {https://stacks.cdc.gov/view/cdc/218442}
+}
+
+% Marcheurs qui s'attendent a un sol glissant : RCOF maximal 16 a 33 % plus bas qu'en marche de
+% reference, a plat et en descente (resume lu ; texte integral non lu).
+@article{cham2002,
+  author  = {Cham, Raki{\'e} and Redfern, Mark S.},
+  title   = {Changes in Gait When Anticipating Slippery Floors},
+  journal = {Gait \& Posture},
+  volume  = {15},
+  number  = {2},
+  pages   = {159--171},
+  year    = {2002},
+  doi     = {10.1016/S0966-6362(01)00150-3}
+}
+
+% RCOF maximal a l'attaque du pied, course pieds nus a 3,5 m/s : 0,24 (texte integral lu dans
+% #201, p. 631-634 du PDF ; la page d'archive n'affiche pas les pages).
+@inproceedings{vidal2017,
+  author    = {Vidal, Andrea B. and Monezi, Lucas A. and Sarro, Karine J. and
+               Mazoni, Alysson F. and Pinto, Heber T. and Barros, Ricardo M. L.},
+  title     = {Required Coefficient of Friction Analyses in Running},
+  booktitle = {ISBS Proceedings Archive},
+  volume    = {35},
+  year      = {2017},
+  url       = {https://commons.nmu.edu/isbs/vol35/iss1/132/}
 }
 
 @article{chatterjee2022,

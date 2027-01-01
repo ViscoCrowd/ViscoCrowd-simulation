@@ -182,11 +182,12 @@ class GestionnaireChutes:
         )
 
     def retirer(self, agent: int) -> None:
-        """Oublie un agent qui a quitte le domaine : il n'est plus un obstacle."""
+        """Oublie un agent qui a quitte le domaine ou s'est releve."""
         self._a_terre[agent] = False
         self._fin_relevage[agent] = np.nan
         self._positions_terre.pop(agent, None)
         self._debut_chute.pop(agent, None)
+        self._comprime[agent] = False
 
     def rayons_effectifs(
         self, rayons_nominaux: np.ndarray, instant: float | None = None

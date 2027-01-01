@@ -139,6 +139,7 @@ def test_les_commandes_de_visualisation_restent_disponibles():
         "comparer-variantes",
         "diagramme-anime",
         "duel",
+        "ecretage",
         "figure-panique",
         "pose-longue",
         "pression",

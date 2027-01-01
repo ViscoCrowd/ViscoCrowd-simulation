@@ -1,0 +1,25 @@
+Experiences : auto-mouillage de la porte (A) et deblocage par bruit dynamique (B)
+
+Commit : 9f32297a58c20aebfd1ec22c65c17a6e682ea11f (modifications_locales=False)
+
+Violation paroi max sur 110 evacuations : 7.105e-15 m
+
+
+== VOLET A : Auto-mouillage progressif devant la porte de 0,8 m (10 graines) ==
+cas                           t50 (s)       t100 (s)      Dt50 vs sec     Dt100 vs sec  flux 1-50  flux 50-100  plage mouil.
+temoin_sec               41.98±0.40    70.58±0.79   +0.00±0.00( 0/10)  +0.00±0.00( 0/10)       1.80         1.75         0.0 %
+statique_3m              42.27±0.44    71.05±0.70   +0.29±0.31( 8/10)  +0.48±0.47( 8/10)       1.80         1.74         0.0 %
+egouttage_seuil_005      46.07±0.83    80.00±0.85   +4.09±0.47(10/10)  +9.42±0.64(10/10)       1.58         1.47         5.7 %
+egouttage_seuil_015      46.06±0.46    80.29±0.45   +4.08±0.17(10/10)  +9.71±0.66(10/10)       1.58         1.46         4.3 %
+statique_20m             45.78±0.52    80.11±0.62   +3.80±0.32(10/10)  +9.54±0.71(10/10)       1.60         1.46         0.0 %
+
+== VOLET B : Deblocage sans regulation (porte 0,8 m, panique 1,5, 10 graines) ==
+cas                   completes   t100 completes (s)    max Delta (s)   P(Delta > 1 s)
+sec_sigma_0p00            10/10         41.47±3.43       1.79±0.35             3.13 %
+mouille_sigma_0p00        10/10         40.66±3.25       1.82±0.28             3.64 %
+sec_sigma_0p10            10/10         41.50±2.56       1.75±0.60             2.63 %
+mouille_sigma_0p10        10/10         41.34±3.55       1.50±0.62             1.92 %
+sec_sigma_0p20            10/10         41.68±1.55       1.56±0.49             1.82 %
+mouille_sigma_0p20        10/10         41.65±2.00       1.24±0.46             1.21 %
+
+Temps d'execution : 167.3 s

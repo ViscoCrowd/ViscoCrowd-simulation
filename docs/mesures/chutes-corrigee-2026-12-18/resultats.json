@@ -1,0 +1,1939 @@
+{
+  "version": 1,
+  "experience": "chutes_corrigee_vitesse_desiree_regulee",
+  "graines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "duree_calcul_s": 115.75,
+  "contexte": {
+    "code": {
+      "commit": "b4158c92b7d8cfdea5194f37873c3c3285fba661",
+      "modifications_locales": false,
+      "source": "git"
+    },
+    "sources_sha256": "72b92cd6bd9b83997374876f653ae984a2d6e2a3e689d81bfdcb69a727edfb7d",
+    "python": "3.12.10",
+    "plateforme": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "versions": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "pyyaml": "6.0.3"
+    }
+  },
+  "resumes": {
+    "A_temoin_sec": {
+      "glissades_moy": 0.0,
+      "glissades_quasi_arret_moy": 0.0,
+      "domino_moy": 0.0,
+      "total_chutes_moy": 0.0,
+      "t100_moy_sd": [
+        51.356,
+        1.766
+      ],
+      "delta_t50_moy_sd": [
+        0.0,
+        0.0
+      ],
+      "delta_t100_moy_sd": [
+        0.0,
+        0.0
+      ],
+      "graines_delta_t100_positif": 0,
+      "non_sortis_total": 0,
+      "violation_max": 7.216449660063518e-16
+    },
+    "A_lc_0.5": {
+      "glissades_moy": 0.6,
+      "glissades_quasi_arret_moy": 0.2,
+      "domino_moy": 2.4,
+      "total_chutes_moy": 3.0,
+      "t100_moy_sd": [
+        51.285,
+        1.862
+      ],
+      "delta_t50_moy_sd": [
+        -0.013,
+        0.103
+      ],
+      "delta_t100_moy_sd": [
+        -0.071,
+        0.169
+      ],
+      "graines_delta_t100_positif": 5,
+      "non_sortis_total": 0,
+      "violation_max": 1.7763568394002505e-15
+    },
+    "A_lc_1": {
+      "glissades_moy": 0.7,
+      "glissades_quasi_arret_moy": 0.3,
+      "domino_moy": 2.4,
+      "total_chutes_moy": 3.1,
+      "t100_moy_sd": [
+        51.65,
+        1.391
+      ],
+      "delta_t50_moy_sd": [
+        0.178,
+        0.535
+      ],
+      "delta_t100_moy_sd": [
+        0.295,
+        1.05
+      ],
+      "graines_delta_t100_positif": 6,
+      "non_sortis_total": 0,
+      "violation_max": 1.7763568394002505e-15
+    },
+    "A_lc_2": {
+      "glissades_moy": 1.6,
+      "glissades_quasi_arret_moy": 0.6,
+      "domino_moy": 5.3,
+      "total_chutes_moy": 6.9,
+      "t100_moy_sd": [
+        51.245,
+        1.858
+      ],
+      "delta_t50_moy_sd": [
+        0.027,
+        0.17
+      ],
+      "delta_t100_moy_sd": [
+        -0.111,
+        0.198
+      ],
+      "graines_delta_t100_positif": 5,
+      "non_sortis_total": 0,
+      "violation_max": 1.7763568394002505e-15
+    },
+    "A_lc_5": {
+      "glissades_moy": 7.2,
+      "glissades_quasi_arret_moy": 1.9,
+      "domino_moy": 32.5,
+      "total_chutes_moy": 39.7,
+      "t100_moy_sd": [
+        53.399,
+        4.287
+      ],
+      "delta_t50_moy_sd": [
+        0.928,
+        1.7
+      ],
+      "delta_t100_moy_sd": [
+        2.044,
+        3.886
+      ],
+      "graines_delta_t100_positif": 7,
+      "non_sortis_total": 0,
+      "violation_max": 1.7763568394002505e-15
+    },
+    "A_rt_1": {
+      "glissades_moy": 2.1,
+      "glissades_quasi_arret_moy": 0.6,
+      "domino_moy": 4.3,
+      "total_chutes_moy": 6.4,
+      "t100_moy_sd": [
+        51.334,
+        1.583
+      ],
+      "delta_t50_moy_sd": [
+        0.135,
+        0.313
+      ],
+      "delta_t100_moy_sd": [
+        -0.021,
+        0.25
+      ],
+      "graines_delta_t100_positif": 5,
+      "non_sortis_total": 0,
+      "violation_max": 7.216449660063518e-16
+    },
+    "A_rt_2": {
+      "glissades_moy": 2.0,
+      "glissades_quasi_arret_moy": 0.4,
+      "domino_moy": 3.8,
+      "total_chutes_moy": 5.8,
+      "t100_moy_sd": [
+        51.239,
+        1.911
+      ],
+      "delta_t50_moy_sd": [
+        0.005,
+        0.139
+      ],
+      "delta_t100_moy_sd": [
+        -0.117,
+        0.177
+      ],
+      "graines_delta_t100_positif": 4,
+      "non_sortis_total": 0,
+      "violation_max": 1.4432899320127035e-15
+    },
+    "B_temoin_sec": {
+      "glissades_moy": 0.0,
+      "glissades_quasi_arret_moy": 0.0,
+      "domino_moy": 0.0,
+      "total_chutes_moy": 0.0,
+      "t100_moy_sd": [
+        51.316,
+        1.749
+      ],
+      "delta_t50_moy_sd": [
+        0.0,
+        0.0
+      ],
+      "delta_t100_moy_sd": [
+        0.0,
+        0.0
+      ],
+      "graines_delta_t100_positif": 0,
+      "non_sortis_total": 0,
+      "violation_max": 7.216449660063518e-16
+    },
+    "B_lc_0.5": {
+      "glissades_moy": 1.3,
+      "glissades_quasi_arret_moy": 0.4,
+      "domino_moy": 4.6,
+      "total_chutes_moy": 5.9,
+      "t100_moy_sd": [
+        52.934,
+        3.364
+      ],
+      "delta_t50_moy_sd": [
+        1.003,
+        1.403
+      ],
+      "delta_t100_moy_sd": [
+        1.618,
+        2.636
+      ],
+      "graines_delta_t100_positif": 9,
+      "non_sortis_total": 0,
+      "violation_max": 1.7763568394002505e-15
+    },
+    "B_lc_1": {
+      "glissades_moy": 1.5,
+      "glissades_quasi_arret_moy": 0.4,
+      "domino_moy": 2.6,
+      "total_chutes_moy": 4.1,
+      "t100_moy_sd": [
+        52.8,
+        3.335
+      ],
+      "delta_t50_moy_sd": [
+        0.82,
+        1.386
+      ],
+      "delta_t100_moy_sd": [
+        1.484,
+        2.62
+      ],
+      "graines_delta_t100_positif": 9,
+      "non_sortis_total": 0,
+      "violation_max": 1.7763568394002505e-15
+    },
+    "B_lc_2": {
+      "glissades_moy": 6.4,
+      "glissades_quasi_arret_moy": 0.8,
+      "domino_moy": 27.4,
+      "total_chutes_moy": 33.8,
+      "t100_moy_sd": [
+        56.381,
+        6.35
+      ],
+      "delta_t50_moy_sd": [
+        1.701,
+        1.567
+      ],
+      "delta_t100_moy_sd": [
+        5.065,
+        5.99
+      ],
+      "graines_delta_t100_positif": 10,
+      "non_sortis_total": 0,
+      "violation_max": 1.7763568394002505e-15
+    },
+    "B_rt_1": {
+      "glissades_moy": 4.7,
+      "glissades_quasi_arret_moy": 0.8,
+      "domino_moy": 10.6,
+      "total_chutes_moy": 15.3,
+      "t100_moy_sd": [
+        53.487,
+        2.678
+      ],
+      "delta_t50_moy_sd": [
+        0.883,
+        0.718
+      ],
+      "delta_t100_moy_sd": [
+        2.171,
+        3.425
+      ],
+      "graines_delta_t100_positif": 9,
+      "non_sortis_total": 0,
+      "violation_max": 1.0547118733938987e-15
+    },
+    "B_rt_2": {
+      "glissades_moy": 6.7,
+      "glissades_quasi_arret_moy": 0.8,
+      "domino_moy": 23.9,
+      "total_chutes_moy": 30.6,
+      "t100_moy_sd": [
+        53.69,
+        3.575
+      ],
+      "delta_t50_moy_sd": [
+        1.682,
+        1.417
+      ],
+      "delta_t100_moy_sd": [
+        2.374,
+        2.805
+      ],
+      "graines_delta_t100_positif": 10,
+      "non_sortis_total": 0,
+      "violation_max": 1.609823385706477e-15
+    },
+    "A_rt_1.5": {
+      "glissades_moy": 1.6,
+      "glissades_quasi_arret_moy": 0.6,
+      "domino_moy": 5.3,
+      "total_chutes_moy": 6.9,
+      "t100_moy_sd": [
+        51.245,
+        1.858
+      ],
+      "delta_t50_moy_sd": [
+        0.027,
+        0.17
+      ],
+      "delta_t100_moy_sd": [
+        -0.111,
+        0.198
+      ],
+      "graines_delta_t100_positif": 5,
+      "non_sortis_total": 0,
+      "violation_max": 1.7763568394002505e-15
+    },
+    "B_rt_1.5": {
+      "glissades_moy": 6.4,
+      "glissades_quasi_arret_moy": 0.8,
+      "domino_moy": 27.4,
+      "total_chutes_moy": 33.8,
+      "t100_moy_sd": [
+        56.381,
+        6.35
+      ],
+      "delta_t50_moy_sd": [
+        1.701,
+        1.567
+      ],
+      "delta_t100_moy_sd": [
+        5.065,
+        5.99
+      ],
+      "graines_delta_t100_positif": 10,
+      "non_sortis_total": 0,
+      "violation_max": 1.7763568394002505e-15
+    }
+  },
+  "bruts": {
+    "A_temoin_sec": [
+      {
+        "t50": 31.535976576586858,
+        "t90": 45.11418741427665,
+        "t100": 52.00580278747563,
+        "debit": 2.2543813314601104,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.493044291275815,
+        "t90": 45.86524747181499,
+        "t100": 53.04794014248941,
+        "debit": 2.209258909395615,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 32.21003873422015,
+        "t90": 46.39460341567163,
+        "t100": 51.50217829295275,
+        "debit": 2.233633659616012,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 30.598235093521936,
+        "t90": 44.952804533410635,
+        "t100": 52.09419486137338,
+        "debit": 2.2442887881519673,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.175593126358194,
+        "t90": 44.770788489726336,
+        "t100": 48.20116610661527,
+        "debit": 2.4504467986743235,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.748014352332046,
+        "t90": 45.79058126514698,
+        "t100": 52.576784421078436,
+        "debit": 2.218030037826554,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 32.13841167357074,
+        "t90": 46.49242592649772,
+        "t100": 53.42795241078564,
+        "debit": 2.1582211909498925,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.447396927091248,
+        "t90": 44.9765466753582,
+        "t100": 51.84449072310266,
+        "debit": 2.2789473435792624,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.082886346579627,
+        "t90": 44.71852013557888,
+        "t100": 50.05619673364169,
+        "debit": 2.323694280146105,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 30.977562638442432,
+        "t90": 45.17004506391257,
+        "t100": 48.7987101700814,
+        "debit": 2.408133486983883,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      }
+    ],
+    "A_lc_0.5": [
+      {
+        "t50": 31.40446838933653,
+        "t90": 45.096497204712854,
+        "t100": 51.87850032992995,
+        "debit": 2.262827458965515,
+        "non_sortis": 0,
+        "glissades": 2,
+        "glissades_quasi_arret": 1,
+        "domino": 14,
+        "bousculade": 0,
+        "violation": 1.4432899320127035e-15
+      },
+      {
+        "t50": 31.52218994432561,
+        "t90": 45.91179109612474,
+        "t100": 53.09760420847743,
+        "debit": 2.2069774856190407,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 32.22513403393955,
+        "t90": 46.53604161662992,
+        "t100": 51.524452919120435,
+        "debit": 2.2329390261319646,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 30.76794912201794,
+        "t90": 44.93186769195684,
+        "t100": 52.08647414337478,
+        "debit": 2.2454010108735165,
+        "non_sortis": 0,
+        "glissades": 1,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 30.956124108409895,
+        "t90": 44.38930437159313,
+        "t100": 47.75262454339161,
+        "debit": 2.4839886922357604,
+        "non_sortis": 0,
+        "glissades": 2,
+        "glissades_quasi_arret": 1,
+        "domino": 10,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.76634851246303,
+        "t90": 45.79274420134804,
+        "t100": 52.58445147967117,
+        "debit": 2.2182074301848584,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 32.109183840986596,
+        "t90": 46.56185157265197,
+        "t100": 53.51762562747543,
+        "debit": 2.1538144123469936,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.463479484023853,
+        "t90": 44.8275652095004,
+        "t100": 51.56866777613759,
+        "debit": 2.296943605186052,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.096277868262785,
+        "t90": 44.742524420822846,
+        "t100": 50.00539467906435,
+        "debit": 2.3276840855218413,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 30.969418279595867,
+        "t90": 45.18655209249147,
+        "t100": 48.83354272714885,
+        "debit": 2.4064531039962627,
+        "non_sortis": 0,
+        "glissades": 1,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      }
+    ],
+    "A_lc_1": [
+      {
+        "t50": 31.40446838933653,
+        "t90": 45.096497204712854,
+        "t100": 51.87850032992995,
+        "debit": 2.262827458965515,
+        "non_sortis": 0,
+        "glissades": 2,
+        "glissades_quasi_arret": 1,
+        "domino": 14,
+        "bousculade": 0,
+        "violation": 1.4432899320127035e-15
+      },
+      {
+        "t50": 31.52218994432561,
+        "t90": 45.91179109612474,
+        "t100": 53.09760420847743,
+        "debit": 2.2069774856190407,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 32.22513403393955,
+        "t90": 46.53604161662992,
+        "t100": 51.524452919120435,
+        "debit": 2.2329390261319646,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 30.76794912201794,
+        "t90": 44.93186769195684,
+        "t100": 52.08647414337478,
+        "debit": 2.2454010108735165,
+        "non_sortis": 0,
+        "glissades": 1,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 32.8603670248756,
+        "t90": 45.982422475142315,
+        "t100": 51.463589835331916,
+        "debit": 2.23658654688654,
+        "non_sortis": 0,
+        "glissades": 2,
+        "glissades_quasi_arret": 1,
+        "domino": 6,
+        "bousculade": 0,
+        "violation": 1.4432899320127035e-15
+      },
+      {
+        "t50": 31.76634851246303,
+        "t90": 45.79274420134804,
+        "t100": 52.58445147967117,
+        "debit": 2.2182074301848584,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 32.109183840986596,
+        "t90": 46.56185157265197,
+        "t100": 53.51762562747543,
+        "debit": 2.1538144123469936,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.463017813753897,
+        "t90": 44.763860956128035,
+        "t100": 51.51318237114521,
+        "debit": 2.3004618444680265,
+        "non_sortis": 0,
+        "glissades": 1,
+        "glissades_quasi_arret": 1,
+        "domino": 4,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.096277868262785,
+        "t90": 44.742524420822846,
+        "t100": 50.00539467906435,
+        "debit": 2.3276840855218413,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 30.969418279595867,
+        "t90": 45.18655209249147,
+        "t100": 48.83354272714885,
+        "debit": 2.4064531039962627,
+        "non_sortis": 0,
+        "glissades": 1,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      }
+    ],
+    "A_lc_2": [
+      {
+        "t50": 31.404471798741014,
+        "t90": 44.85816897626242,
+        "t100": 51.68339612645499,
+        "debit": 2.274879419314869,
+        "non_sortis": 0,
+        "glissades": 3,
+        "glissades_quasi_arret": 1,
+        "domino": 16,
+        "bousculade": 0,
+        "violation": 1.4432899320127035e-15
+      },
+      {
+        "t50": 31.52218994432561,
+        "t90": 45.91179109612474,
+        "t100": 53.09760420847743,
+        "debit": 2.2069774856190407,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 32.22513403393955,
+        "t90": 46.53604161662992,
+        "t100": 51.524452919120435,
+        "debit": 2.2329390261319646,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 30.776540888683762,
+        "t90": 44.93443025280689,
+        "t100": 52.00596291100126,
+        "debit": 2.250282684186362,
+        "non_sortis": 0,
+        "glissades": 3,
+        "glissades_quasi_arret": 0,
+        "domino": 16,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 30.956215081870475,
+        "t90": 44.36756399362974,
+        "t100": 47.73517427301406,
+        "debit": 2.4852814245196693,
+        "non_sortis": 0,
+        "glissades": 2,
+        "glissades_quasi_arret": 1,
+        "domino": 7,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.76626459754402,
+        "t90": 45.79287262617356,
+        "t100": 52.58478424643756,
+        "debit": 2.2181877820352165,
+        "non_sortis": 0,
+        "glissades": 1,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 32.105103747053064,
+        "t90": 46.561826180588206,
+        "t100": 53.51760326987608,
+        "debit": 2.153815656928157,
+        "non_sortis": 0,
+        "glissades": 2,
+        "glissades_quasi_arret": 1,
+        "domino": 3,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.854845925499276,
+        "t90": 45.49352905882719,
+        "t100": 51.479126998291214,
+        "debit": 2.302626582932826,
+        "non_sortis": 0,
+        "glissades": 3,
+        "glissades_quasi_arret": 3,
+        "domino": 6,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 31.096279639485147,
+        "t90": 44.733878547802945,
+        "t100": 50.00541047755509,
+        "debit": 2.3276830583461594,
+        "non_sortis": 0,
+        "glissades": 1,
+        "glissades_quasi_arret": 0,
+        "domino": 5,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 30.969418275221305,
+        "t90": 45.18654986872058,
+        "t100": 48.81297596421394,
+        "debit": 2.4078831829145564,
+        "non_sortis": 0,
+        "glissades": 1,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      }
+    ],
+    "A_lc_5": [
+      {
+        "t50": 31.38593875500283,
+        "t90": 44.91405784335761,
+        "t100": 51.27812239638723,
+        "debit": 2.30032884621671,
+        "non_sortis": 0,
+        "glissades": 6,
+        "glissades_quasi_arret": 0,
+        "domino": 51,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 31.522189669779507,
+        "t90": 45.911834788833765,
+        "t100": 53.07321967939408,
+        "debit": 2.2084036578612842,
+        "non_sortis": 0,
+        "glissades": 4,
+        "glissades_quasi_arret": 1,
+        "domino": 8,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 32.7903644272695,
+        "t90": 46.67342278585073,
+        "t100": 51.52630495299931,
+        "debit": 2.2328282203687184,
+        "non_sortis": 0,
+        "glissades": 3,
+        "glissades_quasi_arret": 1,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 31.27656124459006,
+        "t90": 45.65622924886281,
+        "t100": 52.08647414337478,
+        "debit": 2.2454010108735165,
+        "non_sortis": 0,
+        "glissades": 2,
+        "glissades_quasi_arret": 1,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 30.860815063904603,
+        "t90": 47.72512536666121,
+        "t100": 55.84458301957646,
+        "debit": 2.0012735148825125,
+        "non_sortis": 0,
+        "glissades": 9,
+        "glissades_quasi_arret": 4,
+        "domino": 53,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 34.529145380728096,
+        "t90": 48.55948568862995,
+        "t100": 55.60193344489194,
+        "debit": 2.053285845854764,
+        "non_sortis": 0,
+        "glissades": 16,
+        "glissades_quasi_arret": 5,
+        "domino": 92,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 37.1801196500598,
+        "t90": 55.85459525734023,
+        "t100": 63.894431029544485,
+        "debit": 1.6983285450224872,
+        "non_sortis": 0,
+        "glissades": 15,
+        "glissades_quasi_arret": 5,
+        "domino": 86,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 31.3574018029078,
+        "t90": 44.84062657327647,
+        "t100": 51.79516060686084,
+        "debit": 2.282692992267444,
+        "non_sortis": 0,
+        "glissades": 9,
+        "glissades_quasi_arret": 2,
+        "domino": 28,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 31.813540248259798,
+        "t90": 45.584202703551846,
+        "t100": 50.0725473669369,
+        "debit": 2.3233261693884533,
+        "non_sortis": 0,
+        "glissades": 6,
+        "glissades_quasi_arret": 0,
+        "domino": 6,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 30.969418275221305,
+        "t90": 45.18655229467127,
+        "t100": 48.821052517093804,
+        "debit": 2.407321389330444,
+        "non_sortis": 0,
+        "glissades": 2,
+        "glissades_quasi_arret": 0,
+        "domino": 1,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      }
+    ],
+    "A_rt_1": [
+      {
+        "t50": 31.397552218013356,
+        "t90": 45.05663900826166,
+        "t100": 51.967247132875144,
+        "debit": 2.2573875512937263,
+        "non_sortis": 0,
+        "glissades": 2,
+        "glissades_quasi_arret": 1,
+        "domino": 13,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.52218994432561,
+        "t90": 45.91179109612474,
+        "t100": 53.09760420847743,
+        "debit": 2.2069774856190407,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 32.22513403393955,
+        "t90": 46.53604161662992,
+        "t100": 51.524452919120435,
+        "debit": 2.2329390261319646,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.276476570610605,
+        "t90": 44.81395823323229,
+        "t100": 51.90196265628242,
+        "debit": 2.2566200850194393,
+        "non_sortis": 0,
+        "glissades": 3,
+        "glissades_quasi_arret": 0,
+        "domino": 9,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 30.956128007836245,
+        "t90": 44.3675880001467,
+        "t100": 48.673833196572936,
+        "debit": 2.417603094173924,
+        "non_sortis": 0,
+        "glissades": 2,
+        "glissades_quasi_arret": 1,
+        "domino": 7,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.76626459754402,
+        "t90": 45.79287262617356,
+        "t100": 52.58478424643756,
+        "debit": 2.2181877820352165,
+        "non_sortis": 0,
+        "glissades": 1,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 32.20091370629013,
+        "t90": 45.97877792949704,
+        "t100": 52.93520710495815,
+        "debit": 2.1867314045917428,
+        "non_sortis": 0,
+        "glissades": 6,
+        "glissades_quasi_arret": 1,
+        "domino": 2,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.637057246163195,
+        "t90": 44.721634895206485,
+        "t100": 51.6820530022567,
+        "debit": 2.28978739300393,
+        "non_sortis": 0,
+        "glissades": 4,
+        "glissades_quasi_arret": 2,
+        "domino": 6,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.09627963771606,
+        "t90": 44.745681611169175,
+        "t100": 50.00541181926745,
+        "debit": 2.327682971111646,
+        "non_sortis": 0,
+        "glissades": 1,
+        "glissades_quasi_arret": 0,
+        "domino": 5,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.67949953283166,
+        "t90": 45.48707194915252,
+        "t100": 48.970165187158074,
+        "debit": 2.396996219194859,
+        "non_sortis": 0,
+        "glissades": 2,
+        "glissades_quasi_arret": 1,
+        "domino": 1,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      }
+    ],
+    "A_rt_2": [
+      {
+        "t50": 31.42491973705526,
+        "t90": 45.09047971761536,
+        "t100": 51.812690114290774,
+        "debit": 2.2668783841402838,
+        "non_sortis": 0,
+        "glissades": 3,
+        "glissades_quasi_arret": 1,
+        "domino": 20,
+        "bousculade": 0,
+        "violation": 1.4432899320127035e-15
+      },
+      {
+        "t50": 31.52218994432561,
+        "t90": 45.91179109612474,
+        "t100": 53.09760420847743,
+        "debit": 2.2069774856190407,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 32.22513403393955,
+        "t90": 46.53604161662992,
+        "t100": 51.524452919120435,
+        "debit": 2.2329390261319646,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 30.930193409063577,
+        "t90": 44.900357854061106,
+        "t100": 51.993122498768564,
+        "debit": 2.2510632058839586,
+        "non_sortis": 0,
+        "glissades": 4,
+        "glissades_quasi_arret": 0,
+        "domino": 6,
+        "bousculade": 0,
+        "violation": 1.4432899320127035e-15
+      },
+      {
+        "t50": 30.954733049511947,
+        "t90": 44.367551571945796,
+        "t100": 47.73517396562225,
+        "debit": 2.4852814473033913,
+        "non_sortis": 0,
+        "glissades": 2,
+        "glissades_quasi_arret": 1,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.76626459754402,
+        "t90": 45.79287262617356,
+        "t100": 52.58478424643756,
+        "debit": 2.2181877820352165,
+        "non_sortis": 0,
+        "glissades": 1,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 32.105099014325106,
+        "t90": 46.56183216286169,
+        "t100": 53.51760426999926,
+        "debit": 2.1538156012542387,
+        "non_sortis": 0,
+        "glissades": 1,
+        "glissades_quasi_arret": 0,
+        "domino": 2,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.463017813753897,
+        "t90": 44.791425148274286,
+        "t100": 51.61566400979409,
+        "debit": 2.2939720571418634,
+        "non_sortis": 0,
+        "glissades": 6,
+        "glissades_quasi_arret": 2,
+        "domino": 5,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.096279639485147,
+        "t90": 44.74255617840443,
+        "t100": 50.005411740322316,
+        "debit": 2.3276829762444455,
+        "non_sortis": 0,
+        "glissades": 2,
+        "glissades_quasi_arret": 0,
+        "domino": 5,
+        "bousculade": 0,
+        "violation": 1.4432899320127035e-15
+      },
+      {
+        "t50": 30.969418275221305,
+        "t90": 45.186551042921536,
+        "t100": 48.50136179819942,
+        "debit": 2.4297606656247606,
+        "non_sortis": 0,
+        "glissades": 1,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      }
+    ],
+    "B_temoin_sec": [
+      {
+        "t50": 31.5425645596574,
+        "t90": 45.092397099219305,
+        "t100": 51.8442364856422,
+        "debit": 2.264291048509063,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.492243827789807,
+        "t90": 45.85757475120846,
+        "t100": 53.04705096222906,
+        "debit": 2.2093234095172964,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 32.209627137165405,
+        "t90": 46.40497855376126,
+        "t100": 51.49927225283689,
+        "debit": 2.2338204519323472,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 30.601719431793697,
+        "t90": 44.92159298279868,
+        "t100": 52.08648770800177,
+        "debit": 2.2447675423672733,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.1764428261046,
+        "t90": 44.77540813813924,
+        "t100": 48.213577657403675,
+        "debit": 2.449568181690881,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.748046650711,
+        "t90": 45.74653610095348,
+        "t100": 52.52482580673452,
+        "debit": 2.221114261391739,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 32.142576643463485,
+        "t90": 46.495696194231975,
+        "t100": 53.428923449199516,
+        "debit": 2.1581787675303006,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.446635394380845,
+        "t90": 44.609625330927734,
+        "t100": 51.6663935117451,
+        "debit": 2.2901146034964874,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.08464636458318,
+        "t90": 44.727704236386685,
+        "t100": 50.05875023370469,
+        "debit": 2.323542683082061,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 30.981130646564242,
+        "t90": 45.176590215920186,
+        "t100": 48.789614462259046,
+        "debit": 2.40878149589147,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      }
+    ],
+    "B_lc_0.5": [
+      {
+        "t50": 31.567981629779563,
+        "t90": 44.925458922901875,
+        "t100": 51.4071792645504,
+        "debit": 2.312966924204875,
+        "non_sortis": 0,
+        "glissades": 1,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 32.31690200569428,
+        "t90": 47.40509630845063,
+        "t100": 54.92282939799692,
+        "debit": 2.1227497685017003,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 33.8480192348356,
+        "t90": 47.80515630959165,
+        "t100": 51.666663733005656,
+        "debit": 2.2440377313927087,
+        "non_sortis": 0,
+        "glissades": 3,
+        "glissades_quasi_arret": 1,
+        "domino": 20,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 35.24615966390503,
+        "t90": 53.28569135868811,
+        "t100": 60.721264140146175,
+        "debit": 1.834700025307641,
+        "non_sortis": 0,
+        "glissades": 3,
+        "glissades_quasi_arret": 1,
+        "domino": 6,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 31.39928036035685,
+        "t90": 44.93366813276727,
+        "t100": 48.37956863135857,
+        "debit": 2.4619616798351447,
+        "non_sortis": 0,
+        "glissades": 1,
+        "glissades_quasi_arret": 1,
+        "domino": 2,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 32.279128294052406,
+        "t90": 46.5113320754652,
+        "t100": 52.599639404257594,
+        "debit": 2.2367725634276576,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.94268105497253,
+        "t90": 48.458102976781305,
+        "t100": 53.814484716425504,
+        "debit": 2.155493570956239,
+        "non_sortis": 0,
+        "glissades": 1,
+        "glissades_quasi_arret": 1,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 32.78263719189669,
+        "t90": 47.18461052874301,
+        "t100": 54.10706526981205,
+        "debit": 2.1649805447609225,
+        "non_sortis": 0,
+        "glissades": 3,
+        "glissades_quasi_arret": 0,
+        "domino": 5,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 31.299077549409585,
+        "t90": 45.72218729827981,
+        "t100": 51.77769675081881,
+        "debit": 2.2373481780765965,
+        "non_sortis": 0,
+        "glissades": 1,
+        "glissades_quasi_arret": 0,
+        "domino": 13,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 31.771333589914533,
+        "t90": 46.353535400243736,
+        "t100": 49.941714676122785,
+        "debit": 2.353351396111453,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      }
+    ],
+    "B_lc_1": [
+      {
+        "t50": 31.567981629779563,
+        "t90": 44.925458922901875,
+        "t100": 51.4071792645504,
+        "debit": 2.312966924204875,
+        "non_sortis": 0,
+        "glissades": 1,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 32.31690200569428,
+        "t90": 47.40509630845063,
+        "t100": 54.92282939799692,
+        "debit": 2.1227497685017003,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 32.595313659556815,
+        "t90": 46.899002947025025,
+        "t100": 51.78215356795172,
+        "debit": 2.237080494795568,
+        "non_sortis": 0,
+        "glissades": 2,
+        "glissades_quasi_arret": 0,
+        "domino": 2,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 35.24615966390503,
+        "t90": 53.28569135868811,
+        "t100": 60.721264140146175,
+        "debit": 1.834700025307641,
+        "non_sortis": 0,
+        "glissades": 3,
+        "glissades_quasi_arret": 1,
+        "domino": 6,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 31.39928036035685,
+        "t90": 44.93366813276727,
+        "t100": 48.37956863135857,
+        "debit": 2.4619616798351447,
+        "non_sortis": 0,
+        "glissades": 1,
+        "glissades_quasi_arret": 1,
+        "domino": 2,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 32.279128294052406,
+        "t90": 46.5113320754652,
+        "t100": 52.599639404257594,
+        "debit": 2.2367725634276576,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.94268105497253,
+        "t90": 48.458102976781305,
+        "t100": 53.814484716425504,
+        "debit": 2.155493570956239,
+        "non_sortis": 0,
+        "glissades": 1,
+        "glissades_quasi_arret": 1,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 32.20367712446633,
+        "t90": 45.60130755006966,
+        "t100": 52.65268144610914,
+        "debit": 2.249995621770645,
+        "non_sortis": 0,
+        "glissades": 6,
+        "glissades_quasi_arret": 1,
+        "domino": 3,
+        "bousculade": 0,
+        "violation": 1.4432899320127035e-15
+      },
+      {
+        "t50": 31.299077549409585,
+        "t90": 45.72218729827981,
+        "t100": 51.77769675081881,
+        "debit": 2.2373481780765965,
+        "non_sortis": 0,
+        "glissades": 1,
+        "glissades_quasi_arret": 0,
+        "domino": 13,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 31.771333589914533,
+        "t90": 46.353535400243736,
+        "t100": 49.941714676122785,
+        "debit": 2.353351396111453,
+        "non_sortis": 0,
+        "glissades": 0,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      }
+    ],
+    "B_lc_2": [
+      {
+        "t50": 34.1217608933142,
+        "t90": 49.1549046659643,
+        "t100": 55.889577210295364,
+        "debit": 2.057046373702741,
+        "non_sortis": 0,
+        "glissades": 12,
+        "glissades_quasi_arret": 2,
+        "domino": 69,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 34.12116868941653,
+        "t90": 54.26601207929868,
+        "t100": 61.069577890077845,
+        "debit": 1.8353740451414706,
+        "non_sortis": 0,
+        "glissades": 4,
+        "glissades_quasi_arret": 0,
+        "domino": 57,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 32.595313659556815,
+        "t90": 46.987905297613416,
+        "t100": 51.782204130390156,
+        "debit": 2.2370774583053303,
+        "non_sortis": 0,
+        "glissades": 3,
+        "glissades_quasi_arret": 0,
+        "domino": 1,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 35.487597128733825,
+        "t90": 52.179197122256056,
+        "t100": 59.092366238202686,
+        "debit": 1.902944305053955,
+        "non_sortis": 0,
+        "glissades": 8,
+        "glissades_quasi_arret": 1,
+        "domino": 40,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 31.45960676889743,
+        "t90": 46.034080580546,
+        "t100": 51.836077447392945,
+        "debit": 2.233846812312685,
+        "non_sortis": 0,
+        "glissades": 4,
+        "glissades_quasi_arret": 2,
+        "domino": 34,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 34.06700004899818,
+        "t90": 48.950242025955674,
+        "t100": 52.70165342851376,
+        "debit": 2.230664588776266,
+        "non_sortis": 0,
+        "glissades": 5,
+        "glissades_quasi_arret": 0,
+        "domino": 20,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 31.92898237726246,
+        "t90": 47.54360669676876,
+        "t100": 53.48859339654046,
+        "debit": 2.1738177234100724,
+        "non_sortis": 0,
+        "glissades": 7,
+        "glissades_quasi_arret": 0,
+        "domino": 5,
+        "bousculade": 0,
+        "violation": 1.4432899320127035e-15
+      },
+      {
+        "t50": 34.03336814436244,
+        "t90": 49.139729781811106,
+        "t100": 71.63710733702304,
+        "debit": 1.487523205794691,
+        "non_sortis": 0,
+        "glissades": 15,
+        "glissades_quasi_arret": 3,
+        "domino": 41,
+        "bousculade": 0,
+        "violation": 1.7763568394002505e-15
+      },
+      {
+        "t50": 31.708979371505873,
+        "t90": 46.19091144304395,
+        "t100": 55.9912215933521,
+        "debit": 2.0099694484643837,
+        "non_sortis": 0,
+        "glissades": 2,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.910625914532364,
+        "t90": 46.35336090782148,
+        "t100": 50.32102819015555,
+        "debit": 2.32840971375286,
+        "non_sortis": 0,
+        "glissades": 4,
+        "glissades_quasi_arret": 0,
+        "domino": 7,
+        "bousculade": 0,
+        "violation": 1.4432899320127035e-15
+      }
+    ],
+    "B_rt_1": [
+      {
+        "t50": 31.742772056107523,
+        "t90": 45.01391142711731,
+        "t100": 51.69108070706443,
+        "debit": 2.294883572677137,
+        "non_sortis": 0,
+        "glissades": 7,
+        "glissades_quasi_arret": 2,
+        "domino": 16,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 32.53303349007682,
+        "t90": 47.67302679240138,
+        "t100": 55.110078559473905,
+        "debit": 2.11267274758632,
+        "non_sortis": 0,
+        "glissades": 2,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 32.595313659556815,
+        "t90": 46.95924286721036,
+        "t100": 51.78209364635889,
+        "debit": 2.2370840933536456,
+        "non_sortis": 0,
+        "glissades": 3,
+        "glissades_quasi_arret": 0,
+        "domino": 1,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.39327267343376,
+        "t90": 46.32678833405028,
+        "t100": 53.69802441359747,
+        "debit": 2.170283232825193,
+        "non_sortis": 0,
+        "glissades": 2,
+        "glissades_quasi_arret": 0,
+        "domino": 3,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 33.473390745450914,
+        "t90": 50.5830280222837,
+        "t100": 59.776195255656866,
+        "debit": 1.84182521478096,
+        "non_sortis": 0,
+        "glissades": 5,
+        "glissades_quasi_arret": 1,
+        "domino": 42,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 33.56456048081562,
+        "t90": 48.158948515954,
+        "t100": 52.62791749380057,
+        "debit": 2.235076096286367,
+        "non_sortis": 0,
+        "glissades": 8,
+        "glissades_quasi_arret": 1,
+        "domino": 25,
+        "bousculade": 0,
+        "violation": 1.0547118733938987e-15
+      },
+      {
+        "t50": 32.024245092541534,
+        "t90": 48.39990102281518,
+        "t100": 54.89940076088462,
+        "debit": 2.0966564538510046,
+        "non_sortis": 0,
+        "glissades": 9,
+        "glissades_quasi_arret": 1,
+        "domino": 13,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 32.31884814322277,
+        "t90": 46.07336928612679,
+        "t100": 52.39198805998235,
+        "debit": 2.2659449459751833,
+        "non_sortis": 0,
+        "glissades": 7,
+        "glissades_quasi_arret": 2,
+        "domino": 2,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.83411828245236,
+        "t90": 46.64412851013439,
+        "t100": 52.843522869424255,
+        "debit": 2.1751064425195197,
+        "non_sortis": 0,
+        "glissades": 1,
+        "glissades_quasi_arret": 0,
+        "domino": 0,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      },
+      {
+        "t50": 31.776195251283404,
+        "t90": 46.35310653329707,
+        "t100": 50.05017354543048,
+        "debit": 2.346165321706715,
+        "non_sortis": 0,
+        "glissades": 3,
+        "glissades_quasi_arret": 1,
+        "domino": 4,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      }
+    ],
+    "B_rt_2": [
+      {
+        "t50": 31.610064310547088,
+        "t90": 45.09435143126719,
+        "t100": 52.529313697011624,
+        "debit": 2.2431042796627763,
+        "non_sortis": 0,
+        "glissades": 7,
+        "glissades_quasi_arret": 1,
+        "domino": 34,
+        "bousculade": 0,
+        "violation": 1.4432899320127035e-15
+      },
+      {
+        "t50": 35.88883551929556,
+        "t90": 52.15035598819063,
+        "t100": 58.73011893929448,
+        "debit": 1.9350797793693453,
+        "non_sortis": 0,
+        "glissades": 6,
+        "glissades_quasi_arret": 0,
+        "domino": 42,
+        "bousculade": 0,
+        "violation": 1.4432899320127035e-15
+      },
+      {
+        "t50": 33.182132472831604,
+        "t90": 46.89890511991645,
+        "t100": 51.781978817551135,
+        "debit": 2.2370909893664632,
+        "non_sortis": 0,
+        "glissades": 7,
+        "glissades_quasi_arret": 2,
+        "domino": 21,
+        "bousculade": 0,
+        "violation": 1.4432899320127035e-15
+      },
+      {
+        "t50": 31.436863544686293,
+        "t90": 46.30916491578723,
+        "t100": 53.75416610496435,
+        "debit": 2.1671146501620244,
+        "non_sortis": 0,
+        "glissades": 5,
+        "glissades_quasi_arret": 1,
+        "domino": 3,
+        "bousculade": 0,
+        "violation": 1.4432899320127035e-15
+      },
+      {
+        "t50": 31.284852184423773,
+        "t90": 44.850553789777535,
+        "t100": 48.2722428044018,
+        "debit": 2.4697928616945024,
+        "non_sortis": 0,
+        "glissades": 7,
+        "glissades_quasi_arret": 1,
+        "domino": 15,
+        "bousculade": 0,
+        "violation": 1.4432899320127035e-15
+      },
+      {
+        "t50": 33.471012672375046,
+        "t90": 47.88077126595348,
+        "t100": 52.63189754988684,
+        "debit": 2.234837530198945,
+        "non_sortis": 0,
+        "glissades": 6,
+        "glissades_quasi_arret": 0,
+        "domino": 4,
+        "bousculade": 0,
+        "violation": 1.4432899320127035e-15
+      },
+      {
+        "t50": 35.3956442935362,
+        "t90": 51.0349331216849,
+        "t100": 54.92792821678568,
+        "debit": 2.0951526636954436,
+        "non_sortis": 0,
+        "glissades": 6,
+        "glissades_quasi_arret": 0,
+        "domino": 44,
+        "bousculade": 0,
+        "violation": 1.609823385706477e-15
+      },
+      {
+        "t50": 33.95218416044641,
+        "t90": 48.72223165419406,
+        "t100": 58.85330718142363,
+        "debit": 1.9273288399042592,
+        "non_sortis": 0,
+        "glissades": 11,
+        "glissades_quasi_arret": 2,
+        "domino": 53,
+        "bousculade": 0,
+        "violation": 1.4432899320127035e-15
+      },
+      {
+        "t50": 33.32795380702686,
+        "t90": 46.95183539471082,
+        "t100": 56.17745232053666,
+        "debit": 2.0009814064382434,
+        "non_sortis": 0,
+        "glissades": 7,
+        "glissades_quasi_arret": 1,
+        "domino": 20,
+        "bousculade": 0,
+        "violation": 1.4432899320127035e-15
+      },
+      {
+        "t50": 31.691449764321586,
+        "t90": 45.68746509119157,
+        "t100": 49.24394773597342,
+        "debit": 2.4006565485795766,
+        "non_sortis": 0,
+        "glissades": 5,
+        "glissades_quasi_arret": 0,
+        "domino": 3,
+        "bousculade": 0,
+        "violation": 7.216449660063518e-16
+      }
+    ]
+  }
+}

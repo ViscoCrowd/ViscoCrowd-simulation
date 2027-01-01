@@ -612,7 +612,13 @@ def figure_diagramme_fondamental(series: dict, classes, destination: Path) -> Pa
     return _enregistrer(fig, destination, "fig08_diagramme_fondamental")
 
 
-def figure_diagramme_piscine(classes: dict, titre: str, destination: Path) -> Path:
+def figure_diagramme_piscine(
+    classes: dict,
+    titre: str,
+    destination: Path,
+    *,
+    nom: str = "fig09_diagramme_piscine",
+) -> Path:
     """Diagramme fondamental devant la porte de la piscine, sec contre mouille (M8, #124).
 
     Hors de `TOUTES_LES_FIGURES` : elle demande vingt evacuations
@@ -634,7 +640,7 @@ def figure_diagramme_piscine(classes: dict, titre: str, destination: Path) -> Pa
     haut = max((float(np.max(d)) for d in remplies), default=1.0)
     rho = np.linspace(0.0, max(haut, 1.0) * 1.05, 200)
     fig, (gauche, droite) = plt.subplots(1, 2, figsize=(10, 4))
-    for axe, moyenne, ecart, reference, nom in (
+    for axe, moyenne, ecart, reference, nom_axe in (
         (gauche, "vitesse", "ecart_vitesse", weidmann.vitesse(rho), "vitesse $v$ (m/s)"),
         (
             droite,
@@ -659,9 +665,9 @@ def figure_diagramme_piscine(classes: dict, titre: str, destination: Path) -> Pa
             )
         axe.plot(rho, reference, color="0.2", ls="--", lw=1.2, label="Weidmann (1993)")
         axe.set_xlabel(r"densité de Voronoï $\rho$ (pers/m²)")
-        axe.set_ylabel(nom)
+        axe.set_ylabel(nom_axe)
         axe.set_xlim(0.0, rho[-1])
     gauche.legend(fontsize=8)
     fig.suptitle(titre, fontsize=10)
     fig.tight_layout()
-    return _enregistrer(fig, destination, "fig09_diagramme_piscine")
+    return _enregistrer(fig, destination, nom)

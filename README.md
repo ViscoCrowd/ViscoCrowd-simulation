@@ -148,13 +148,14 @@ interruption, utiliser `viscocrowd campagne ... --sortie data/campagne`, puis la
 commande avec `--reprendre`. Le [guide des campagnes](docs/campagnes.md) décrit le plan,
 les graines, le contrôle de provenance et le suivi explicite des échecs.
 
-**Temps d'exécution mesuré le 17 novembre 2026** — au commit `eb25a7d` de `dev`, la suite
-complète passe : **1028 tests en 455 s (7 min 35), tests lents compris**
-(`python -m pytest -q`, macOS arm64, Python 3.14.4, dépendances figées). Sans les 7 tests
-`slow`, `make test` en exécute 1021 en 3 min 20 environ ; le 21 octobre, la suite complète
-comptait 598 tests en 105 s. La CI rapide exclut le marqueur `slow` ; les conclusions
-portées par ces tests demandent donc une exécution explicite. La validation du moteur affiche son propre temps ; les durées
-varient selon la machine et les dépendances.
+**Temps d'exécution mesuré le 19 décembre 2026** — la suite complète compte **1 358 tests**
+(`1 346` tests rapides et invariants + `12` scénarios `slow`). Sur le runner Linux parallélisé de
+la CI (`pytest -n auto --dist loadfile`), l'ensemble des tests rapides et des invariants physiques
+passe en moins de 3 minutes (environ 7 min 54 s en exécution séquentielle sur un seul processus
+sous Windows 11, Python 3.12.10), et les 12 scénarios `slow` passent en ~2 min sur 8 processus.
+La CI rapide exclut le marqueur `slow` ; les conclusions portées par ces tests demandent donc une
+exécution explicite (`make test-lents` ou workflow `tests-lents.yml`). La validation du moteur
+affiche son propre temps (~15 s) ; les durées varient selon la machine et les dépendances.
 
 ### Premier banc de foule guidée
 
@@ -189,8 +190,9 @@ d'un rayon, et la projection l'impose comme une paroi : un agent poussé par ses
 ne peut pas y entrer. Mesures : 24 agents sortis, 12 de chaque côté du pilier ;
 recouvrement maximal 9,9998·10⁻⁷ m ; violation des parois et du pilier 5,6·10⁻¹⁷ m ;
 dernier passage à 9,380 s contre 9,228 s sans pilier. Sans obstacle, `guidage: eikonal`
-redonne bit à bit la trajectoire de `guidage: aval`. Le goulot étroit et les
-franchissements aquatiques restent à construire.
+redonne bit à bit la trajectoire de `guidage: aval`. Les scénarios complets de goulot étroit
+(`experiments/goulot.yaml`) et d'évacuation de piscine avec franchissements aquatiques
+(`experiments/piscine.yaml`) sont détaillés ci-dessous.
 
 Le pas doit être inférieur aux temps de relaxation et le déplacement par pas rester
 au plus égal à un cinquième du rayon. Le scénario contrôle ce dernier critère aussi
@@ -251,10 +253,19 @@ intensités expliquent les corrections). Cette configuration de démonstration (
 presque aucun contact n'apparaît (98ᵉ centile à 1,4 m/s²). Intensités non étalonnées ; voir
 `viz/pression.py` pour la méthode et ses limites.
 
-Avec `egouttage` dans les paramètres (désactivé par défaut, voir le journal du 17 novembre),
-les baigneurs mouillent la plage en s'égouttant : `viscocrowd trainee config.yaml --image
-figures/trainee.png --instant 45` montre le film d'eau et, en contour blanc, le carrelage
+Avec `egouttage` dans les paramètres (désactivé par défaut, voir le journal du 17 novembre et du
+18 décembre), les baigneurs mouillent la plage en s'égouttant : `viscocrowd trainee config.yaml
+--image figures/trainee.png --instant 45` montre le film d'eau et, en contour blanc, le carrelage
 devenu glissant là où les trajets se superposent.
+
+Pour séparer spatialement et quantitativement ce que coûte l'adhérence réduite entre **relance**
+(rouge), **freinage** (bleu) et **virage** (ambre), `viscocrowd ecretage data/piscine.npz --image
+figures/ecretage.png --style rapport` trace la carte des accélérations écrêtées (`|a_voulue| >
+a_max`, en `pers·s` et `pers·m/s`). Une option de bruit dynamique corrélé d'Ornstein–Uhlenbeck
+(`bruit_marche`, mise à jour exacte de Gillespie invariante en `dt`, flux PRNG dédié) permet en
+outre d'étudier les interruptions de la porte hors régulation
+([mesure du 22 décembre](docs/mesures/bruit-arches-2026-12-22/)). La fiche de chaque comparaison, à
+une référence ou entre deux sols, est dans [`docs/comparaisons.md`](docs/comparaisons.md).
 
 Les couleurs distinguent eau, franchissement et plage ; les agents sortis sont masqués.
 Les sites occupés deviennent orange, même si le franchissement est encore en cours à la
@@ -327,10 +338,10 @@ sortie de **1,20 m**. Une barre de **5 m** et un disque de référence de **0,40
 dessinés à la même échelle que le bassin, permettent de juger les proportions.
 Le disque est placé dans la légende : aucune population n'est ajoutée.
 La distance du bord droit du bassin au mur de sortie est de **20 m**, indiquée sur le plan
-et réglable avec `DimensionsPlan(plage_sortie=...)`. Cet espace réserve de la place au futur
-parcours sur sol mouillé puis sec ; leur séparation et leurs effets restent à définir.
-Ces dimensions sont **provisoires**, à valider pour le scénario ; cette maquette ne lance
-aucune simulation et ne présente aucun résultat physique.
+et réglable avec `DimensionsPlan(plage_sortie=...)`. Ces dimensions correspondent à la géométrie C6
+figée dans `experiments/piscine.yaml` (bande mouillée de **3 m** autour du bassin, suivie de 17 m
+de plage sèche jusqu'à la porte) ; cette maquette statique ne lance elle-même aucune simulation et
+ne présente aucun résultat physique.
 Le format du bassin reprend notamment celui des piscines municipales La Plaine et Mourlon,
 décrit par la [Ville de Paris](https://mairie15.paris.fr/pages/equipements-sportifs-13195).
 
@@ -386,43 +397,24 @@ Matplotlib, par exemple TkAgg avec Tk installé. Le conteneur Docker configuré 
 
 | Jalon | Contenu | État |
 |---|---|---|
-| 0 | Socle du dépôt, méthodologie, cahier des charges | Socle livré ; [trace de validation à compléter](docs/validation-sujet.md#trace-de-validation) |
-| 1 | Moteur : schéma semi-implicite + projection sur le domaine | ✅ Validé |
-| 2 | Exclusion entre agents (projection itérative) | ✅ Validé collectivement, avec limites suivies ci-dessous |
-| 3 | Champ de guidage eikonal + milieux (eau / mouillé / sec) | Publié le 9 novembre ([`jalon-3`](https://github.com/ViscoCrowd/ViscoCrowd-simulation/releases/tag/jalon-3)) : couloir guidé et groupe de 24 agents ; eikonal et pilier (#43/#49) ; géométrie/carte/guidage piscine (#54) ; milieux vérifiés dans la piscine (#72) ; obstacles de la plage (#103, #110) ; valeurs de référence figées le 6 novembre (#109), a_max de l'eau provisoire jusqu'à la prochaine relance des balayages |
-| 4 | Scénario piscine complet, franchissements | Scénario, franchissements et sorties livrés (#55, #81) ; repère `N / (J w)` (J = 1,225 pers/(m·s), Weidmann) confronté et état absorbant acté (#105) ; porte à arrondir (#85) ; module de chutes (#78, #82, #102) inclus dans le rendu avec l'accord de l'enseignant du 3 novembre (#19), désactivé par défaut et à calibrer |
-| 5 | Campagnes, diagramme fondamental, validation chiffrée | En cours : étalonnage E0 (#56), comparaison E1/E2 (#77, #86) et premiers balayages E3/E4 (#84, #104, #108) livrés ; biais de densité borné (#101) ; relation vitesse–espacement branchée sur la piscine (#100), activée à T = 0,35 s et validée par le groupe le 10 novembre, E1/E2 refaits (#116) ; campagne finale et sensibilité à faire (#59) |
-| 6 | Rapport, figures finales, transparents | Rédaction en cours : chaîne de calcul, validation du couloir, outils et résultats E0/E1/E2 ; analyse finale à venir |
+| 0 | Socle du dépôt, méthodologie, cahier des charges | ✅ Validé : socle livré ; questions de cadrage (SciPy/Voronoï, dimensionnement, inclusion exploratoire des chutes) validées par l'enseignant le 3 novembre ([trace](docs/validation-sujet.md#trace-de-validation), #19) |
+| 1 | Moteur : schéma semi-implicite + projection sur le domaine | ✅ Publié ([`jalon-1`](https://github.com/ViscoCrowd/ViscoCrowd-simulation/releases/tag/jalon-1)) |
+| 2 | Exclusion entre agents (projection itérative de Jacobi + Nesterov retardé) | ✅ Publié ([`jalon-2`](https://github.com/ViscoCrowd/ViscoCrowd-simulation/releases/tag/jalon-2)) : limites multi-contacts bornées au goulot (#101) |
+| 3 | Champ de guidage eikonal + milieux (eau / mouillé / sec) | ✅ Publié ([`jalon-3`](https://github.com/ViscoCrowd/ViscoCrowd-simulation/releases/tag/jalon-3), 9 novembre) : Fast Marching, obstacles (#43/#49/#103), trois milieux sourcés et paramètres C6 figés (#109) |
+| 4 | Scénario piscine complet, franchissements à capacité unitaire | ✅ Publié ([`jalon-4`](https://github.com/ViscoCrowd/ViscoCrowd-simulation/releases/tag/jalon-4), [`jalon-4.2`](https://github.com/ViscoCrowd/ViscoCrowd-simulation/releases/tag/jalon-4.2)) : 4 états et sortie absorbante (#55, #105), montants arrondis (#125), déblocage (#131), contrôle P6 sur 11 configurations (#210), référence finale avec frottement de marche `0,20` (#214) |
+| 5 | Campagnes, diagramme fondamental, validation et sensibilité | ✅ Complet sur les branches de publication (#232–#238, fiche [`docs/releases/jalon-5.md`](docs/releases/jalon-5.md)) : étalonnage E0 (`T = 0,35 s`, écart `2,8 %` sur `N = 60`, `5,7 %` et `7,3 %` hors ajustement), campagne finale M7 et confirmation sur les graines 11 à 20 (#232), diagrammes M8 sur goulot, porte saturée, anneau et plage libre + carte d'écrêtage (#234–#235), sensibilité M9 à `Δt/2`, `Δt/4` et `N` (#233), correctif physique des chutes sur `U_eff` (#236) |
+| 6 | Rapport LaTeX, figures finales, dépôt Moodle et soutenance | 📄 Rapport complet compilé en CI (`fig01` à `fig11` aux normes § 6, critères analytiques, annexes A1–A3, #233/#235/#237) ; relecture collective R5 avant dépôt Moodle (5 janvier 2027) et transparents R7 (18–19 janvier 2027) |
 
-Le statut du sujet et les questions encore ouvertes sont centralisés dans la
-[fiche de cadrage](docs/validation-sujet.md#trace-de-validation). Les choix collectifs du jalon 2
-(Jacobi vectorisé et Nesterov après 80 balayages) figurent dans le
-[journal des décisions](docs/journal-decisions.md) et l'[issue #13](https://github.com/ViscoCrowd/ViscoCrowd-simulation/issues/13).
+### Synthèse des résultats physiques (référence finale M7)
 
-Le jeu dû aux contacts multiples est caractérisé sur des bancs de test dans la PR #48.
-L'indicateur `2 × jeu moyen / diamètre` est de l'ordre de 4 × 10⁻⁵ pour 60 agents
-comprimés à Δt = 0,01 s ; il ne constitue pas une borne du biais de densité au goulot.
-La décroissance annoncée avec Δt est réfutée : le banc est très sensible à de petites perturbations, et une
-perturbation de 10⁻¹² m suffit à changer le jeu moyen d'un facteur dix (voir le journal).
-Ce biais est mesuré au goulot E0 dans la PR #101 (issue
-[#10](https://github.com/ViscoCrowd/ViscoCrowd-simulation/issues/10)) : sur 10 graines, resserrer
-la tolérance de 10⁻⁶ à 10⁻⁷ m ne change pas la densité de façon décelable (p = 1,000), et diviser
-le pas de temps par deux la décale de +0,021 pers/m² en moyenne, un écart non significatif
-(p = 0,270) qui reste sous 3,3 % sur chaque graine. Le rejet des valeurs non finies
-([#16](https://github.com/ViscoCrowd/ViscoCrowd-simulation/issues/16)) et la protection des états
-([#17](https://github.com/ViscoCrowd/ViscoCrowd-simulation/issues/17)) sont corrigés ;
-le lancement Docker ([#18](https://github.com/ViscoCrowd/ViscoCrowd-simulation/issues/18))
-est vérifié par la CI. L'assemblage des milieux est livré dans la
-[PR #30](https://github.com/ViscoCrowd/ViscoCrowd-simulation/pull/30), puis raccordé à une carte
-et un guidage réels sur le couloir dans les PR [#35](https://github.com/ViscoCrowd/ViscoCrowd-simulation/pull/35)
-et [#36](https://github.com/ViscoCrowd/ViscoCrowd-simulation/pull/36).
-Le cas piscine reste suivi dans [#26](https://github.com/ViscoCrowd/ViscoCrowd-simulation/issues/26).
-Les configurations YAML et archives de trajectoires C7 sont livrées pour les bancs d'essai
-dans la [PR #32](https://github.com/ViscoCrowd/ViscoCrowd-simulation/pull/32), étendues au couloir
-dans #36, puis à sa relecture animée dans [#37](https://github.com/ViscoCrowd/ViscoCrowd-simulation/pull/37).
+1. **Régime de référence (`b = 1,2 m`, bande mouillée de `3 m`, `frottement_marche = 0,20`)** — Tant que la porte dépasse la largeur critique $b_c = Q_{\text{ext}} / J_{s,\text{sat}} \approx 0{,}9\text{--}1{,}0\text{ m}$, l'extraction aquatique limite le flux (`2,74 pers/s`) et maintient la plage ouverte sous `0,25 pers/m²`, à `97` ou `98 %` de $U$. Le carrelage mouillé retarde l'évacuation d'une demi-seconde ($\Delta t_{50} = +0{,}47 \pm 0{,}36\text{ s}$, `9/10` graines puis `10/10` en confirmation sur `11..20`), conforme à la perte théorique d'une relance écrêtée au sortir de l'eau (`0,33 s`).
+2. **Porte saturée (`b = 0,8 m`) atteinte par le sol mouillé** — L'effet inertiel l'emporte franchement : la porte perd **14 % de son débit** et $t_{100}$ recule de **+9,54 ± 0,71 s** (`10/10` sur `1..10`, confirmé à `+8,89 ± 0,86 s`, `10/10` sur `11..20`, invariant à `Δt/2`). Même sur une plage initialement sèche, le seul ruissellement des baigneurs (`egouttage`) ne mouille que **5,7 %** du sol mais reproduit intégralement ce retard (**+9,42 ± 0,64 s**, `10/10`).
+3. **Mécanisme dominant et absence d'effet tampon** — Le diagnostic `viscocrowd ecretage` dans la boîte `1,8 × 2,0 m` devant la porte saturée établit que **86,9 %** de la saturation d'adhérence vient des **relances** dans le va-et-vient de la file (`47,6 pers·s`) contre **13,0 %** pour le **freinage** (`7,1 pers·s`, montant à `27,0 %` à `1 m/s²` conformément au critère $\Pi_{\text{frein}} = U / (2 T a_{\max}) > 1$). Aucun effet tampon haussant le débit n'est mis en évidence.
 
-Le [planning détaillé et daté 2026–2027](docs/planning/README.md) est la référence pour le suivi
-des tâches ; ses modifications sont relisibles dans les pull requests.
+Le statut du sujet, les hypothèses écartées et les preuves associées sont centralisés dans le
+[journal des décisions](docs/journal-decisions.md), le [mémo de soutenance](docs/repères-soutenance.md),
+les [balayages de la piscine](docs/balayages-piscine.md) et le
+[planning détaillé 2026–2027](docs/planning/README.md).
 
 ---
 
@@ -475,8 +467,8 @@ src/viscocrowd/
 ├── core/          état, schéma semi-implicite, graines aléatoires
 ├── io/            configurations YAML, lecture et écriture des trajectoires NPZ
 ├── geometry/      domaines, parois, projection d'exclusion, grille de voisins
-├── model/         guidage, carte des milieux, accélération bornée ; chutes et navigation facultatives
-├── observables/   énergie, densité, débit  (ne dépend d'aucun module de simulation)
+├── model/         guidage, carte des milieux, RCOF ; options : chutes, navigation, égouttage, fluctuations
+├── observables/   énergie, densité Voronoï, débit, bouchage, écrêtage (indépendant du simulateur)
 ├── scenarios/     assemblages testables
 ├── viz/           figures
 ├── ui/            aperçu piscine et relecture hors ligne couloir/piscine
@@ -521,6 +513,7 @@ make rejouer     # relit la dernière archive à l'écran
 make lancer      # enchaîne les deux : simule la piscine puis ouvre sa relecture
 make comparer    # compare la piscine sèche et mouillée sur dix graines (E1/E2)
 make campagne-finale  # rejoue toute la campagne finale, avec reprise (data/finale)
+make demo        # régénère les animations et cartes de démonstration (data/demo/)
 make test-invariants  # seulement les invariants physiques
 make test-lents  # seulement les scénarios lents
 make lint        # ruff

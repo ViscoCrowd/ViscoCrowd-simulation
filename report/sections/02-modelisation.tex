@@ -133,17 +133,41 @@ ainsi dans la direction voulue, seulement moins fort.
 \paragraph{Adhérence.}
 La force horizontale que le sol transmet au pied est bornée par le frottement :
 $\norm{M\vect{a}}\leq\mu M g$ pour une personne de masse $M$, soit
-$a_{\max}=\mu g$, où $\mu$ est le coefficient de frottement disponible. Sur des
-sols de piscine mouillés, parcourus pieds nus par 70 sujets,
-Kendzior~\cite{kendzior2023} trouve qu'un coefficient dynamique inférieur ou
+$a_{\max}=\mu g$, où $\mu$ est le coefficient de frottement disponible. En
+laboratoire, sur cinq surfaces mouillées à l'eau savonneuse et parcourues pieds nus par
+70 sujets, Kendzior~\cite{kendzior2023} conclut qu'un coefficient dynamique inférieur ou
 égal à \num{0.34} est perçu comme glissant, et un coefficient supérieur ou égal
 à \num{0.60} comme non glissant. Nous retenons ces deux seuils comme coefficients
 disponibles du carrelage mouillé et du sol sec, d'où
-$a_{\max}=\SI{3.3}{\metre\per\second\squared}$ et
-\SI{5.9}{\metre\per\second\squared}. C'est une hypothèse : un seuil de
-perception n'est pas une mesure du frottement sous une foule qui court. Dans
+$\mu g=\SI{3.3}{\metre\per\second\squared}$ et
+\SI{5.9}{\metre\per\second\squared}. C'est une double hypothèse. Un seuil de
+perception n'est pas une mesure du frottement sous une foule qui court, et la perception ne
+suit pas toujours la mesure : la surface la moins adhérente des cinq n'est que la troisième
+au classement des sujets. L'étude ne teste par ailleurs aucun sol sec : donner au sol sec l'adhérence d'une surface mouillée jugée non
+glissante est notre choix, donc l'écart entre sec et mouillé aussi. Dans
 l'eau, la poussée d'Archimède réduit le poids apparent, d'environ moitié dans
 un petit bain, d'où $0{,}34\,g\times 0{,}5\approx\SI{1.67}{\metre\per\second\squared}$.
+
+\paragraph{Frottement consommé par la marche.}
+Ce frottement disponible ne sert pas tout entier à manœuvrer : chaque pas en consomme une
+part, même à vitesse constante. L'accélération $\dot{\vit}$ de l'équation~\eqref{eq:relaxation}
+décrit en effet la variation du centre de masse moyennée sur le cycle de marche
+($\sim\SI{0.5}{\second}$), alors que la perte d'adhérence se joue à l'échelle intra-foulée,
+aux pics de cisaillement de l'attaque du talon et de la poussée. Le frottement requis par ces
+pics vaut \num{0.207 \pm 0.027} en marche normale~\cite{beschorner2016} et \num{0.24} en course
+pieds nus à \SI{3.5}{\metre\per\second}~\cite{vidal2017}. Sur les deux sols de marche, une
+fermeture additive au premier ordre sépare la moyenne sur la foulée et le pic intra-foulée en
+retirant $\mu_{\text{m}}=\num{0.20}$ de l'adhérence :
+\[
+a_{\max}=(\mu-\mu_{\text{m}})\,g,
+\]
+soit \SI{1.34}{\metre\per\second\squared} sur le carrelage mouillé et
+\SI{3.94}{\metre\per\second\squared} sur le sol sec ; l'eau n'est pas concernée. Les valeurs
+sont sourcées, mais ce budget additif à $\mu_{\text{m}}$ constant (indépendant de la vitesse
+instantanée $\norm{\vit}$) reste notre hypothèse de fermeture multi-échelle. L'effet du mouillé
+en dépend entièrement (section~\ref{sec:e2}). La valeur est aussi celle de marcheurs qui ne s'attendent pas à
+glisser : prévenus, ils requièrent 16 à \SI{33}{\percent} de frottement en
+moins~\cite{cham2002}. Nous gardons \num{0.20}, et nous mesurons ce cas dans la même section.
 
 \paragraph{Vitesses et relaxation.}
 Dans un petit bain de \SI{0.7}{\metre} d'eau calme, la vitesse de progression
@@ -151,8 +175,9 @@ suit $s=0{,}53\,A^{-0{,}19}$ avec $A=d^2/2$ (\si{\metre\squared}), où $d$ est l
 Shirvani et al.~\cite{shirvani2020}, soit \SI{0.69}{\metre\per\second}. Sur la
 plage, la vitesse de marche libre est celle de
 Weidmann~\cite{weidmann1993}, \SI{1.34}{\metre\per\second}, sur sol mouillé
-comme sur sol sec. Le temps de relaxation vaut \SI{0.5}{\second} sur les trois
-sols, comme chez Helbing et al.~\cite{helbing2000} : aucune source ne donne un
+comme sur sol sec : prévenus qu'un sol est glissant, des marcheurs gardent leur longueur de
+pas et augmentent leur cadence, sans ralentir~\cite{cham2009}. Le temps de relaxation vaut
+\SI{0.5}{\second} sur les trois sols, comme chez Helbing et al.~\cite{helbing2000} : aucune source ne donne un
 $\tau$ propre au carrelage mouillé, et un $\tau$ commun fait que le mouillé ne
 diffère du sec \emph{que} par l'adhérence, ce qui isole l'effet étudié. Le
 tableau~\ref{tab:milieux} résume ces valeurs.
@@ -160,29 +185,57 @@ tableau~\ref{tab:milieux} résume ces valeurs.
 \begin{table}[ht]
 \centering
 \caption{Paramètres des trois milieux, avant application du facteur de panique
-$\kappa=1{,}5$ à la vitesse. Le carrelage mouillé est une bande de
-\SI{3}{\metre} autour du bassin, remplacée par du sol sec dans la campagne
+$\kappa=1{,}5$ à la vitesse. $\mu g$ : adhérence du sol ; $a_{\max}$ : ce qu'il en reste
+pour manœuvrer, une fois retiré le frottement consommé par la marche. Le carrelage mouillé
+est une bande de \SI{3}{\metre} autour du bassin, remplacée par du sol sec dans la campagne
 témoin E1.}
 \label{tab:milieux}
-\begin{tabular}{lrrrl}
+\begin{tabular}{lrrrrl}
 \toprule
-Milieu & $s_m$ (\si{\metre\per\second}) & $\tau$ (\si{\second})
-& $a_{\max}$ (\si{\metre\per\second\squared}) & Sources \\
+Milieu & $s_m$ & $\tau$ & $\mu g$ & $a_{\max}$ & Sources \\
+& (\si{\metre\per\second}) & (\si{\second}) & (\si{\metre\per\second\squared})
+& (\si{\metre\per\second\squared}) & \\
 \midrule
-Eau, petit bain & 0,69 & 0,5 & 1,67 & \cite{shirvani2020}, hypothèse de poids apparent \\
-Carrelage mouillé & 1,34 & 0,5 & 3,3 & \cite{weidmann1993,kendzior2023} \\
-Sol sec & 1,34 & 0,5 & 5,9 & \cite{weidmann1993,kendzior2023} \\
+Eau, petit bain & 0,69 & 0,5 & 1,67 & 1,67 & \cite{shirvani2020}, hypothèse de poids apparent \\
+Carrelage mouillé & 1,34 & 0,5 & 3,3 & 1,34 & \cite{weidmann1993,kendzior2023,beschorner2016} \\
+Sol sec & 1,34 & 0,5 & 5,9 & 3,94 & \cite{weidmann1993,kendzior2023,beschorner2016} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Où se loge l'inertie.}
-À la vitesse souhaitée de panique, $U\approx\SI{2.01}{\metre\per\second}$,
-repartir de l'arrêt demande $U/\tau\approx\SI{4.0}{\metre\per\second\squared}$.
-C'est moins que les \SI{5.9}{\metre\per\second\squared} du sol sec, mais plus que
-les \SI{3.3}{\metre\per\second\squared} du mouillé : seul le mouillé écrête
-l'accélération, et un agent n'y peut ni freiner ni tourner aussi vite qu'il le
-voudrait. Ce contraste porte l'effet d'inertie de la problématique.
+\paragraph{Où se loge l'inertie et critère adimensionnel de saturation.}
+À la vitesse souhaitée de panique, $U=\kappa s_m\approx\SI{2.01}{\metre\per\second}$,
+deux nombres sans dimension situent le régime de chaque sol :
+\begin{equation}
+\label{eq:nombre-inertie}
+\Pi_{\text{rel}} = \frac{U}{\tau\,a_{\max}},
+\qquad
+\Pi_{\text{frein}} = \frac{U}{2 T\,a_{\max}},
+\qquad\text{avec}\quad a_{\max}=(\mu-\mu_{\text{m}})\,g.
+\end{equation}
+Le premier compare la relance demandée depuis l'arrêt, $U/\tau\approx\SI{4.02}{\metre\per\second\squared}$,
+à l'adhérence disponible. Sur sol sec ($a_{\max}=\SI{3.94}{\metre\per\second\squared}$,
+$\Pi_{\text{rel}}\approx\num{1.02}$), seul le tout début de la relance est écrêté ; sur
+carrelage mouillé ($a_{\max}=\SI{1.34}{\metre\per\second\squared}$,
+$\Pi_{\text{rel}}\approx\num{3.00}$), l'agent repart à accélération constante jusqu'à
+$v_1=U-a_{\max}\tau=\SI{1.34}{\metre\per\second}$ et subit par rapport à une relaxation non
+saturée un retard cinématique exact de
+\begin{equation}
+\label{eq:perte-relance}
+\Delta t_{\text{rel}} = \frac{(U-a_{\max}\tau)_+^2}{2\,a_{\max}\,U},
+\end{equation}
+soit \SI{0.33}{\second} par relance complète (contre \SI{0.1}{\milli\second} sur le sec).
+Le second nombre, $\Pi_{\text{frein}}$, compare la décélération cinématique $U^2/(2g_0)=U/(2T)\approx\SI{2.87}{\metre\per\second\squared}$
+requise pour s'arrêter sur la distance nominale de régulation $g_0=U T$ derrière un meneur à
+l'arrêt : sur le sec ($\Pi_{\text{frein}}\approx\num{0.73}<1$), la loi d'espacement suffit à
+retenir l'agent avant le contact ; sur le mouillé ($\Pi_{\text{frein}}\approx\num{2.14}>1$), la
+régulation sature et l'agent glisse jusqu'au contact, ce qui comprime la file. L'égalité
+$\Pi_{\text{frein}}=1$ prévoit un seuil critique
+$a_{\max}^*=U/(2T)\approx\SI{2.87}{\metre\per\second\squared}$ : c'est pourquoi un sol sans
+frottement de marche ($a_{\max}=\SI{3.3}{\metre\per\second\squared}$,
+$\Pi_{\text{frein}}\approx\num{0.87}<1$) restait presque insensible au mouillé, tandis que toute
+adhérence sous \SI{2}{\metre\per\second\squared} ($\Pi_{\text{frein}}\geq\num{1.44}$) densifie et
+ralentit la file devant la porte (section~\ref{sec:e4}).
 
 \subsection{Principe d'exclusion}
 \label{sec:exclusion}
@@ -265,7 +318,7 @@ capacité d'un agent :
   est libre de tout agent actif. Le site reste occupé jusque-là.
 \end{itemize}
 Les durées ne reposent sur aucune source : ce sont des hypothèses, dont
-l'influence doit être mesurée par balayage (E4). Un agent dont le centre franchit la ligne de la porte
+l'influence est mesurée par balayage en section~\ref{sec:e4}. Un agent dont le centre franchit la ligne de la porte
 passe dans l'état \emph{sorti}, qui est absorbant : il quitte la contrainte
 d'exclusion et le guidage, et ne peut plus gêner la porte. Son instant de
 sortie est interpolé sur la ligne. Le nombre d'agents dans chacun des quatre
@@ -273,9 +326,28 @@ sortie est interpolé sur la ligne. Le nombre d'agents dans chacun des quatre
 vérifiée à chaque pas (section~\ref{sec:validation}).
 
 Un module de chutes (glissade, bousculade, propagation en domino, relevage et
-contournement d'une personne à terre) existe dans le code. Il est désactivé dans toutes les
-simulations de ce rapport et ses taux ne sont pas calibrés : il n'intervient
-dans aucun résultat présenté.
+contournement d'une personne à terre), un module d'égouttage dynamique de l'eau emportée sur
+la plage et un bruit de marche d'Ornstein--Uhlenbeck existent dans le code en options
+facultatives (\texttt{null} par défaut). La référence les laisse désactivés afin d'isoler le
+mécanisme inertiel sans paramètres non sourcés ; leur effet est discuté à part en
+sections~\ref{sec:e4} et~\ref{sec:conclusion}.
+
+\paragraph{Bilan de capacité à deux étages.}
+En reliant la sortie du bassin à la porte, la plage couple en série une source de flux borné
+$Q_{\text{ext}}(t)\leq N_{\text{éch}}/T_{\text{éch}} + n_{\text{reb}}(t)/T_{\text{reb}}$
+(environ \SI{2.74}{pers\per\second} en régime alimenté dans la géométrie de référence) et un
+goulot de capacité $Q_{\text{porte}}(b)$. L'égalité $Q_{\text{porte}}(b_c)=Q_{\text{ext}}$
+définit une largeur critique
+\begin{equation}
+\label{eq:largeur-critique}
+b_c = \frac{Q_{\text{ext}}}{J_{s,\text{sat}}},
+\end{equation}
+autour de \SIrange{0.9}{1.0}{\metre} (sous \SI{0.9}{\metre}, l'exclusion de disques de rayon
+$r=\SI{0.2}{\metre}$ impose en outre une file unique de débit maximal théorique
+$q_1=U/(2r+T U)\approx\SI{1.82}{pers\per\second}$). Pour $b>b_c$, l'évacuation est limitée par
+l'extraction aquatique : la plage reste diluée et la porte absorbe les arrivées sans file
+durable. Pour $b<b_c$, la porte sature, une file remonte sur la plage et l'adhérence du sol sous
+cette file gouverne directement le débit de sortie.
 
 \subsection{Hypothèses principales}
 
@@ -291,7 +363,8 @@ Les hypothèses à garder en tête pour lire les résultats sont les suivantes :
 \item les contacts sont des chocs mous sans frottement, et aucune force de
   compression n'est modélisée ;
 \item les durées de franchissement et le poids apparent dans l'eau sont des
-  hypothèses non sourcées, dont l'influence reste à mesurer par balayage ;
+  hypothèses non sourcées ; l'influence des durées sur les temps de sortie est
+  chiffrée par balayage en section~\ref{sec:e4} ;
 \item le délai, la portée et le seuil d'immobilité du déblocage sont aussi des
   hypothèses sans source ; la règle n'agit qu'en cas de blocage, une fois sur
   vingt évacuations de la référence, sans en changer les sorties ;

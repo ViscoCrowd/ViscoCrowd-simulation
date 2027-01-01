@@ -1,0 +1,16 @@
+$ viscocrowd balayer-piscine experiments/piscine.yaml --parametre n_agents --valeurs 50 100 150 200 --graines 1 2 3 4 5 6 7 8 9 10 --sortie data/finale/e4-population.json
+E4 — balayage de n_agents (pers)
+  nombre de baigneurs
+Parametres fixes hors YAML : aucun ; graines [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+Delta = mouille - temoin (meme piscine toute seche, meme graine) ; moyenne ± ecart
+non sortis : total sur les graines, mouille/temoin, a la fin de la duree
+chutes : moyenne par evacuation, toutes causes, mouille/temoin
+  valeur t100 mouille (s)     Delta t50 (s)     Delta t90 (s)    Delta t100 (s) Delta debit (pers/(m.s))  non sortis      chutes Delta t100 > 0
+      50     34.76 ± 1.36     0.335 ± 0.087     0.518 ± 0.187     0.454 ± 0.316    -0.014 ± 0.032         0/0     0.0/0.0        9/10
+     100     52.03 ± 1.92     0.469 ± 0.362     0.987 ± 0.681     0.717 ± 0.806    -0.023 ± 0.049         0/0     0.0/0.0        9/10
+     150     68.39 ± 2.75     0.482 ± 0.285     0.423 ± 0.350     0.593 ± 0.470    -0.011 ± 0.021         0/0     0.0/0.0        8/10
+     200     85.88 ± 1.99     0.339 ± 0.401     0.755 ± 0.726     0.871 ± 1.041    -0.017 ± 0.035         0/0     0.0/0.0        8/10
+Mesures graine par graine : data\finale\e4-population.json
+Temps d'execution : 5259.0 s
+
+# 5259.0 s, code 0

@@ -1,0 +1,13 @@
+$ viscocrowd etalonner-goulot experiments/goulot.yaml --agents 40 --graines 1 2 3 4 5 6 7 8 9 10
+E0, goulot sec — 40 agents, graines [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+Regimes par largeur : e ecoulement, b bouchage, i insuffisant, n non convergence.
+J_s comme Seyfried (premier au dernier passage) ; 80 % centraux : diagnostic.
+ b (m)   e/b/i/n  J_s simule (pers/(m.s))  80 % centraux   Seyfried N=40
+  0.80  10/0/0/0              1.70 ± 0.01    1.65 ± 0.02            1.77
+  0.90  10/0/0/0              1.84 ± 0.06    1.84 ± 0.06            1.91
+  1.00  10/0/0/0              2.02 ± 0.11    1.97 ± 0.08            2.08
+  1.10  10/0/0/0              2.12 ± 0.07    2.04 ± 0.04            1.93
+  1.20  10/0/0/0              1.96 ± 0.06    1.92 ± 0.07            1.81
+Temps d'execution : 435.7 s
+
+# 435.7 s, code 0

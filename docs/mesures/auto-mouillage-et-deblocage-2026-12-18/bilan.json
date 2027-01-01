@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "contexte": {
+    "code": {
+      "commit": "9f32297a58c20aebfd1ec22c65c17a6e682ea11f",
+      "modifications_locales": false,
+      "source": "git"
+    },
+    "sources_sha256": "5c4b1c64daa6f07f7113daec035c15b5333a3fb369711e197e2a0670f5d9c398",
+    "python": "3.12.10",
+    "plateforme": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "versions": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "pyyaml": "6.0.3"
+    }
+  },
+  "graines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "violation_paroi_max": 7.105427357601002e-15,
+  "volet_a_auto_mouillage": {
+    "temoin_sec": {
+      "t50_moy": 41.981,
+      "t100_moy": 70.575,
+      "dt50_moy": 0.0,
+      "dt50_std": 0.0,
+      "dt50_positifs": 0,
+      "dt100_moy": 0.0,
+      "dt100_std": 0.0,
+      "dt100_positifs": 0,
+      "flux_1_50_moy": 1.799,
+      "flux_50_100_moy": 1.749,
+      "fraction_mouillee_fin_moy": 0.0
+    },
+    "statique_3m": {
+      "t50_moy": 42.27,
+      "t100_moy": 71.055,
+      "dt50_moy": 0.288,
+      "dt50_std": 0.311,
+      "dt50_positifs": 8,
+      "dt100_moy": 0.479,
+      "dt100_std": 0.468,
+      "dt100_positifs": 8,
+      "flux_1_50_moy": 1.802,
+      "flux_50_100_moy": 1.738,
+      "fraction_mouillee_fin_moy": 0.0
+    },
+    "egouttage_seuil_005": {
+      "t50_moy": 46.067,
+      "t100_moy": 79.998,
+      "dt50_moy": 4.086,
+      "dt50_std": 0.474,
+      "dt50_positifs": 10,
+      "dt100_moy": 9.423,
+      "dt100_std": 0.638,
+      "dt100_positifs": 10,
+      "flux_1_50_moy": 1.581,
+      "flux_50_100_moy": 1.474,
+      "fraction_mouillee_fin_moy": 0.0572
+    },
+    "egouttage_seuil_015": {
+      "t50_moy": 46.056,
+      "t100_moy": 80.285,
+      "dt50_moy": 4.075,
+      "dt50_std": 0.171,
+      "dt50_positifs": 10,
+      "dt100_moy": 9.71,
+      "dt100_std": 0.657,
+      "dt100_positifs": 10,
+      "flux_1_50_moy": 1.582,
+      "flux_50_100_moy": 1.461,
+      "fraction_mouillee_fin_moy": 0.043
+    },
+    "statique_20m": {
+      "t50_moy": 45.785,
+      "t100_moy": 80.114,
+      "dt50_moy": 3.803,
+      "dt50_std": 0.322,
+      "dt50_positifs": 10,
+      "dt100_moy": 9.538,
+      "dt100_std": 0.709,
+      "dt100_positifs": 10,
+      "flux_1_50_moy": 1.596,
+      "flux_50_100_moy": 1.457,
+      "fraction_mouillee_fin_moy": 0.0
+    }
+  },
+  "volet_b_deblocage_bruit": {
+    "sec_sigma_0p00": {
+      "evacuations_completes": 10,
+      "non_sortis_par_graine": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "t100_completes_moy": 41.471,
+      "intervalle_max_moy": 1.787,
+      "p_bouchon_1s_moy": 0.0313
+    },
+    "mouille_sigma_0p00": {
+      "evacuations_completes": 10,
+      "non_sortis_par_graine": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "t100_completes_moy": 40.662,
+      "intervalle_max_moy": 1.818,
+      "p_bouchon_1s_moy": 0.0364
+    },
+    "sec_sigma_0p10": {
+      "evacuations_completes": 10,
+      "non_sortis_par_graine": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "t100_completes_moy": 41.5,
+      "intervalle_max_moy": 1.75,
+      "p_bouchon_1s_moy": 0.0263
+    },
+    "mouille_sigma_0p10": {
+      "evacuations_completes": 10,
+      "non_sortis_par_graine": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "t100_completes_moy": 41.335,
+      "intervalle_max_moy": 1.497,
+      "p_bouchon_1s_moy": 0.0192
+    },
+    "sec_sigma_0p20": {
+      "evacuations_completes": 10,
+      "non_sortis_par_graine": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "t100_completes_moy": 41.678,
+      "intervalle_max_moy": 1.562,
+      "p_bouchon_1s_moy": 0.0182
+    },
+    "mouille_sigma_0p20": {
+      "evacuations_completes": 10,
+      "non_sortis_par_graine": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "t100_completes_moy": 41.655,
+      "intervalle_max_moy": 1.242,
+      "p_bouchon_1s_moy": 0.0121
+    }
+  }
+}

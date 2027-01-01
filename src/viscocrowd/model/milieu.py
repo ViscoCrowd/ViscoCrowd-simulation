@@ -225,6 +225,7 @@ def pas_libre_milieux(
     groupe_meneur: Callable[[np.ndarray], np.ndarray] | None = None,
     facteur_individuel: Callable[[State], np.ndarray] | None = None,
     vitesse_souhaitee: Callable[..., np.ndarray] | None = None,
+    perturbation: Callable[[State, float], np.ndarray] | None = None,
 ) -> VitesseLibre:
     """Vitesse libre d'agents guides sur des sols differents, pour `core.integrator`.
 
@@ -336,6 +337,12 @@ def pas_libre_milieux(
             if u.shape != (etat.n, 2):
                 raise ValueError(f"vitesse_souhaitee doit rendre ({etat.n}, 2), recu {u.shape}")
             exiger_fini("La navigation a rendu une vitesse non finie.", vitesse_souhaitee=u)
+        if perturbation is not None:
+            bruit = np.asarray(perturbation(etat, dt), dtype=float)
+            if bruit.shape != (etat.n, 2):
+                raise ValueError(f"perturbation doit rendre ({etat.n}, 2), recu {bruit.shape}")
+            exiger_fini("La perturbation a rendu une valeur non finie.", perturbation=bruit)
+            u = u + bruit
         return vitesse_libre(etat.v, u, tau[m], a_max[m], dt)
 
     return _vitesse

@@ -16,6 +16,7 @@ COMMANDES = (
     "bouchage",
     "diagramme_anime",
     "duel",
+    "ecretage",
     "panique",
     "pose_longue",
     "pression",

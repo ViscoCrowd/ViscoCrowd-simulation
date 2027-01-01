@@ -1,4 +1,4 @@
-# ViscoCrowd — raccourcis de developpement pour Windows (PowerShell)
+﻿# ViscoCrowd — raccourcis de developpement pour Windows (PowerShell)
 # Equivalent multiplateforme du Makefile pour les environnements PowerShell.
 
 Set-StrictMode -Version Latest
@@ -151,6 +151,8 @@ switch ($Command) {
             "--image", "data/demo/trainee.png", "--instant", "40") -MoreArgs @()
         Invoke-Py -BaseArgs @("-m", "viscocrowd.cli", "attente", "data/demo/plage-glissante.npz",
             "--image", "data/demo/attente.png") -MoreArgs @()
+        Invoke-Py -BaseArgs @("-m", "viscocrowd.cli", "ecretage", "data/demo/plage-glissante.npz",
+            "--image", "data/demo/ecretage.png", "--style", "rapport") -MoreArgs @()
         Invoke-Py -BaseArgs @("-m", "viscocrowd.cli", "simuler", $Demo, "--sortie", "data/demo/plage-adherente.npz",
             "--fixer", "adherence_mouille=3.3") -MoreArgs @()
         Invoke-Py -BaseArgs @("-m", "viscocrowd.cli", "bouchons", "data/demo/plage-glissante.npz",

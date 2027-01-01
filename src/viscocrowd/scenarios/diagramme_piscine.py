@@ -168,6 +168,11 @@ def ajouter_commande(sous) -> None:
     commande.add_argument("--pas-classe", type=float, default=0.25, help="pers/m^2")
     commande.add_argument("--sortie", type=Path, help="bilan JSON, series et classes")
     commande.add_argument("--figure", type=Path, help="dossier ou ecrire la figure")
+    commande.add_argument(
+        "--nom-figure",
+        default="fig09_diagramme_piscine",
+        help="nom de base du PNG produit avec --figure (sans extension)",
+    )
     commande.set_defaults(fonction=commande_diagramme)
 
 
@@ -205,7 +210,12 @@ def commande_diagramme(args) -> int:
         print(f"Diagramme refuse : {erreur}", file=sys.stderr)
         return 1
 
-    print(f"M8, piscine devant la porte — graines {graines}, fixes {fixes or 'aucun'}")
+    lieu = (
+        f"zone [{args.zone[0]:g}, {args.zone[1]:g}] x [{args.zone[2]:g}, {args.zone[3]:g}] m"
+        if args.zone
+        else "devant la porte"
+    )
+    print(f"M8, piscine ({lieu}) — graines {graines}, fixes {fixes or 'aucun'}")
     print("ecart-type = dispersion des etats, pas incertitude (points correles)")
     print(
         f"{'rho':>6} {'pts sec':>8} {'v sec':>14} {'pts mouille':>12} {'v mouille':>14} "
@@ -259,16 +269,19 @@ def commande_diagramme(args) -> int:
             "largeur_porte": ("porte", "m"),
             "largeur_mouillee": ("mouillé sur", "m"),
             "adherence_mouille": ("$a_{max}$ mouillé", "m/s²"),
+            "frottement_marche": ("RCOF", ""),
         }
         details = [
             f"{libelles.get(k, (k, ''))[0]} {v:g} {libelles.get(k, (k, ''))[1]}".strip()
             for k, v in fixes.items()
         ]
-        titre = (
-            f"Devant la porte de la piscine, plage sèche et plage mouillée, {len(graines)} graines"
+        entete = (
+            f"Sur la plage de la piscine ({lieu})" if args.zone else "Devant la porte de la piscine"
         )
+        titre = f"{entete}, plage sèche et plage mouillée, {len(graines)} graines"
         if details:
             titre += "\n" + ", ".join(details)
-        print(f"Figure : {figure_diagramme_piscine(classes, titre, args.figure)}")
+        chemin_fig = figure_diagramme_piscine(classes, titre, args.figure, nom=args.nom_figure)
+        print(f"Figure : {chemin_fig}")
     print(f"Temps d'execution : {time.perf_counter() - debut_calcul:.1f} s")
     return 0

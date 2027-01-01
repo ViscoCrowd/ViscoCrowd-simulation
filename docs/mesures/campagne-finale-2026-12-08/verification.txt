@@ -1,0 +1,90 @@
+== Provenance des bilans JSON
+  commit 8ef838eb08cfcffeee2dbe6d529c9165df84c3b7, modifications_locales = False, sources 9a958242d52e
+  1 provenance(s) distincte(s)
+
+== E0 : ecart moyen absolu de J_s a Seyfried (critere sur N = 40 et N = 20)
+  N = 60 : 2.8% (+3.1%, +0.0%, +3.7%, -0.5%, -6.6%) ; regimes e/b/i/n 10/0/0/0 10/0/0/0 10/0/0/0 10/0/0/0 10/0/0/0 -> (ajustement de T, non juge)
+  N = 40 : 5.7% (-4.0%, -3.7%, -2.9%, +9.8%, +8.3%) ; regimes e/b/i/n 10/0/0/0 10/0/0/0 10/0/0/0 10/0/0/0 10/0/0/0 -> rempli
+  N = 20 : 7.4% (-5.9%, -0.5%, -3.2%, +14.6%, -13.0%) ; regimes e/b/i/n 10/0/0/0 10/0/0/0 10/0/0/0 10/0/0/0 10/0/0/0 -> rempli
+
+== e1-e2 (comparaison principale), graine par graine : e3-frottement-marche, valeur 0,2
+  Dt50 : +0.469 ± 0.362 s, 9/10 du signe de la moyenne, p = 0.021 -> detecte
+        critere 2 : D a dt = +0.469 ; effet dt/2 = 0.004, dt/4 = 0.017 -> rempli ; pertinent (> 0.3 s) : oui
+  Dt90 : +0.987 ± 0.681 s, 9/10 du signe de la moyenne, p = 0.021 -> detecte
+  Dt100 : +0.717 ± 0.806 s, 9/10 du signe de la moyenne, p = 0.021 -> detecte
+        critere 2 : D a dt = +0.717 ; effet dt/2 = 0.047, dt/4 = 0.046 -> rempli ; pertinent (> 0.5 s) : oui
+
+== e1-e2-navigation, graine par graine : lecture-navigation (meme comparaison)
+  Dt50 : +0.759 ± 0.646 s, 9/10 du signe de la moyenne, p = 0.021 -> detecte
+  Dt90 : +1.657 ± 1.290 s, 9/10 du signe de la moyenne, p = 0.021 -> detecte  (non juge, #222)
+  Dt100 : +0.717 ± 0.889 s, 10/10 du signe de la moyenne, p = 0.002 -> detecte  (non juge, #222)
+
+== finale/e3-frottement-marche.json (frottement_marche, fixes {}, graines 1 a 10)
+      0.0 : Dt50 -0.014 ± 0.074 (7/10 > 0, p = 0.344) ; Dt100 -0.077 ± 0.167 (4/10 > 0, p = 0.754)
+      0.2 : Dt50 +0.469 ± 0.362 (9/10 > 0, p = 0.021) ; Dt100 +0.717 ± 0.806 (9/10 > 0, p = 0.021)
+     0.25 : Dt50 +1.220 ± 0.378 (10/10 > 0, p = 0.002) ; Dt100 +4.301 ± 2.361 (9/10 > 0, p = 0.021)
+
+== finale/e3-temps-espacement.json (temps_espacement, fixes {}, graines 1 a 10)
+     0.25 : Dt50 +0.401 ± 0.369 (9/10 > 0, p = 0.021) ; Dt100 +2.047 ± 1.050 (10/10 > 0, p = 0.002)
+     0.35 : Dt50 +0.469 ± 0.362 (9/10 > 0, p = 0.021) ; Dt100 +0.717 ± 0.806 (9/10 > 0, p = 0.021)
+      0.5 : Dt50 +0.428 ± 0.218 (10/10 > 0, p = 0.002) ; Dt100 +0.796 ± 0.638 (9/10 > 0, p = 0.021)
+
+== finale/e3-relaxation.json (relaxation, fixes {}, graines 1 a 10)
+      0.3 : Dt50 +0.568 ± 0.241 (10/10 > 0, p = 0.002) ; Dt100 +1.529 ± 1.002 (10/10 > 0, p = 0.002)
+      0.5 : Dt50 +0.469 ± 0.362 (9/10 > 0, p = 0.021) ; Dt100 +0.717 ± 0.806 (9/10 > 0, p = 0.021)
+      1.0 : Dt50 +0.015 ± 0.137 (6/10 > 0, p = 0.754) ; Dt100 +0.517 ± 1.203 (8/10 > 0, p = 0.109)
+
+== finale/e3-vitesse-mouille.json (vitesse_mouille, fixes {}, graines 1 a 10)
+      0.7 : Dt50 +1.600 ± 0.731 (10/10 > 0, p = 0.002) ; Dt100 +0.621 ± 0.953 (8/10 > 0, p = 0.109)
+
+== finale/e4-largeur-porte.json (largeur_porte, fixes {}, graines 1 a 10)
+      0.8 : Dt50 +0.288 ± 0.311 (8/10 > 0, p = 0.109) ; Dt100 +0.479 ± 0.468 (8/10 > 0, p = 0.109)
+      1.0 : Dt50 +0.501 ± 0.465 (10/10 > 0, p = 0.002) ; Dt100 +0.852 ± 0.600 (10/10 > 0, p = 0.002)
+      1.2 : Dt50 +0.469 ± 0.362 (9/10 > 0, p = 0.021) ; Dt100 +0.717 ± 0.806 (9/10 > 0, p = 0.021)
+      1.6 : Dt50 +0.626 ± 0.369 (9/10 > 0, p = 0.021) ; Dt100 +0.807 ± 0.877 (9/10 > 0, p = 0.021)
+
+== finale/e4-population.json (n_agents, fixes {}, graines 1 a 10)
+       50 : Dt50 +0.335 ± 0.087 (10/10 > 0, p = 0.002) ; Dt100 +0.454 ± 0.316 (9/10 > 0, p = 0.021)
+      100 : Dt50 +0.469 ± 0.362 (9/10 > 0, p = 0.021) ; Dt100 +0.717 ± 0.806 (9/10 > 0, p = 0.021)
+      150 : Dt50 +0.482 ± 0.285 (10/10 > 0, p = 0.002) ; Dt100 +0.593 ± 0.470 (8/10 > 0, p = 0.109)
+      200 : Dt50 +0.339 ± 0.401 (7/10 > 0, p = 0.344) ; Dt100 +0.871 ± 1.041 (8/10 > 0, p = 0.109)
+
+== finale/e4-mouille-porte-saturee.json (largeur_mouillee, fixes {'largeur_porte': 0.8}, graines 1 a 10)
+      3.0 : Dt50 +0.288 ± 0.311 (8/10 > 0, p = 0.109) ; Dt100 +0.479 ± 0.468 (8/10 > 0, p = 0.109)
+     20.0 : Dt50 +3.803 ± 0.322 (10/10 > 0, p = 0.002) ; Dt100 +9.538 ± 0.709 (10/10 > 0, p = 0.002)
+
+== finale/e4-adherence-porte-saturee.json (adherence_mouille, fixes {'largeur_porte': 0.8, 'largeur_mouillee': 20.0, 'frottement_marche': 0.0}, graines 1 a 10)
+      1.0 : Dt50 +6.523 ± 0.867 (10/10 > 0, p = 0.002) ; Dt100 +13.796 ± 1.622 (10/10 > 0, p = 0.002)
+      2.0 : Dt50 +0.920 ± 0.448 (10/10 > 0, p = 0.002) ; Dt100 +2.472 ± 0.509 (10/10 > 0, p = 0.002)
+      3.3 : Dt50 +0.051 ± 0.187 (6/10 > 0, p = 0.754) ; Dt100 +0.083 ± 0.408 (6/10 > 0, p = 0.754)
+
+== finale/e4-temoin-inertie.json (adherence_mouille, fixes {'largeur_porte': 0.8, 'frottement_marche': 0.0}, graines 1 a 10)
+      1.0 : Dt50 +0.517 ± 0.483 (9/10 > 0, p = 0.021) ; Dt100 +0.545 ± 0.546 (9/10 > 0, p = 0.021)
+      2.0 : Dt50 +0.163 ± 0.273 (8/10 > 0, p = 0.109) ; Dt100 +0.257 ± 0.358 (8/10 > 0, p = 0.109)
+
+== finale/m9-dt.json : ecart moyen apparie au pas de reference 0.01 s, en erreurs standard (critere : < 1)
+  dt 0.005  t50    brute +0.014 (0.10 ES) ; D +0.469 -> +0.474 (0.04 ES)
+  dt 0.005  t90    brute +0.037 (0.11 ES) ; D +0.987 -> +1.015 (0.13 ES)
+  dt 0.005  t100   brute +0.034 (0.06 ES) ; D +0.717 -> +0.763 (0.18 ES)
+  dt 0.005  debit  brute -0.002 (0.06 ES) ; D -0.023 -> -0.026 (0.20 ES)
+  dt 0.0025 t50    brute +0.026 (0.18 ES) ; D +0.469 -> +0.487 (0.15 ES)
+  dt 0.0025 t90    brute +0.043 (0.13 ES) ; D +0.987 -> +1.000 (0.06 ES)
+  dt 0.0025 t100   brute +0.038 (0.06 ES) ; D +0.717 -> +0.763 (0.18 ES)
+  dt 0.0025 debit  brute -0.002 (0.07 ES) ; D -0.023 -> -0.026 (0.20 ES)
+
+== finale/m9-dt-effet.json : ecart moyen apparie au pas de reference 0.01 s, en erreurs standard (critere : < 1)
+  dt 0.005  t50    brute -0.462 (1.54 ES) ; D +6.523 -> +6.093 (1.57 ES)  <- NON rempli
+  dt 0.005  t90    brute +0.130 (0.35 ES) ; D +12.874 -> +13.039 (0.43 ES)
+  dt 0.005  t100   brute +0.276 (0.64 ES) ; D +13.796 -> +14.039 (0.47 ES)
+  dt 0.005  debit  brute -0.007 (0.64 ES) ; D -0.429 -> -0.435 (0.43 ES)
+
+######## Confirmation sur les graines 11 a 20
+
+== finale-11-20/e3-frottement-marche.json (frottement_marche, fixes {}, graines 11 a 20)
+      0.0 : Dt50 +0.021 ± 0.027 (9/10 > 0, p = 0.021) ; Dt100 -0.013 ± 0.149 (6/10 > 0, p = 0.754)
+      0.2 : Dt50 +0.435 ± 0.151 (10/10 > 0, p = 0.002) ; Dt100 +0.632 ± 0.557 (9/10 > 0, p = 0.021)
+     0.25 : Dt50 +0.917 ± 0.424 (10/10 > 0, p = 0.002) ; Dt100 +3.009 ± 1.401 (10/10 > 0, p = 0.002)
+
+== finale-11-20/e4-mouille-porte-saturee.json (largeur_mouillee, fixes {'largeur_porte': 0.8}, graines 11 a 20)
+      3.0 : Dt50 +0.317 ± 0.306 (9/10 > 0, p = 0.021) ; Dt100 +0.030 ± 0.528 (5/10 > 0, p = 1.000)
+     20.0 : Dt50 +3.742 ± 0.696 (10/10 > 0, p = 0.002) ; Dt100 +8.887 ± 0.863 (10/10 > 0, p = 0.002)

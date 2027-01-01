@@ -247,3 +247,50 @@ pas** : les 100 simulations du 16 novembre et les 150 de #167, rejouées avec et
 frottement, sont identiques au bit près. L'accélération voulue reste sous le plafond réduit
 ([mesure](mesures/frottement-anneau-2026-12-01/)). Avec la navigation, une sonde sur 12 cas
 en trouve un qui diffère, de −0,004 m/s.
+
+---
+
+# En écoulement libre, sur la plage de la piscine (#124)
+
+L'anneau impose une densité stationnaire dans un couloir circulaire ; restait à mesurer ce qui
+se passe **sur la plage ouverte de la piscine elle-même**, loin de la porte, là où les baigneurs
+ont achevé leur relance au bord du bassin mais ne subissent pas encore la retenue du goulot
+(feuille de route, tâche B2).
+
+```bash
+viscocrowd diagramme-piscine experiments/piscine.yaml --graines 1 2 3 4 5 6 7 8 9 10 \
+  --recul 18 --zone 34 42 5 15.5 --fixer largeur_mouillee=20 \
+  --sortie data/m8/plage-libre.json
+```
+
+## Protocole et résultats du 18 décembre 2026
+
+Salle de Voronoï convexe `x ∈ [30 ; 48] m`, `y ∈ [0 ; 20,5] m` (`recul = 18 m`, à 2 m du bord
+droit du bassin). Zone de mesure `x ∈ [34 ; 42] m`, `y ∈ [5 ; 15,5] m` (8 × 10,5 m, centrée sur
+les deux flux convergents, à 6 m en amont de la porte et à 4 m des bords de la salle de Voronoï,
+donc exempte de l'approximation d'ouverture). Commit `9f32297`, `modifications_locales: false`,
+graines 1 à 10, 60 évacuations, violation maximale des parois 1,78 × 10⁻¹⁵ m. Script, bilan et
+figures : [`mesures/diagramme-plage-libre-2026-12-18/`](mesures/diagramme-plage-libre-2026-12-18/).
+
+| Configuration (mouillé sur 20 m) | Classe ρ (pers/m²) | Points sec / mouillé | v sec (m/s) | v mouillé (m/s) | v Weidmann | 1,5 × Weidmann |
+|---|---|---|---|---|---|---|
+| Référence (`a_max,eff` = 1,34 vs 3,94 m/s²) | 0,12 | 4 583 / 4 635 | 1,947 ± 0,155 | 1,978 ± 0,160 | 1,340 | 2,010 |
+| Très glissant (`a_max` = 1,0 m/s², RCOF = 0) | 0,12 | 4 585 / 4 858 | 1,946 ± 0,158 | 1,980 ± 0,201 | 1,340 | 2,010 |
+| Navigation locale (Moussaïd, τ = 0,20 s) | 0,12 | 3 793 / 4 083 | 1,796 ± 0,337 | 1,703 ± 0,472 | 1,340 | 2,010 |
+| Navigation locale (Moussaïd, τ = 0,20 s) | 0,38 | 67 / 39 | 2,024 ± 0,049 | 2,003 ± 0,015 | 1,328 | 1,993 |
+
+## Ce que cette mesure montre
+
+1. **Sur la plage ouverte, l'extraction aquatique empêche toute montée en densité.** Les échelles
+   et le rebord ne libèrent qu'environ 2,74 pers/s au total : traversant 8 m à ~2 m/s, une
+   dizaine de baigneurs seulement occupent simultanément la salle de 18 × 20,5 m. Sans retenue
+   de la porte, 100 % des instants de la référence (et 98,7 % avec la navigation) restent sous
+   0,25 pers/m². **Cela justifie a posteriori le recours à l'anneau** pour explorer les densités
+   de 0,5 à 4,5 pers/m² face à Weidmann : la piscine réelle n'atteint la branche congestionnée
+   qu'au voisinage immédiat d'une porte saturée.
+2. **Une fois la relance passée, le carrelage mouillé ne ralentit pas la marche libre.** Entre
+   `x = 34` et `42 m`, les vitesses réalisées sur sol mouillé (1,98 m/s, y compris à 1 m/s²)
+   valent 98 % de la vitesse de panique souhaitée (`1,5 × 1,34 = 2,01 m/s`), comme sur le sec
+   (1,95 m/s ; le léger écart de 0,03 m/s vient de l'espacement un peu plus grand laissé par la
+   relance plus lente au pied des échelles). C'est la preuve directe en 2D de ce qu'annonçait le
+   couloir 1D : à vitesse établie et en ligne droite, le plafond d'adhérence n'agit plus.

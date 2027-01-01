@@ -1,0 +1,18 @@
+M8 — Ecoulement libre sur la plage : zone [34, 42] x [5, 15.5] m, recul 18 m
+Commit : 9f32297a58c20aebfd1ec22c65c17a6e682ea11f (modifications_locales=False)
+Violation paroi max sur 60 evacuations : 1.776e-15 m
+
+== Cas : reference (points sec=4583, mouille=4635) ==
+   rho  pts sec           v sec  pts mouille       v mouille  v Weidmann   1.5*Weid
+  0.12     4583   1.947 ± 0.155         4635   1.978 ± 0.160       1.340      2.010
+
+== Cas : glissant_a1 (points sec=4585, mouille=4858) ==
+   rho  pts sec           v sec  pts mouille       v mouille  v Weidmann   1.5*Weid
+  0.12     4585   1.946 ± 0.158         4858   1.980 ± 0.201       1.340      2.010
+
+== Cas : navigation (points sec=3860, mouille=4122) ==
+   rho  pts sec           v sec  pts mouille       v mouille  v Weidmann   1.5*Weid
+  0.12     3793   1.796 ± 0.337         4083   1.703 ± 0.472       1.340      2.010
+  0.38       67   2.024 ± 0.049           39   2.003 ± 0.015       1.328      1.993
+
+Temps d'execution : 67.3 s
