@@ -11,6 +11,25 @@ Format : une entrée par décision, la plus récente en haut.
 
 ---
 
+## 2027-01-01 — Π_frein = 1 n'est pas un seuil : adhérences de 2 à 3,3 m/s² devant la porte saturée
+
+**Contexte.** Le § 2 du rapport annonçait que la régulation sature sous
+$a^* = U/(2T) = 2{,}87\text{ m/s}^2$. Shaleena a relevé dans #244 qu'aucun calcul n'existait entre
+2 et $3{,}3\text{ m/s}^2$.
+
+**Mesure** ([`docs/mesures/adherence-intermediaire-2027-01-01/`](mesures/adherence-intermediaire-2027-01-01/README.md),
+prévisions écrites avant le calcul, graines 1 à 20) :
+- le freinage écrêté ne s'annule pas au-dessus de $a^*$ et ne saute pas en dessous : 0,05, 0,13,
+  0,21, 0,40, 0,85 puis $1{,}65\text{ pers}\cdot\text{s}$ de 3,3 à $2\text{ m/s}^2$ ;
+- $\Delta t_{100}$ croît sans saut, et la relance porte 90 % ou plus de l'écrêtage de 2 à
+  $3\text{ m/s}^2$ ;
+- l'effet n'est net sur les deux lots de graines qu'à partir de $2\text{ m/s}^2$.
+
+**Conclusion.** L'idée d'un seuil en $\Pi_{\text{frein}}$ est abandonnée. La décélération demandée
+vaut au plus $U/\tau = 4{,}02\text{ m/s}^2$ : relance et freinage peuvent être écrêtés dès que
+$a_{\max} < U/\tau$, soit $\Pi_{\text{rel}} > 1$. $\Pi_{\text{frein}}$ reste un ordre de grandeur
+du freinage nécessaire, pas un critère. La référence et ses chiffres ne changent pas.
+
 ## 2026-12-18 — Mesure directe des accélérations écrêtées, auto-mouillage de la porte et bruit dynamique
 
 **Statut.** Proposition documentée et mesurée sur dix graines (`modifications_locales: false`,
