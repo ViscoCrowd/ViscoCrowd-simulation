@@ -109,7 +109,7 @@ Ce que l'étude **ne dit pas** :
   trois appareils ; aucune surface intermédiaire n'a été essayée.
 - **La perception ne suit pas toujours la mesure.** La surface 3, au DCOF le plus bas, est jugée
   moins glissante que les surfaces 1 et 5. L'article écrit que « tous » les sujets perçoivent
-  comme glissantes les surfaces sous 0,34 ; les notes de son tableau 2 sont plus dispersées.
+  comme glissantes les surfaces sous 0,34 ; les notes qu'il publie sont plus dispersées.
 
 ### Probabilité de chute
 
