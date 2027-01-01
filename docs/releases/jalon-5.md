@@ -1,15 +1,15 @@
 # Jalon 5 — campagnes finales, diagramme fondamental et sensibilité
 
-Fiche préparée le 19 décembre 2026 pour la publication `jalon-5`. Conformément à
+Fiche préparée le 19 décembre 2026 et mise à jour le 1er janvier 2027 pour la publication `jalon-5`. Conformément à
 [CONTRIBUTING § 3.4](../../CONTRIBUTING.md#34-passer-de-dev-à-main), le tag annoté `jalon-5` et sa
 GitHub Release désigneront le commit exact de fusion de la PR `dev` → `main` (**Create a merge
-commit**, jamais squash), une fois la pile constitutive (#232 à #238) relue et intégrée dans `dev`.
+commit**, jamais squash), une fois les PR constitutives (#232 à #246 et la PR du rapport court) relues et intégrées dans `dev`.
 
 Ce jalon clôt l'ensemble des mesures et validations scientifiques `M1` à `M9` de la
 [spécification § 9](../superpowers/specs/2026-10-06-viscocrowd-design.md#9-jalons) sur la
 référence finale avec frottement de marche (`frottement_marche: 0.20`, figée dans `jalon-4.2`).
 La version contient également le rapport LaTeX complet du jalon 6 (sections 1 à 7, figures `fig01`
-à `fig11` et annexes A1 à A3), dont la relecture collective finale avant remise Moodle (R5/R6,
+à `fig11`, 19 pages hors annexes et annexes A à F), dont la relecture collective finale avant remise Moodle (R5/R6,
 5 janvier 2027) et les transparents de soutenance (R7, 18 janvier 2027) feront l'objet de la
 clôture du jalon 6.
 
@@ -36,7 +36,7 @@ clôture du jalon 6.
    `+0,44 ± 0,15 s` sur les graines 11 à 20), en accord sans paramètre ajusté avec la perte
    cinématique d'une relance écrêtée au sortir de l'eau (`Δ t_rel = 0,33 s`, `Π_rel = 3,00`).
 2. **Régime limité par la porte (`b = 0,8 m < b_c`) et auto-mouillage.** Lorsque le carrelage
-   mouillé de référence (`a_max = 1,34 m/s²`, `Π_frein = 2,14 > 1`) atteint la file de la porte
+   mouillé de référence (`a_max = 1,34 m/s²`, `Π_frein = 2,15`) atteint la file de la porte
    saturée, la porte perd **14 % de son débit** et `t100` s'allonge de **+9,54 ± 0,71 s** (`10/10`
    sur `1..10`, confirmé à `+8,89 ± 0,86 s`, `10/10` sur `11..20`). Même en partant d'une plage
    sèche hors de la bande de `3 m`, l'eau emportée par les baigneurs (`egouttage`) ne mouille que
@@ -46,7 +46,8 @@ clôture du jalon 6.
    **relance** (`47,56 ± 1,29 pers·s`) contre **13,0 %** en **freinage** (`7,10 ± 2,65 pers·s`,
    montant à `27,0 %` à `1 m/s²`), expliquant à la fois la baisse de vitesse à densité égale
    (`-20` à `-24 %` sur `fig09`) et la hausse de densité jusqu'à `3,9 pers/m²`. Aucun effet tampon
-   augmentant le débit n'est observé.
+   augmentant le débit n'est observé. Entre `2` et `3,3 m/s²` (#246), le freinage écrêté croît sans
+   saut et existe déjà au-dessus de `2,87 m/s²` : `Π_frein = 1` n'est pas un seuil.
 4. **Correctif physique du module exploratoire de chutes (#236).** Le branchement de
    `GestionnaireChutes.mettre_a_jour` sur la vitesse désirée effectivement régulée `U_eff` élimine
    94 % des glissades parasites à l'arrêt de la campagne de novembre (`6,9` chutes au lieu de
@@ -66,6 +67,13 @@ clôture du jalon 6.
 | #236 | Correctif du couplage physique de `chutes` sur `U_eff`, mode `--style rapport` de `viscocrowd ecretage` et remesure exploratoire sur 10 graines (`chutes-corrigee-2026-12-18`) |
 | #237 | Mise aux normes scientifiques (§ 6 du cahier des charges) des figures 10 et 11, justification multi-échelle du RCOF, covariance de Voronoï, complétion de l'annexe A2 et nettoyage typographique du PDF compilé |
 | #238 | Mise à jour de `README.md`, du registre `docs/livraisons.md`, du planning, de `make demo` (`ecretage.png`) et de ces notes de livraison `jalon-5` |
+| #239 | Contrôles du dépôt : verdicts publiés recalculés, scripts de mesure et liens |
+| #240 | `ecretage` refuse les archives dont la vitesse désirée ne se reconstruit pas |
+| #241 | Balayage du nombre d'échelles, de 0 à 8 |
+| #242 | Kendzior (2023) vérifié sur l'article : surfaces de laboratoire, ni sol de piscine ni sol sec |
+| #243 | Actions GitHub épinglées par SHA et durée des jobs bornée |
+| #244 | Relecture de #234 à #238 : `Π_frein` n'est plus présenté comme un critère, annexe A1 corrigée |
+| #246 | Adhérences de 2 à 3,3 m/s² devant la porte saturée, graines 1 à 20 |
 
 ## Validation du candidat
 
@@ -79,7 +87,7 @@ par les workflows GitHub Actions `CI` et `Rapport` (Ubuntu, Python 3.12, `requir
 | Tests lents (`pytest -m slow`, dont référence piscine et P6) | **12 passent** (`0` échec) |
 | Validation du moteur (`viscocrowd valider-moteur`) | code retour `0`, violation paroi `3,331 × 10⁻¹⁶ m`, remontée d'énergie `0,0 J`, recouvrement `1,00 × 10⁻⁶ m` (`0/1500` non convergé) |
 | Piscine de référence (`experiments/piscine.yaml`) | 100 baigneurs, inchangée au bit près depuis `jalon-4.2` (`test_reference_piscine.py`) |
-| Rapport LaTeX (`report/main.tex`, `pdflatex` + `bibtex` en CI) | compilation verte, 12 fichiers `.tex`, `62` labels, `45` références, `23` citations, `11` figures déclarées dans `experiments/manifeste.yaml` |
+| Rapport LaTeX (`report/main.tex`, `pdflatex` + `bibtex` en CI) | 19 pages hors annexes, sans référence manquante ; figures déclarées dans `experiments/manifeste.yaml` |
 | Conteneur Docker (`docker build` + `make valider` + provenance SHA) | vert en CI sur chaque PR de la pile |
 
 ## Reproduire cette version
