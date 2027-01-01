@@ -1,0 +1,60 @@
+commit 7c5b595, modifications_locales = False
+evacuations incompletes : 0
+
+== graines 1 a 10 : ecart apparie mouille - sec
+  1.00 m/s2 : Dt50  +6.52 ± 0.87 (10/10, p = 0.002) ; Dt100 +13.80 ± 1.62 (10/10, p = 0.002) ; debit -19.1 %
+  2.00 m/s2 : Dt50  +0.92 ± 0.45 (10/10, p = 0.002) ; Dt100  +2.47 ± 0.51 (10/10, p = 0.002) ; debit  -4.0 %
+  2.25 m/s2 : Dt50  +0.50 ± 0.37 (9/10, p = 0.021) ; Dt100  +1.50 ± 0.66 (10/10, p = 0.002) ; debit  -2.5 %
+  2.50 m/s2 : Dt50  +0.26 ± 0.37 (8/10, p = 0.109) ; Dt100  +0.68 ± 0.55 (9/10, p = 0.021) ; debit  -1.1 %
+  2.75 m/s2 : Dt50  +0.20 ± 0.27 (7/10, p = 0.344) ; Dt100  +0.39 ± 0.55 (8/10, p = 0.109) ; debit  -0.6 %
+  3.00 m/s2 : Dt50  -0.10 ± 0.33 (5/10, p = 1.000) ; Dt100  +0.01 ± 0.54 (6/10, p = 0.754) ; debit  +0.0 %
+  3.30 m/s2 : Dt50  +0.05 ± 0.19 (6/10, p = 0.754) ; Dt100  +0.08 ± 0.41 (6/10, p = 0.754) ; debit  -0.1 %
+
+== graines 11 a 20 : ecart apparie mouille - sec
+  1.00 m/s2 : Dt50  +6.14 ± 0.91 (10/10, p = 0.002) ; Dt100 +13.48 ± 1.65 (10/10, p = 0.002) ; debit -18.7 %
+  2.00 m/s2 : Dt50  +1.00 ± 0.66 (10/10, p = 0.002) ; Dt100  +2.38 ± 1.12 (10/10, p = 0.002) ; debit  -3.9 %
+  2.25 m/s2 : Dt50  +0.71 ± 0.47 (8/10, p = 0.109) ; Dt100  +1.21 ± 1.08 (8/10, p = 0.109) ; debit  -2.0 %
+  2.50 m/s2 : Dt50  +0.15 ± 0.27 (6/10, p = 0.754) ; Dt100  +0.44 ± 0.59 (8/10, p = 0.109) ; debit  -0.7 %
+  2.75 m/s2 : Dt50  +0.20 ± 0.47 (6/10, p = 0.754) ; Dt100  +0.34 ± 0.77 (7/10, p = 0.344) ; debit  -0.6 %
+  3.00 m/s2 : Dt50  -0.09 ± 0.40 (5/10, p = 1.000) ; Dt100  -0.14 ± 0.76 (5/10, p = 1.000) ; debit  +0.3 %
+  3.30 m/s2 : Dt50  -0.06 ± 0.24 (5/10, p = 1.000) ; Dt100  -0.33 ± 0.80 (2/10, p = 0.109) ; debit  +0.6 %
+
+== zone de la porte, graines 1 a 20 : duree ecretee (pers.s), moyenne ± ecart-type
+   sec : relance   0.00 ± 0.00 ; freinage   0.00 ± 0.00 (0/20 graines, 0.0 %) ; presence 330.1
+   1.0 : Pi_rel 4.02, Pi_frein 2.87, perte par relance 0.567 s ; relance  53.34 ± 3.08 ; freinage  18.76 ± 5.19 (20/20 graines, 25.7 %) ; presence 629.1
+   2.0 : Pi_rel 2.01, Pi_frein 1.44, perte par relance 0.127 s ; relance  23.76 ± 1.81 ; freinage   1.65 ± 0.72 (20/20 graines, 6.5 %) ; presence 362.5
+  2.25 : Pi_rel 1.79, Pi_frein 1.28, perte par relance 0.087 s ; relance  15.41 ± 1.33 ; freinage   0.85 ± 0.45 (20/20 graines, 5.3 %) ; presence 346.8
+   2.5 : Pi_rel 1.61, Pi_frein 1.15, perte par relance 0.057 s ; relance   8.97 ± 0.77 ; freinage   0.40 ± 0.24 (20/20 graines, 4.3 %) ; presence 335.9
+  2.75 : Pi_rel 1.46, Pi_frein 1.04, perte par relance 0.036 s ; relance   4.32 ± 0.35 ; freinage   0.21 ± 0.14 (18/20 graines, 4.7 %) ; presence 333.2
+   3.0 : Pi_rel 1.34, Pi_frein 0.96, perte par relance 0.022 s ; relance   1.40 ± 0.16 ; freinage   0.13 ± 0.09 (18/20 graines, 8.3 %) ; presence 329.5
+   3.3 : Pi_rel 1.22, Pi_frein 0.87, perte par relance 0.010 s ; relance   0.08 ± 0.04 ; freinage   0.05 ± 0.06 (13/20 graines, 39.5 %) ; presence 328.8
+
+== Dt/2 - Dt, graines 1 a 10 (erreur standard de l'ecart mouille - sec)
+  2.5 Dt50   +0.263 -> +0.100 (effet -0.163, erreur standard 0.118)
+  2.5 Dt100  +0.681 -> +0.404 (effet -0.277, erreur standard 0.175)
+  2.5 Ddebit -0.025 -> -0.014 (effet +0.011, erreur standard 0.007)
+  2.5 freinage ecrete : effet -0.014 pers.s
+  3.0 Dt50   -0.102 -> +0.070 (effet +0.171, erreur standard 0.103)
+  3.0 Dt100  +0.013 -> -0.021 (effet -0.035, erreur standard 0.172)
+  3.0 Ddebit +0.000 -> +0.002 (effet +0.001, erreur standard 0.007)
+  3.0 freinage ecrete : effet -0.015 pers.s
+
+== ecart maximal a la campagne finale, graines 1 a 10
+  1.0 mouille t50   4.2e-07
+  1.0 mouille t100  4.9e-07
+  1.0 mouille debit 4.2e-07
+  1.0 temoin  t50   4.5e-07
+  1.0 temoin  t100  4.7e-07
+  1.0 temoin  debit 4.6e-07
+  2.0 mouille t50   4.7e-07
+  2.0 mouille t100  4.7e-07
+  2.0 mouille debit 4.7e-07
+  2.0 temoin  t50   4.5e-07
+  2.0 temoin  t100  4.7e-07
+  2.0 temoin  debit 4.6e-07
+  3.3 mouille t50   4.8e-07
+  3.3 mouille t100  4.7e-07
+  3.3 mouille debit 4.3e-07
+  3.3 temoin  t50   4.5e-07
+  3.3 temoin  t100  4.7e-07
+  3.3 temoin  debit 4.6e-07
