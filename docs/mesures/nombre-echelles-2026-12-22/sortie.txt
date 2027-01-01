@@ -1,0 +1,31 @@
+commit 87c62d43668aaee30d7442605564e3ac491a88aa, modifications_locales = False
+100 evacuations, incompletes : 0, violation de paroi max 7.2e-16 m
+
+Mouille      t50 (s)          t100 (s)      sortis par une echelle (sur 100)
+  n = 0    32.31 +- 0.63    51.42 +- 1.38     0.00 +- 0.00
+  n = 2    32.25 +- 0.60    54.47 +- 2.58    29.00 +- 2.67
+  n = 4    31.96 +- 0.43    56.00 +- 3.48    53.20 +- 2.86
+  n = 6    31.96 +- 0.65    53.55 +- 2.96    62.90 +- 1.85
+  n = 8    31.83 +- 0.33    52.29 +- 1.13    70.80 +- 2.86
+
+Q1. n echelles contre 2, sur le mouille
+  n = 0  t50    0.06 +- 0.16 s ; positif 7/10, p = 0.344 : critere 1 non rempli
+  n = 0  t100  -3.04 +- 2.54 s ; positif 1/10, p = 0.021 : critere 1 rempli (exploratoire), pertinent
+  n = 4  t50   -0.29 +- 0.42 s ; positif 3/10, p = 0.344 : critere 1 non rempli
+  n = 4  t100   1.53 +- 4.27 s ; positif 5/10, p = 1.000 : critere 1 non rempli
+  n = 6  t50   -0.29 +- 0.42 s ; positif 1/10, p = 0.021 : critere 1 rempli (exploratoire), sous le seuil
+  n = 6  t100  -0.91 +- 4.28 s ; positif 2/10, p = 0.109 : critere 1 non rempli
+  n = 8  t50   -0.42 +- 0.56 s ; positif 3/10, p = 0.344 : critere 1 non rempli
+  n = 8  t100  -2.18 +- 2.37 s ; positif 2/10, p = 0.109 : critere 1 non rempli
+
+Q2. mouille - sec
+  n = 0  t50    0.25 +- 0.17 s ; positif 10/10, p = 0.002 : critere 1 rempli (exploratoire), sous le seuil
+  n = 0  t100   0.37 +- 0.38 s ; positif 9/10, p = 0.021 : critere 1 rempli (exploratoire), sous le seuil
+  n = 2  t50    0.31 +- 0.15 s ; positif 10/10, p = 0.002 : critere 1 rempli (exploratoire), pertinent
+  n = 2  t100   0.81 +- 1.86 s ; positif 7/10, p = 0.344 : critere 1 non rempli
+  n = 4  t50    0.31 +- 0.19 s ; positif 9/10, p = 0.021 : critere 1 rempli (exploratoire), pertinent
+  n = 4  t100   0.72 +- 0.84 s ; positif 9/10, p = 0.021 : critere 1 rempli (exploratoire), pertinent
+  n = 6  t50    0.40 +- 0.16 s ; positif 10/10, p = 0.002 : critere 1 rempli (exploratoire), pertinent
+  n = 6  t100   1.76 +- 2.11 s ; positif 10/10, p = 0.002 : critere 1 rempli (exploratoire), pertinent
+  n = 8  t50    0.33 +- 0.27 s ; positif 8/10, p = 0.109 : critere 1 non rempli
+  n = 8  t100   0.54 +- 0.62 s ; positif 9/10, p = 0.021 : critere 1 rempli (exploratoire), pertinent
