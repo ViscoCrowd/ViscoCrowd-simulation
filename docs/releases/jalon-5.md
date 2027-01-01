@@ -3,13 +3,13 @@
 Fiche préparée le 19 décembre 2026 et mise à jour le 1er janvier 2027 pour la publication `jalon-5`. Conformément à
 [CONTRIBUTING § 3.4](../../CONTRIBUTING.md#34-passer-de-dev-à-main), le tag annoté `jalon-5` et sa
 GitHub Release désigneront le commit exact de fusion de la PR `dev` → `main` (**Create a merge
-commit**, jamais squash), une fois les PR constitutives (#232 à #246 et la PR du rapport court) relues et intégrées dans `dev`.
+commit**, jamais squash), une fois les PR constitutives (#232 à #247) relues et intégrées dans `dev`.
 
 Ce jalon clôt l'ensemble des mesures et validations scientifiques `M1` à `M9` de la
 [spécification § 9](../superpowers/specs/2026-10-06-viscocrowd-design.md#9-jalons) sur la
 référence finale avec frottement de marche (`frottement_marche: 0.20`, figée dans `jalon-4.2`).
 La version contient également le rapport LaTeX complet du jalon 6 (sections 1 à 7, figures `fig01`
-à `fig11`, 19 pages hors annexes et annexes A à F), dont la relecture collective finale avant remise Moodle (R5/R6,
+à `fig11`, 18 pages hors annexes et annexes A à F), dont la relecture collective finale avant remise Moodle (R5/R6,
 5 janvier 2027) et les transparents de soutenance (R7, 18 janvier 2027) feront l'objet de la
 clôture du jalon 6.
 
@@ -74,20 +74,21 @@ clôture du jalon 6.
 | #243 | Actions GitHub épinglées par SHA et durée des jobs bornée |
 | #244 | Relecture de #234 à #238 : `Π_frein` n'est plus présenté comme un critère, annexe A1 corrigée |
 | #246 | Adhérences de 2 à 3,3 m/s² devant la porte saturée, graines 1 à 20 |
+| #247 | Rapport ramené à 18 pages hors annexes, détails en annexes D à F |
 
 ## Validation du candidat
 
-Mesurée les 18 et 19 décembre 2026 sous Python 3.12.10 (Windows 11, 32 cœurs logiques) et confirmée
-par les workflows GitHub Actions `CI` et `Rapport` (Ubuntu, Python 3.12, `requirements.lock.txt`).
+Mesurée les 1er et 2 janvier 2027 sous Python 3.12.10 (Windows 11), sur `dev` (`6bf7763`) réuni avec
+#243, #244, #246 et #247. À confirmer sur `dev` une fois ces quatre PR fusionnées, et par les workflows GitHub Actions `CI` et `Rapport` (Ubuntu, Python 3.12, `requirements.lock.txt`).
 
 | Contrôle | Résultat |
 |---|---|
-| Ruff et formatage (`ruff check .` et `ruff format --check .`) | conformes, 229 fichiers Python |
-| Tests rapides et invariants (`pytest -m "not slow"`) | **1 346 passent** (`0` échec) |
+| Ruff et formatage (`ruff check .` et `ruff format --check .`) | conformes, 243 fichiers |
+| Tests rapides et invariants (`pytest -m "not slow"`) | **1 355 passent** (`0` échec) |
 | Tests lents (`pytest -m slow`, dont référence piscine et P6) | **12 passent** (`0` échec) |
 | Validation du moteur (`viscocrowd valider-moteur`) | code retour `0`, violation paroi `3,331 × 10⁻¹⁶ m`, remontée d'énergie `0,0 J`, recouvrement `1,00 × 10⁻⁶ m` (`0/1500` non convergé) |
 | Piscine de référence (`experiments/piscine.yaml`) | 100 baigneurs, inchangée au bit près depuis `jalon-4.2` (`test_reference_piscine.py`) |
-| Rapport LaTeX (`report/main.tex`, `pdflatex` + `bibtex` en CI) | 19 pages hors annexes, sans référence manquante ; figures déclarées dans `experiments/manifeste.yaml` |
+| Rapport LaTeX (`report/main.tex`, `pdflatex` + `bibtex` en CI) | 18 pages hors annexes, sans référence manquante ; figures déclarées dans `experiments/manifeste.yaml` |
 | Conteneur Docker (`docker build` + `make valider` + provenance SHA) | vert en CI sur chaque PR de la pile |
 
 ## Reproduire cette version
