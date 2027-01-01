@@ -41,13 +41,10 @@ vite~\cite{helbing2000}.
 \subsection{Contexte scientifique}
 
 Les modèles de foule se rangent en deux grandes familles. Les approches
-\emph{continues} traitent la foule comme un fluide : une densité $\rho(\pos,t)$
-obéit à une loi de conservation, et la vitesse en chaque point dépend de la
-densité locale. Dans le modèle de Hughes~\cite{hughes2002}, chacun cherche le
-chemin de plus court temps de parcours compte tenu de la densité, ce qui conduit
-à une équation eikonale. Ces approches conviennent aux grandes foules, mais
-représentent mal un goulot de quelques personnes de large ou un point de
-franchissement qui ne laisse passer qu'une personne à la fois.
+\emph{continues} traitent la foule comme un fluide ; dans le modèle de
+Hughes~\cite{hughes2002}, chacun cherche le chemin de plus court temps compte tenu
+de la densité, ce qui conduit à une équation eikonale. Elles représentent mal un
+goulot de quelques personnes de large.
 
 Les approches \emph{particulaires}, que nous retenons, suivent chaque individu.
 Le modèle des forces sociales~\cite{helbing1995,helbing2000} en est la référence :
@@ -61,8 +58,7 @@ rien ne mesure.
 Maury et Venel~\cite{maury2008,maury2011} traitent au contraire le contact comme
 une \emph{contrainte} : les personnes sont des disques rigides, et la vitesse
 souhaitée est projetée sur l'ensemble des mouvements qui n'en font pas se
-recouvrir. Le non-recouvrement est garanti par construction, sans paramètre de
-raideur, et la congestion est traitée naturellement. C'est le cadre du cours,
+recouvrir. Le non-recouvrement ne demande aucun paramètre de raideur. C'est le cadre du cours,
 et c'est le nôtre. Nous y ajoutons l'inertie : le modèle de Maury et Venel est
 du premier ordre, alors que l'effet du carrelage mouillé passe justement par
 une accélération bornée. Nous reprenons donc le temps de relaxation des forces
@@ -81,17 +77,7 @@ marche dans l'eau de Shirvani et al.~\cite{shirvani2020}, sur les seuils de glis
 perçus pieds nus sur des surfaces mouillées par Kendzior~\cite{kendzior2023}, et sur le
 frottement que requiert un pas de marche, mesuré par Beschorner et al.~\cite{beschorner2016}.
 
-\subsection{Plan du rapport}
-
-La section suivante pose le modèle continu : état, guidage, milieux, exclusion
-et franchissements. La section~\ref{sec:discretisation} le discrétise, avec un
-schéma d'Euler semi-implicite et une projection itérative, et précise ce que ce
-schéma garantit. La section~\ref{sec:implementation} décrit l'organisation du
-code et la chaîne reproductible qui va de la configuration aux mesures. La
-section~\ref{sec:validation} valide le moteur et le modèle par des chiffres :
-cas analytiques, invariants physiques, sensibilité à la discrétisation et
-comparaison à la littérature. La section~\ref{sec:resultats} présente les
-campagnes, de l'étalonnage d'un goulot sec jusqu'à l'effet du sol mouillé dans la
-piscine, et la section~\ref{sec:conclusion} répond à la problématique et
-discute les limites du travail. Les annexes donnent la répartition des tâches
-dans le groupe et l'usage qui a été fait des outils.
+Les sections~\ref{sec:modelisation} à~\ref{sec:implementation} posent le modèle, le discrétisent
+et décrivent le code ; la section~\ref{sec:validation} les valide par des chiffres ; les
+sections~\ref{sec:resultats} et~\ref{sec:conclusion} présentent les campagnes et répondent à la
+question. Les annexes donnent la répartition des tâches, l'usage des outils et le détail des mesures.

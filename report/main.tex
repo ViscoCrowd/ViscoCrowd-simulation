@@ -42,7 +42,8 @@
 \newcommand{\densite}{\rho}
 \newcommand{\debit}{q}
 
-\sisetup{locale = FR, per-mode = symbol}
+% separate-uncertainty : écrire 0,47 ± 0,36 et non 0,47(36).
+\sisetup{locale = FR, per-mode = symbol, separate-uncertainty = true}
 
 % =============================================================================
 
@@ -67,6 +68,11 @@
 \input{sections/00-resume}
 \end{abstract}
 
+% Sommaire court, sur la première page : le rapport est limité à 20 pages hors annexes.
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*{\l@section}{\@dottedtocline{1}{0em}{1.5em}}
+\makeatother
 \tableofcontents
 \newpage
 
@@ -92,5 +98,8 @@
 \input{sections/A1-repartition-taches}
 \input{sections/A2-outils}
 \input{sections/A3-banc-couloir}
+\input{sections/A4-complements-numeriques}
+\input{sections/A5-complements-validation}
+\input{sections/A6-complements-campagnes}
 
 \end{document}

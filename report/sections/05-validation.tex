@@ -1,68 +1,37 @@
 \section{Validation}
 \label{sec:validation}
 
-% Une simulation qui tourne n'est pas une simulation juste.
-% Cette section doit donner des NOMBRES, pas des impressions visuelles.
-
 \subsection{Validation du moteur sur un cas de référence}
 \label{sec:bille}
 
-Avant toute foule, le couple « pas semi-implicite et projection » est vérifié sur
-le cas de référence du module : une bille de rayon $r=\SI{0.05}{\metre}$ dans une
-boîte carrée de demi-côté $R=\SI{1}{\metre}$, qui tourne autour de son centre à
-la vitesse angulaire $\omega$, sous une gravité de \SI{9.81}{\metre\per\second\squared}.
-La bille part au repos en $(0{,}3\,;\,0{,}5)$~\si{\metre}. Chaque paroi est une
-contrainte dont la projection est exacte : ce banc isole le schéma en temps. Tous
-les chiffres ci-dessous sont reproduits par \texttt{viscocrowd valider-moteur}
-(\SI{57}{\second}), qui échoue si un critère dépasse son seuil.
+Avant toute foule, le couple « pas semi-implicite et projection » est vérifié sur le cas de
+référence du module : une bille de rayon $r=\SI{0.05}{\metre}$ dans une boîte carrée de demi-côté
+$R=\SI{1}{\metre}$, qui tourne à la vitesse angulaire $\omega$ sous la gravité. Tous les chiffres
+sont reproduits par \texttt{viscocrowd valider-moteur}, qui échoue si un critère dépasse son seuil.
 
 \paragraph{Respect de la contrainte.}
-À $\omega=\SI{1}{\radian\per\second}$, la plus forte violation des parois sur
-\SI{10}{\second} vaut \SI{2.2e-16}{\metre} pour $\dt=\SI{0.1}{\second}$ et
-\SI{0.01}{\second}, et \SI{3.3e-16}{\metre} pour $\dt=\SI{1e-3}{\second}$ :
-c'est la précision machine, quel que soit le pas, même cent fois trop grand.
-La position étant projetée à chaque pas, aucun pas ne peut laisser la bille
-hors de la boîte. La figure~\ref{fig:contrainte} trace la valeur absolue de
-l'écart à la paroi la plus contraignante. Les plateaux à \SI{1e-16}{\metre} sont
-les phases de contact, où la bille glisse le long d'une paroi ; les pics sont
-des phases de vol, où elle est à l'intérieur de la boîte.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.75\linewidth]{fig01_respect_contrainte}
-\caption{Écart à la paroi la plus contraignante, en valeur absolue, pour trois
-pas de temps. $R=\SI{1}{\metre}$, $r=\SI{0.05}{\metre}$,
-$\omega=\SI{1}{\radian\per\second}$ ; scénario déterministe, sans graine
-(manifeste : \texttt{fig01\_respect\_contrainte}).}
-\label{fig:contrainte}
-\end{figure}
+À $\omega=\SI{1}{\radian\per\second}$, la plus forte violation des parois sur \SI{10}{\second}
+vaut au plus \SI{3.3e-16}{\metre} pour $\dt=0{,}1$, $0{,}01$ et \SI{0.001}{\second} : c'est la
+précision machine, même avec un pas cent fois trop grand (figure~\ref{fig:contrainte}, en annexe).
 
 \paragraph{Dissipation.}
-Dans la boîte fixe ($\omega=0$), aucune paroi ne travaille : l'énergie mécanique
-ne peut que décroître. Elle vaut \SI{4.905}{\joule} au départ, soit $mgy_0$ pour
-$m=\SI{1}{\kilogram}$ et $y_0=\SI{0.5}{\metre}$, et \SI{-9.3195}{\joule} à la
-fin, soit $-mg(R-r)$ : la bille est au repos sur le fond. Sur les
-\SI{14.2245}{\joule} dissipés, l'essentiel part au premier impact, après
-\SI{1.45}{\metre} de chute à $\sqrt{2g\times\SI{1.45}{\metre}}\approx\SI{5.33}{\metre\per\second}$ :
-le choc mou annule la vitesse normale et son énergie cinétique, environ
-\SI{14.2}{\joule}. Le reste vient du schéma lui-même, qui perd
-$\frac12 m\dt^2 g^2\approx\SI{4.8e-5}{\joule}$ par pas en vol libre. La plus forte
-remontée d'énergie d'un pas au suivant est nulle (seuil : \SI{1e-12}{\joule}).
+Dans la boîte fixe, l'énergie mécanique ne peut que décroître. Elle passe de \SI{4.905}{\joule} à
+\SI{-9.3195}{\joule}, soit $-mg(R-r)$ : la bille est au repos sur le fond. L'essentiel part au
+premier choc, mou ; le schéma lui-même perd $\frac12 m\dt^2g^2\approx\SI{4.8e-5}{\joule}$ par pas
+en vol. Aucun pas ne fait remonter l'énergie.
 
 \paragraph{Entraînement solide.}
-Le sujet annonce qu'après dissipation, la bille se cale dans un coin et tourne
-avec la boîte. Le tableau~\ref{tab:entrainement} donne l'écart
-$\norm{\vit-\omega\pos^{\perp}}$ entre la vitesse de la bille et celle du solide,
-moyenné sur la dernière des \SI{20}{\second} simulées, avec
-$\dt=\SI{1e-3}{\second}$.
+Le sujet annonce qu'après dissipation, la bille se cale dans un coin et tourne avec la boîte. Le
+tableau~\ref{tab:entrainement} donne l'écart $\norm{\vit-\omega\pos^{\perp}}$ entre sa vitesse et
+celle du solide.
 
 \begin{table}[ht]
 \centering
-\caption{Écart à l'entraînement solide sur la dernière seconde. La dernière
-colonne est l'écart attendu pour une bille calée dans un coin, à
-$\rho=\sqrt2\,(R-r)=\SI{1.3435}{\metre}$ du centre, du seul fait de la
-discrétisation.}
+\caption{Écart à l'entraînement solide, moyenné sur la dernière des \SI{20}{\second} simulées,
+$\dt=\SI{1e-3}{\second}$. Dernière colonne : écart attendu pour une bille calée dans un coin, à
+$\rho=\sqrt2\,(R-r)=\SI{1.3435}{\metre}$ du centre, du seul fait de la discrétisation.}
 \label{tab:entrainement}
+\small
 \begin{tabular}{rrrr}
 \toprule
 $\omega$ (\si{\radian\per\second}) & $\omega^2R/g$ & Écart mesuré (\si{\metre\per\second})
@@ -76,106 +45,58 @@ $\omega$ (\si{\radian\per\second}) & $\omega^2R/g$ & Écart mesuré (\si{\metre\
 \end{tabular}
 \end{table}
 
-Trois comportements apparaissent (figure~\ref{fig:entrainement}). À
-$\omega=\SI{1}{\radian\per\second}$, la gravité domine d'un facteur dix : la bille
-dégringole de coin en coin, sans jamais être entraînée. À
-\SI{3}{\radian\per\second}, à la limite du régime centrifuge, elle reste plaquée
-par moments, avec un écart de \SI{6e-3}{\metre\per\second}, mais se détache
-périodiquement ; la moyenne dépend alors de la fenêtre retenue. À 5 et
-\SI{10}{\radian\per\second}, elle se cale dans un coin
-(figure~\ref{fig:trajectoire}) et l'écart devient constant.
+À \SI{1}{\radian\per\second}, la gravité domine et la bille dégringole de coin en coin ; à
+\SI{3}{\radian\per\second}, elle se détache par moments ; à 5 et \SI{10}{\radian\per\second}, elle
+se cale (figure~\ref{fig:entrainement}, et figure~\ref{fig:trajectoire} en annexe). Le critère du sujet a
+donc un domaine de validité, le régime centrifuge $\omega^2R/g\gtrsim1$, où la valeur suggérée
+$\omega=\SI{1}{\radian\per\second}$ n'est pas. L'écart résiduel vient de la vitesse relue, qui suit
+la corde de l'arc et non sa tangente, d'où $\omega^2\rho\,\dt/2$. Diviser le pas par deux le divise
+par deux : c'est une erreur d'ordre un.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.75\linewidth]{fig03_entrainement}
+\includegraphics[width=0.6\linewidth]{fig03_entrainement}
 \caption{Écart à la vitesse d'entraînement du solide pour quatre vitesses de
 rotation. $R=\SI{1}{\metre}$, $r=\SI{0.05}{\metre}$, $\dt=\SI{1e-3}{\second}$
 (manifeste : \texttt{fig03\_entrainement}).}
 \label{fig:entrainement}
 \end{figure}
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\linewidth]{fig04_trajectoire}
-\caption{Instantanés de la boîte et de la trajectoire de la bille à
-$\omega=\SI{5}{\radian\per\second}$ : la bille finit calée dans un coin
-(manifeste : \texttt{fig04\_trajectoire}).}
-\label{fig:trajectoire}
-\end{figure}
-
-Cet écart résiduel n'est pas un défaut d'entraînement. La vitesse relue sur un pas,
-$(\pos^{n+1}-\pos^n)/\dt$, suit la corde de l'arc parcouru, alors que la vitesse du
-solide est tangente : les deux font un angle $\omega\dt/2$, d'où un écart
-$\omega^2\rho\,\dt/2$. Le calcul retrouve la mesure à \SI{2e-7}{\metre\per\second}
-près (tableau~\ref{tab:entrainement}), et diviser le pas par deux divise l'écart par
-deux : \num{8.397e-3} et \SI{3.359e-2}{\metre\per\second} à
-$\dt=\SI{5e-4}{\second}$. C'est une erreur de consistance d'ordre un, qui tend
-vers zéro avec $\dt$.
-
-Le critère d'entraînement du sujet n'est donc pas faux, mais il a un domaine de
-validité, le régime centrifuge $\omega^2R/g\gtrsim1$, et la valeur suggérée
-$\omega=\SI{1}{\radian\per\second}$ n'y est pas. Les deux régimes sont testés
-séparément dans l'intégration continue.
-
 \subsection{Invariants du modèle de foule}
 \label{sec:invariants}
 
-Les invariants sont mesurés sur la piscine de référence, pendant les vingt évacuations de E1
-et E2 (dix graines, plage sèche et bande mouillée, $N=100$). À chacun des \num{102662}
-instants archivés, toutes les paires d'agents actifs et leurs distances aux murs sont
-contrôlées (\texttt{docs/mesures/invariants-piscine-2026-11-16/mesurer.py}).
-
-\begin{center}
-\begin{tabular}{lr}
-\toprule
-Grandeur & Mesure \\
-\midrule
-Recouvrement maximal entre deux agents & \SI{9.9996e-7}{\metre} \\
-Tolérance de la projection & \SI{1e-6}{\metre} \\
-Violation maximale des murs et du bord du bassin & \SI{7.2e-16}{\metre} \\
-Projections non convergées & 0 \\
-Agents sortis & 100 sur 100, dans les 20 évacuations \\
-Franchissements par agent & exactement 1 \\
-État conforme à la position (eau, bord, plage, sorti) & à chaque instant \\
-États sans retour en arrière & à chaque instant \\
-Sortis conformes aux instants de sortie enregistrés & à chaque instant \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-Le recouvrement atteint la tolérance sans la dépasser : c'est le critère d'arrêt de la
-projection, pas un défaut. La somme des effectifs par état vaut $N$ par construction, puisque
-chaque agent a toujours un état : ce n'est donc pas un contrôle. On confronte plutôt l'état de
-chaque agent à sa position (un nageur dans le bassin, un plagiste hors du bassin et avant la
-porte, un agent sur le bord à la position d'un site, un sorti au point extérieur), à l'ordre
-eau, bord, plage, sorti, et au nombre d'instants de sortie enregistrés à part. Échanger les
-états d'un nageur et d'un plagiste, ou ramener un sorti sur la plage, fait échouer ces
-contrôles. La violation des murs est au niveau de la précision machine, car
-chaque mur est une contrainte projetée exactement. Les mêmes contrôles tournent dans
-l'intégration continue sur une évacuation de 20 agents (\texttt{tests/test\_piscine\_scenario.py}).
+Les invariants sont contrôlés à chacun des \num{102662} instants archivés des vingt évacuations de
+E1 et E2 (dix graines, plage sèche et bande mouillée, $N=100$). Le recouvrement maximal vaut
+\SI{9.9996e-7}{\metre}, sous la tolérance de \SI{1e-6}{\metre} ; la violation maximale des murs et
+du bord du bassin, \SI{7.2e-16}{\metre}. Toutes les projections convergent, les 100 agents sortent
+dans les 20 évacuations, et chacun ne franchit le bord qu'une fois. L'état de chaque agent est
+conforme à sa position et ne revient jamais en arrière. Les mêmes contrôles tournent en intégration
+continue sur une évacuation de 20~agents.
 
 \subsection{Sensibilité à la discrétisation}
 \label{sec:sensibilite}
 
-\paragraph{Ordre du schéma.} Un agent seul part au repos sur un sol uniforme, avec
-$s=\SI{1}{\metre\per\second}$, $\tau=\SI{0.5}{\second}$ et sans saturation. La solution
-exacte est $x(t)=x_0+s\bigl[t-\tau(1-e^{-t/\tau})\bigr]$. À $t=\SI{2}{\second}$, l'erreur vaut
-\SI{1.894e-2}{\metre}, \SI{9.460e-3}{\metre} et \SI{4.728e-3}{\metre} pour $\dt=0{,}02$, $0{,}01$
-et \SI{0.005}{\second} : diviser le pas par deux divise l'erreur par deux (rapports
-\num{0.4995} et \num{0.4997}), ce qui est l'ordre un attendu.
+\paragraph{Ordre du schéma.} Un agent seul part au repos, sans saturation ; la solution exacte est
+$x(t)=x_0+s\bigl[t-\tau(1-e^{-t/\tau})\bigr]$. À \SI{2}{\second}, l'erreur vaut
+\num{1.894e-2}, \num{9.460e-3} et \SI{4.728e-3}{\metre} pour $\dt=0{,}02$, $0{,}01$ et
+\SI{0.005}{\second} : l'ordre un attendu.
 
-\paragraph{Pas de temps sur la piscine.} La référence est relancée à $\dt/2$ et $\dt/4$, sur
-les dix mêmes graines. Le tableau~\ref{tab:sensibilite-dt} donne l'écart apparié au pas de
-\SI{0.01}{\second}, à comparer à l'erreur standard entre graines (écart-type$/\sqrt{10}$).
-Pour un écart mouillé -- sec $\Delta$, c'est l'erreur standard de $\Delta$ lui-même qui compte.
+\paragraph{Pas de temps sur la piscine.} La référence est relancée à $\dt/2$ et $\dt/4$ sur les
+mêmes graines (tableau~\ref{tab:sensibilite-dt}). L'effet du pas reste au moins cinq fois plus
+petit que l'erreur standard entre graines : $\dt=\SI{0.01}{\second}$ suffit. Devant la porte
+saturée de la section~\ref{sec:e4}, avec le carrelage mouillé de la référence, l'effet de $\dt/2$
+reste sous une demi-erreur standard. À \SI{1}{\metre\per\second\squared}, $\Delta t_{50}$ passe de
+\num{6.52} à \SI{6.09}{\second}, soit 1,6 fois son erreur standard : il est publié au pas fin, comme
+le demandent nos critères.
 
 \begin{table}[ht]
 \centering
-\caption{Effet du pas de temps sur la piscine de référence : écart apparié moyen
-(écart-type) au pas de \SI{0.01}{\second}, dix graines. Reproduction :
-\texttt{viscocrowd balayer-piscine experiments/piscine.yaml -{}-parametre dt -{}-valeurs 0.01
-0.005 0.0025 -{}-graines 1 2 3 4 5 6 7 8 9 10}.}
+\caption{Effet du pas de temps sur la piscine de référence : écart apparié moyen (écart-type) au
+pas de \SI{0.01}{\second}, dix graines. $\Delta$ : écart mouillé -- sec. Reproduction :
+\texttt{viscocrowd balayer-piscine}, paramètre \texttt{dt} (plan \texttt{m9-dt} de
+\texttt{experiments/campagne-finale.yaml}).}
 \label{tab:sensibilite-dt}
+\small
 \begin{tabular}{lrrr}
 \toprule
 Grandeur & $\dt/2-\dt$ & $\dt/4-\dt$ & Erreur standard \\
@@ -189,144 +110,30 @@ $\Delta t_{100}$ (s) & 0,047 (0,167) & 0,046 (0,167) & 0,255 \\
 \end{tabular}
 \end{table}
 
-L'effet du pas reste au moins cinq fois plus petit que l'erreur standard, sur les grandeurs
-brutes comme sur les écarts $\Delta$ : le pas de \SI{0.01}{\second} suffit pour la comparaison
-principale. Dans la configuration où l'effet est le plus fort (plage à
-\SI{1}{\metre\per\second\squared} jusqu'à la porte saturée, sans frottement de marche,
-section~\ref{sec:e4}), diviser le pas par deux change $\Delta t_{100}$ de
-\SI{0.24}{\second} sur \SI{13.80}{\second}, et le débit de \num{0.006}~pers/(m$\cdot$s),
-moins d'une demi-erreur standard. $\Delta t_{50}$, lui, passe de \num{6.52} à
-\SI{6.09}{\second}, soit 1,6 fois son erreur standard. Comme le prévoient nos critères, il
-est publié au pas fin, et il reste positif sur les dix graines aux deux pas. Ce décalage
-n'est pas nouveau : la même configuration le donnait déjà avant l'ajout du frottement de
-marche. Avec le carrelage mouillé de la référence jusqu'à la même porte, $\Delta t_{50}$ et
-$\Delta t_{100}$ ne bougent que de \num{0.01} et \SI{0.10}{\second} à $\dt/2$ (\num{0.09} et
-\num{0.43} erreur standard), et le débit de 0,3 erreur standard.
-
-\paragraph{Effectif, graines et tolérance.} Le nombre de baigneurs varie de 50 à 200
-(tableau~\ref{tab:e4-population}) : $t_{100}$ croît de \SIrange{16.5}{17.2}{\second} par
-tranche de 50, et l'effet de la bande mouillée sur $t_{50}$ reste de \num{0.3} à
-\SI{0.5}{\second} à tous les effectifs. Chaque point est calculé sur dix graines : sur le goulot E0, trois graines
-déplaçaient l'écart à la mesure de Seyfried jusqu'à 4~points de pourcentage selon le triplet choisi.
-L'effet de la tolérance de projection sur la densité est mesuré en
-section~\ref{sec:mesure-densite} : aucun écart décelable entre \num{1e-7} et
-\SI{1e-6}{\metre}.
-
 \subsection{Comparaison à un résultat connu}
 \label{sec:comparaison}
 
-\paragraph{Débit de goulot.} Sur le protocole de Seyfried et
-al.~\cite{seyfried2009}, le temps d'espacement $T=\SI{0.35}{\second}$ a été choisi sur
-$N=60$ : l'écart moyen de \SI{2.8}{\percent} y est un ajustement. Sur les effectifs non
-utilisés pour le choisir, l'écart moyen au débit mesuré vaut \SI{5.7}{\percent} pour $N=40$
-et \SI{7.3}{\percent} pour $N=20$, sur dix graines, sous le seuil de \SI{10}{\percent} retenu
-dans nos critères de validation (section~\ref{sec:e0}). C'est une validation partielle : un seul protocole, en
-sol sec.
+\paragraph{Débit de goulot.} Sur le protocole de Seyfried et al.~\cite{seyfried2009}, le temps
+d'espacement $T$ a été choisi sur $N=60$. Sur les effectifs non utilisés pour le choisir, l'écart
+moyen au débit mesuré vaut \SI{5.7}{\percent} pour $N=40$ et \SI{7.3}{\percent} pour $N=20$, sous
+notre seuil de \SI{10}{\percent} (section~\ref{sec:e0}). C'est une validation partielle : un seul
+protocole, en sol sec.
 
 \paragraph{Diagramme fondamental.} La référence est la relation de Kladek reprise par
-Weidmann~\cite[\S\,4.31.1, p.~62]{weidmann1993},
+Weidmann~\cite[p.~62]{weidmann1993},
 \[
 v(D)=v_0\Bigl[1-\exp\Bigl(-\gamma\Bigl(\frac1D-\frac1{D_{\max}}\Bigr)\Bigr)\Bigr],
-\qquad v_0=\SI{1.34}{\metre\per\second},\ \gamma=\num{1.913}~\mathrm{P/m^2},\
-D_{\max}=\num{5.4}~\mathrm{P/m^2}.
+\quad v_0=\SI{1.34}{\metre\per\second},\ \gamma=\num{1.913}~\mathrm{P/m^2},\
+D_{\max}=\num{5.4}~\mathrm{P/m^2},
 \]
-Le débit $J=D\,v(D)$ y culmine à \num{1.225}~P/(s\,m) pour $D=\num{1.75}~\mathrm{P/m^2}$
-(p.~63--64) ; notre implémentation retrouve \num{1.22492} et \num{1.7507}. L'écart-type de
-\SI{0.26}{\metre\per\second} que Weidmann donne pour les vitesses (p.~53) décrit la
-dispersion entre piétons, pas une tolérance de validation. Ces relations valent « sans
-contrainte extérieure » (p.~64). Devant un goulot (figure~\ref{fig:diagramme-e0}) ou une
-porte saturée (figure~\ref{fig:diagramme-piscine}), la vitesse mesurée vaut environ la
-moitié de celle de Weidmann, mais ce n'est pas son domaine. Sur un anneau périodique en
-écoulement libre à plusieurs densités imposées (\texttt{docs/\allowbreak diagramme-fondamental.md}),
-la régulation $T=\SI{0.35}{\second}$ donne bien une vitesse qui baisse avec la densité, mais
-trop rapide : de 28 à \SI{33}{\percent} au-dessus de Weidmann entre \num{2.5} et \num{4}~P/m$^2$.
-En dessous, l'écart dépend du départ. Partis en voies, les agents gardent leur vitesse souhaitée
-jusqu'à \num{2}~P/m$^2$, où Weidmann a déjà perdu \SI{55}{\percent} ; partis en désordre, ils
-ralentissent, mais restent \SI{15}{\percent} au-dessus à \num{1}~P/m$^2$ et environ
-\SI{36}{\percent} à \num{1.5} et \num{2}~P/m$^2$. L'anneau n'est donc pas une validation : il
-montre une limite du modèle, où deux voisins côte à côte ne se freinent pas.
+dont le débit culmine à \num{1.225}~P/(s\,m) pour \num{1.75}~P/m$^2$. Elle vaut « sans contrainte
+extérieure » : un goulot n'en relève pas. Dans son domaine, sur un anneau périodique, notre foule
+ralentit bien avec la densité, mais pas assez : elle est 28 à \SI{33}{\percent} trop rapide entre
+\num{2.5} et \num{4}~P/m$^2$. C'est une limite du modèle, où deux voisins côte à côte ne se
+freinent pas, et non une validation.
 
-\subsection{Cohérence dimensionnelle}
+\paragraph{Cohérence dimensionnelle.}
 \label{sec:dimensions}
-
-Le tableau~\ref{tab:grandeurs} rassemble les grandeurs du scénario piscine de
-référence (\texttt{experiments/\allowbreak piscine.yaml}), avec leur unité et une échelle de
-comparaison. Toutes sont exprimées en unités SI dans le code, la configuration
-et les archives ; les densités et les débits comptent des personnes (pers).
-
-\begin{table}[ht]
-\centering
-\caption{Grandeurs du scénario de référence, unités et ordres de grandeur.}
-\label{tab:grandeurs}
-\small
-\begin{tabular}{p{5.4cm}rlp{4.4cm}}
-\toprule
-Grandeur & Valeur & Unité & Échelle de comparaison \\
-\midrule
-Rayon d'un agent $r$ & 0,2 & \si{\metre} & demi-largeur d'épaules \\
-Pas de temps $\dt$ & 0,01 & \si{\second} & $\tau/50$ \\
-Temps de relaxation $\tau$ & 0,5 & \si{\second} & \cite{helbing2000} \\
-Vitesse de marche $s$, plage & 1,34 & \si{\metre\per\second} & \cite{weidmann1993} \\
-Vitesse dans l'eau $s$ & 0,69 & \si{\metre\per\second} & environ la moitié de la marche \\
-Facteur de panique $\kappa$ & 1,5 & -- & $\kappa s\approx\SI{2.0}{\metre\per\second}$ sur la plage \\
-Frottement consommé par la marche $\mu_{\text{m}}$ & 0,20 & -- & \cite{beschorner2016} \\
-Accélération maximale, sec & 3,94 & \si{\metre\per\second\squared} & $(0{,}60-0{,}20)\,g$ \\
-Accélération maximale, mouillé & 1,34 & \si{\metre\per\second\squared} & $(0{,}34-0{,}20)\,g$ \\
-Accélération maximale, eau & 1,67 & \si{\metre\per\second\squared} & $\approx 0{,}34\,g\times 0{,}5$ \\
-Temps d'espacement $T$ & 0,35 & \si{\second} & jeu de \SI{0.7}{\metre} à \SI{2}{\metre\per\second} \\
-Durée de franchissement, rebord & 4,0 & \si{\second} & hypothèse \\
-Durée de franchissement, échelle & 2,0 & \si{\second} & hypothèse \\
-Portée de saisie d'un site & 0,25 & \si{\metre} & $1{,}25\,r$ \\
-Pas entre sites de rebord & 0,6 & \si{\metre} & $1{,}5$ diamètre \\
-Largeur de la porte $b$ & 1,2 & \si{\metre} & 3 diamètres \\
-Tolérance d'exclusion $\varepsilon$ & \num{1e-6} & \si{\metre} & $\num{5e-6}\,r$ \\
-Pas de la grille de guidage $h$ & 0,1 & \si{\metre} & $r/2$ \\
-Densité initiale dans le bassin & 0,32 & pers/\si{\metre\squared} & \\
-Densité maximale de Weidmann & 5,4 & pers/\si{\metre\squared} & \cite{weidmann1993} \\
-Densité géométrique maximale & 7,2 & pers/\si{\metre\squared} & $1/(2\sqrt3\,r^2)$ \\
-Débit spécifique maximal de Weidmann & 1,225 & pers/(\si{\metre\second}) & \cite{weidmann1993} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Homogénéité des équations.}
-Chaque relation du modèle est homogène :
-\begin{itemize}
-\item équation eikonale : $\norm{\nabla\varphi}$, en \si{\second\per\metre}, égale
-  $1/F$, inverse d'une vitesse ;
-\item relaxation : $(\vect{U}-\vit)/\tau$ est en
-  \si{\metre\per\second\squared}, comme $a_{\max}=\mu g$, où $\mu$ est sans
-  dimension ;
-\item régulation vitesse--espacement : $g/T$, un jeu sur un temps, est en
-  \si{\metre\per\second}, comme la vitesse souhaitée qu'il borne ;
-\item exclusion : $D_{ij}$, le recouvrement et la tolérance $\varepsilon$ sont
-  des longueurs ; la vitesse relue $(\pos^{n+1}-\pos^n)/\dt$ est en
-  \si{\metre\per\second} ;
-\item mesures : la densité de Voronoï $\sum_i |C_i\cap M|/(|C_i|\,|M|)$ est en
-  pers/\si{\metre\squared}, et le débit spécifique $\Delta N/(\Delta t\,b)$ en
-  pers/(\si{\metre\second}).
-\end{itemize}
-
-\paragraph{Ordres de grandeur.}
-Trois rapports d'échelle conditionnent le schéma :
-\begin{itemize}
-\item \emph{déplacement par pas} : à la vitesse maximale souhaitée,
-  $1{,}5\times\SI{1.34}{\metre\per\second}\times\SI{0.01}{\second}\approx\SI{2}{\centi\metre}$,
-  soit $r/10$. La configuration est refusée si ce déplacement dépasse $r/5$, et
-  la simulation s'arrête si le déplacement \emph{mesuré}, contacts compris, le
-  dépasse : un centre ne peut ainsi pas traverser le bord du bassin en un pas ;
-\item \emph{relaxation} : $\dt/\tau=0{,}02$, si bien que la relaxation est
-  résolue sur une cinquantaine de pas ;
-\item \emph{tolérance} : $\varepsilon/r=\num{5e-6}$. Un recouvrement résiduel
-  de cet ordre ne change l'aire occupée par une foule compacte que d'une part
-  relative de l'ordre de $\varepsilon/r$. L'effet de la tolérance sur la densité
-  au goulot a d'ailleurs été mesuré directement
-  (section~\ref{sec:mesure-densite}) : aucun écart décelable entre \num{1e-7} et
-  \SI{1e-6}{\metre}.
-\end{itemize}
-Enfin, le débit spécifique moyen à la porte de la piscine, \num{2.28}~pers/(\si{\metre\second})
-dans la campagne E1 (tableau~\ref{tab:e1}), dépasse le débit maximal de Weidmann,
-\num{1.225}~pers/(\si{\metre\second}) : cette référence décrit une marche libre, non une
-foule pressée devant une porte. Il est du même ordre que les débits de goulot mesurés par
-Seyfried et al.~\cite{seyfried2009}, de \num{1.6} à \num{2.0}~pers/(\si{\metre\second}),
-mais un peu au-dessus ; cet écart est discuté en section~\ref{sec:e1}.
+Toutes les grandeurs sont en unités SI dans le code, la configuration et les archives. Le
+tableau~\ref{tab:grandeurs}, en annexe, les rassemble avec leurs ordres de grandeur, et
+l'homogénéité de chaque relation y est vérifiée.

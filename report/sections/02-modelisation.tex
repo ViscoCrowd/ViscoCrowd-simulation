@@ -1,11 +1,8 @@
 \section{Modélisation}
 \label{sec:modelisation}
 
-Cette section décrit le modèle en temps continu, avant toute discrétisation :
-ce que représente chaque grandeur et ce que suppose chaque hypothèse. Le schéma
-programmé fait l'objet de la section~\ref{sec:discretisation}. Les grandeurs
-sont en unités SI, et les valeurs citées sont celles de la configuration de
-référence \texttt{experiments/piscine.yaml}.
+Cette section décrit le modèle en temps continu. Les grandeurs sont en unités SI, et les valeurs
+sont celles de la configuration de référence \texttt{experiments/piscine.yaml}.
 
 Le cadre est celui des modèles de foule à contraintes dures de Maury et
 Venel~\cite{maury2008,maury2011} : chaque personne cherche à suivre une vitesse
@@ -225,25 +222,12 @@ saturée un retard cinématique exact de
 \Delta t_{\text{rel}} = \frac{(U-a_{\max}\tau)_+^2}{2\,a_{\max}\,U},
 \end{equation}
 soit \SI{0.33}{\second} par relance complète (contre \SI{0.1}{\milli\second} sur le sec).
-Le second nombre, $\Pi_{\text{frein}}$, compare la décélération cinématique $U^2/(2g_0)=U/(2T)\approx\SI{2.87}{\metre\per\second\squared}$
-requise pour s'arrêter sur la distance nominale de régulation $g_0=U T$ derrière un meneur à
-l'arrêt : sur le sec ($\Pi_{\text{frein}}\approx\num{0.73}<1$), la loi d'espacement suffit à
-retenir l'agent avant le contact ; sur le mouillé ($\Pi_{\text{frein}}\approx\num{2.15}>1$), la
-régulation sature et l'agent glisse jusqu'au contact, ce qui comprime la file. Les deux nombres
-croissent comme $1/a_{\max}$ et franchissent l'unité à des adhérences voisines,
-$U/\tau\approx\SI{4.0}{\metre\per\second\squared}$ et
-$U/(2T)\approx\SI{2.9}{\metre\per\second\squared}$ : à eux seuls, ils ne départagent pas la relance
-et le freinage. Sans frottement de marche ($a_{\max}=\SI{3.3}{\metre\per\second\squared}$), la
-relance n'est presque plus écrêtée ($\Pi_{\text{rel}}\approx\num{1.22}$, soit
-\SI{0.01}{\second} perdu par relance d'après l'équation~\eqref{eq:perte-relance}) et le freinage
-ne l'est pas ($\Pi_{\text{frein}}\approx\num{0.87}$) : ce sol restait presque insensible au
-mouillé. Sous \SI{2}{\metre\per\second\squared} ($\Pi_{\text{rel}}\geq\num{2.0}$,
-$\Pi_{\text{frein}}\geq\num{1.44}$), la file devant la porte se densifie et ralentit. La mesure
-directe des accélérations écrêtées (section~\ref{sec:e4}) attribue l'essentiel de la perte de
-débit à la relance ; le freinage saturé compte pour \SI{13}{\percent} de l'écrêtage à la référence
-et \SI{27}{\percent} à \SI{1}{\metre\per\second\squared}, où il porte la hausse de densité. Faute
-de calcul entre \num{2} et \SI{3.3}{\metre\per\second\squared}, le seuil
-$\Pi_{\text{frein}}=1$ reste une prévision, non une mesure.
+Le second nombre compare à $a_{\max}$ la décélération constante
+$U^2/(2UT)=U/(2T)\approx\SI{2.87}{\metre\per\second\squared}$ qui arrêterait l'agent sur son jeu
+nominal $UT$, derrière un meneur à l'arrêt : il vaut \num{0.73} sur le sec et \num{2.15} sur le
+mouillé. C'est un ordre de grandeur, pas un seuil : la décélération que la loi demande va jusqu'à
+$U/\tau$, la même borne que pour la relance. Dès que $\Pi_{\text{rel}}>1$, relance et freinage
+peuvent donc être écrêtés, ce que la mesure confirme (section~\ref{sec:e4}).
 
 \subsection{Principe d'exclusion}
 \label{sec:exclusion}
@@ -259,16 +243,12 @@ D_{ij}(\pos)=\norm{\pos_j-\pos_i}-r_i-r_j\geq 0\ \ \forall\, i<j,\
 où $\Omega_i$ est la région accessible au centre de l'agent $i$ : le bassin
 réduit de son rayon pour un agent dans l'eau ; pour un agent sur la plage,
 l'ensemble des points de la plage et du couloir de la porte situés à une
-distance au moins $r_i$ de tout mur et du bord du bassin. Autour d'un coin
-saillant, montant de la porte ou coin du bassin, ce bord est donc un arc de
-cercle de rayon $r_i$ ; dans un coin rentrant de la salle, il reste un angle
-droit, puisque les deux murs y écartent le centre chacun de $r_i$. Une
-première version du code remplaçait cet arc par un angle vif aux montants de
-la porte : la foule s'y bloquait en arches statiques, sans que ce soit un
-comportement de foule.
+distance au moins $r_i$ de tout mur et du bord du bassin. Autour d'un montant de
+la porte ou d'un coin du bassin, ce bord est un arc de cercle de rayon $r_i$ ; un angle vif, dans
+une première version du code, bloquait la foule en arches statiques qui n'avaient rien de physique.
 
 \paragraph{$\admissible$ n'est pas convexe.}
-C'est le point délicat du modèle. Prenons deux disques de rayon $r$ tangents,
+Prenons deux disques de rayon $r$ tangents,
 centrés en $(-r,0)$ et $(r,0)$ : la configuration est admissible, et celle où
 les deux disques échangent leurs places l'est aussi. Leur milieu place pourtant
 les deux centres à l'origine, avec $D_{12}=-2r<0$. Chaque contrainte
@@ -312,33 +292,20 @@ capacité d'un agent :
   site libre l'occupe. Quand plusieurs couples (agent, site) sont possibles, ils
   sont servis du plus proche au plus éloigné, si bien que l'attribution dépend
   des positions et non de la numérotation des agents ;
-\item après cette attribution, un nageur immobile (moins de
-  \SI{1}{\milli\metre\per\second}) depuis \SI{2}{\second}, à moins de
-  \SI{0.65}{\metre} du point d'attente d'un site encore libre, le saisit : un
-  diamètre plus la portée, à bout de bras. Cette règle de déblocage défait les
-  réseaux serrés qui se forment à un diamètre du point d'attente d'une échelle,
-  où aucun nageur n'est à portée ; tant qu'aucun nageur n'est bloqué, elle ne
-  change rien ;
+\item un nageur immobile depuis \SI{2}{\second} à moins de \SI{0.65}{\metre} d'un site libre le
+  saisit aussi. Cette règle défait les réseaux serrés qui se forment devant une échelle ; elle n'a
+  agi qu'une fois sur vingt évacuations de la référence, sans en changer les sorties ;
 \item l'agent est immobilisé sur le bord pendant $T_k$, hors de la contrainte
   d'exclusion : \SI{4.0}{\second} pour se hisser sur le rebord,
   \SI{2.0}{\second} pour monter une échelle ;
 \item il est ensuite réintroduit sur la plage en $\vect{b}_k$ dès que ce point
   est libre de tout agent actif. Le site reste occupé jusque-là.
 \end{itemize}
-Les durées ne reposent sur aucune source : ce sont des hypothèses, dont
-l'influence est mesurée par balayage en section~\ref{sec:e4}. Un agent dont le centre franchit la ligne de la porte
-passe dans l'état \emph{sorti}, qui est absorbant : il quitte la contrainte
-d'exclusion et le guidage, et ne peut plus gêner la porte. Son instant de
-sortie est interpolé sur la ligne. Le nombre d'agents dans chacun des quatre
-états change, mais leur somme reste égale à $N$ ; cette conservation est
-vérifiée à chaque pas (section~\ref{sec:validation}).
+Les durées ne reposent sur aucune source : ce sont des hypothèses. Un agent qui franchit la ligne de
+la porte passe dans l'état \emph{sorti}, absorbant : il quitte l'exclusion et le guidage.
 
-Un module de chutes (glissade, bousculade, propagation en domino, relevage et
-contournement d'une personne à terre), un module d'égouttage dynamique de l'eau emportée sur
-la plage et un bruit de marche d'Ornstein--Uhlenbeck existent dans le code en options
-facultatives (\texttt{null} par défaut). La référence les laisse désactivés afin d'isoler le
-mécanisme inertiel sans paramètres non sourcés ; leur effet est discuté à part en
-sections~\ref{sec:e4} et~\ref{sec:conclusion}.
+Un module de chutes, un module d'égouttage et un bruit de marche existent en options, désactivées
+dans la référence faute de paramètres sourcés.
 
 \paragraph{Bilan de capacité à deux étages.}
 En reliant la sortie du bassin à la porte, la plage couple en série une source de flux borné
@@ -359,26 +326,13 @@ cette file gouverne directement le débit de sortie.
 
 \subsection{Hypothèses principales}
 
-Les hypothèses à garder en tête pour lire les résultats sont les suivantes :
 \begin{itemize}
-\item le modèle est plan, et chaque personne est un disque rigide de même
-  rayon ;
-\item la population est homogène : mêmes vitesses souhaitées, même
-  relaxation, même facteur de panique pour tous ;
-\item le milieu est constant par morceaux et lu sous le centre de l'agent ;
-\item le guidage est statique et ne voit ni les autres agents ni l'attente aux
-  sites ;
-\item les contacts sont des chocs mous sans frottement, et aucune force de
-  compression n'est modélisée ;
-\item les durées de franchissement et le poids apparent dans l'eau sont des
-  hypothèses non sourcées ; l'influence des durées sur les temps de sortie est
-  chiffrée par balayage en section~\ref{sec:e4} ;
-\item le délai, la portée et le seuil d'immobilité du déblocage sont aussi des
-  hypothèses sans source ; la règle n'agit qu'en cas de blocage, une fois sur
-  vingt évacuations de la référence, sans en changer les sorties ;
-\item le temps d'espacement $T$ est étalonné sur un goulot sec, à la marche
-  normale ; il est appliqué tel quel au facteur de panique $1{,}5$ et dans
-  l'eau. Ce transfert n'est pas neutre : au facteur $1{,}5$, le même goulot
-  écoule \num{2.04} au lieu de \num{1.84}~personnes par mètre et par seconde
-  (section~\ref{sec:e1}).
+\item le modèle est plan, la population homogène, et chaque personne est un disque rigide ;
+\item le guidage est statique : il ne voit ni les autres agents, ni l'attente aux sites ;
+\item les contacts sont des chocs mous sans frottement, sans force de compression ;
+\item les durées de franchissement, le poids apparent dans l'eau et la règle de déblocage n'ont pas
+  de source ;
+\item le temps d'espacement $T$, étalonné sur un goulot sec à la marche normale, est appliqué tel
+  quel à la panique et à l'eau. Ce transfert n'est pas neutre : au facteur $1{,}5$, le même goulot
+  écoule \num{2.04} au lieu de \num{1.84}~pers/(m$\cdot$s).
 \end{itemize}

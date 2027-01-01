@@ -1,0 +1,233 @@
+\section{Compléments numériques}
+\label{sec:annexe-numerique}
+
+\subsection{Choix de la méthode de projection}
+
+\paragraph{Jacobi plutôt que Gauss-Seidel.}
+La spécification initiale prévoyait des corrections successives, paire après
+paire (Gauss-Seidel). Celles-ci propagent l'information d'un contact à l'autre
+au sein d'un même balayage et demandent moins de balayages : 13 à 19 contre 35
+à 125, de 12 à 600 agents. Mais un balayage de Jacobi est une poignée
+d'opérations vectorisées NumPy, quand Gauss-Seidel impose une boucle Python
+paire par paire. Le critère retenu est le temps d'exécution
+(tableau~\ref{tab:jacobi-gs}). Cette justification vaut pour l'implémentation mesurée,
+pas comme supériorité générale de Jacobi : un portage compilé de Gauss-Seidel
+pourrait inverser la conclusion.
+
+\begin{table}[ht]
+\centering
+\caption{Durée d'une projection dans une boîte occupée à 20\,\%.}
+\label{tab:jacobi-gs}
+\begin{tabular}{rrrr}
+\toprule
+$N$ & Jacobi (ms) & Gauss-Seidel (ms) & Rapport \\
+\midrule
+12 & 1,46 & 2,66 & 1,8 \\
+100 & 1,51 & 3,69 & 2,4 \\
+600 & 7,87 & 16,08 & 2,0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Écart au minimiseur.}
+Le résultat n'est \emph{pas garanti égal à} la projection euclidienne
+$\proj{\admissible}(\pos^{\mathrm{libre}})$ de \eqref{eq:minimisation}. Des
+corrections répétées jusqu'à l'admissibilité cherchent une configuration
+\emph{admissible}, pas la \emph{plus proche} : aucune étape ne minimise le
+déplacement, et aucun balayage ne peut rapprocher deux disques qu'un balayage
+précédent a trop écartés. On le mesure en comparant les deux méthodes
+(tableau~\ref{tab:non-optimalite}) : aucune ne domine systématiquement l'autre.
+Ces comparaisons ne déterminent pas le minimiseur exact et ne constituent pas une
+preuve d'optimalité de l'une des méthodes. Cela n'exclut pas un résultat exact dans des cas particuliers, par
+exemple une paire isolée, corrigée exactement en un balayage. Nous parlons donc
+d'une \emph{configuration admissible obtenue par projections successives}, sans
+garantie générale d'optimalité euclidienne.
+
+\begin{table}[ht]
+\centering
+\caption{Déplacement total $\norm{\pos-\pos^{\mathrm{libre}}}$ (m) imposé par
+chaque méthode, et écart entre leurs solutions.}
+\label{tab:non-optimalite}
+\begin{tabular}{lrrr}
+\toprule
+Configuration & Jacobi & Gauss-Seidel & Écart (m) \\
+\midrule
+3 disques alignés & \num{1.4141e-2} & \num{1.4141e-2} & \num{4.5e-7} \\
+Triangle serré & \num{0.9999e-2} & \num{1.1770e-2} & \num{2.0e-3} \\
+Amas de 12 & \num{7.5924e-2} & \num{7.5044e-2} & \num{6.1e-3} \\
+Amas de 100 & \num{1.2109e-1} & \num{1.1924e-1} & \num{1.4e-2} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Accélération de Nesterov retardée.}
+Jacobi ne propage l'information que d'un contact par balayage. Pour un tas posé
+sur le sol, où la contrainte « le sol retient tout » doit remonter de proche en
+proche, il fallait de 642 à plus de 3000 balayages, et 716 projections sur 1500
+échouaient sur un tas de 36 disques. On accélère par extrapolation
+de type Nesterov~\cite{nesterov1983,beck2009}, sans transposer à notre problème
+non convexe les garanties de convergence de ces méthodes convexes :
+\[
+\vect{y}^{k}=\pos^{k}+\beta_k\,(\pos^{k}-\pos^{k-1}),\qquad
+\beta_k=\frac{m}{m+3}\ \text{avec}\ m=k-80\ \text{si}\ k>80,\quad
+\beta_k=0\ \text{sinon},
+\]
+le balayage partant de $\vect{y}^k$ au lieu de $\pos^k$. Ici, $k$ désigne le rang
+depuis la dernière recherche de paires : il repart à zéro lorsque la liste des
+voisins est renouvelée, indépendamment du budget total de balayages.
+L'extrapolation écarte
+cependant les disques au-delà du contact, et ce jeu est définitif puisque les
+corrections ne font qu'écarter : relu comme vitesse, il devient un rebond
+artificiel. Elle n'est donc allumée qu'après 80 balayages, avec une rampe qui
+repart de zéro : un choc résolu avant ce seuil évite cet artefact d'extrapolation, et
+seules les longues chaînes de contacts sont accélérées. Le rang 80 est un
+compromis mesuré entre vitesse et respect du choc mou (tableau~\ref{tab:nesterov}) :
+2,2 fois le temps de projection pour une restitution 1100 fois plus faible.
+Ce choix et celui de Jacobi ont été validés collectivement par le groupe.
+
+\begin{table}[ht]
+\centering
+\caption{Rang de déclenchement de l'extrapolation. Restitution : énergie
+cinétique résiduelle après un choc, rapportée à l'énergie d'arrivée, pire cas sur
+des chaînes de 3 à 32 disques et un triangle. Balayages et temps : tas de 64
+disques.}
+\label{tab:nesterov}
+\begin{tabular}{rrrr}
+\toprule
+Rang & Pire restitution & Balayages & Temps (s) \\
+\midrule
+0 & \num{1.0e-3} & 91 & 5,3 \\
+20 & \num{4.3e-5} & 113 & -- \\
+40 & \num{2.9e-5} & 134 & 8,3 \\
+80 (retenu) & \num{9.0e-7} & 168 & 11,7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Limites connues du schéma}
+
+\begin{itemize}
+\item \textbf{Vitesse parasite liée à la tolérance.} La projection s'arrête dès
+  que le recouvrement passe sous $\varepsilon$. Au pas suivant, une poussée
+  infime le fait repasser au-dessus, et un balayage le corrige au-delà de ce
+  qu'il était : la relecture \eqref{eq:relecture} transforme cet excès en une
+  vitesse sortante de 0,15 à 0,37 fois $\varepsilon/\dt$. Sans rien pour
+  l'amortir, trois disques lancés l'un vers l'autre sans frottement
+  s'écartent alors lentement : \SI{1.0e-3}{\metre} après \SI{1.6}{\second} à
+  $\varepsilon=\SI{1e-6}{\metre}$, \SI{4.1e-6}{\metre} à
+  $\varepsilon=\SI{1e-8}{\metre}$. Nous avions d'abord pris ce jeu pour un
+  défaut de position propre aux contacts mutuels, insensible à $\dt$ ; la mesure
+  de sa croissance linéaire et de sa proportionnalité à $\varepsilon$ l'a
+  requalifié. Dans le test de trois disques avec désir vers le centre, ce jeu
+  n'est pas observé ; cela ne garantit pas son absence dans toute foule.
+\item \textbf{Jeu local et densité.} Sur le tas, le jeu mesuré passe de
+  \SI{2.5e-5}{\metre} à \SI{5.0e-6}{\metre} quand $\dt$ passe de
+  \num{4e-3} à \SI{2e-3}{\second}. Cette observation ne s'étend pas au banc
+  de 60 agents comprimés puis arrêtés : la décroissance annoncée avec $\dt$
+  n'est pas reproduite lors de la revue. Sous macOS arm64, Python 3.14.4,
+  NumPy 2.5.3 et SciPy 1.18.1, le jeu moyen passe de \SI{7.576e-6}{\metre}
+  à \SI{4.272e-5}{\metre} pour $\dt=\SI{0.01}{\second}$ puis
+  \SI{0.005}{\second}. L'hypothèse de décroissance en $\dt^2$ a donc été retirée.
+  Le diagnostic qui la remplace perturbe la position initiale d'un agent de
+  \SI{1e-12}{\metre} : l'écart final dépasse \SI{1e-6}{\metre}, tout en
+  respectant la tolérance de non-recouvrement. Les 58 tests de projection,
+  diagnostic lent compris, passent sur les deux architectures examinées.
+  Cette sensibilité rend plausibles des effets d'arrondi, sans isoler leur
+  origine ni démontrer un chaos mathématique. Aucun ordre de convergence
+  n'est établi pour cette foule.
+  L'indicateur sans dimension
+  $2\times\text{jeu moyen}/\text{diamètre moyen}$ est de l'ordre de
+  \num{4e-5} au premier pas testé.
+  Son interprétation comme variation relative de densité suppose une dilatation
+  isotrope homogène, non vérifiée dans ce banc : seules les paires proches du
+  contact sont mesurées, sans densité de référence ni prise en compte des vides
+  entre groupes. Ce chiffre n'est donc pas une borne du biais de densité au goulot :
+  sa mesure directe et sa comparaison à l'incertitude inter-graines font l'objet de
+  l'annexe~\ref{sec:annexe-densite}.
+\item \textbf{Chaînes longues.} Seules accélérées, elles gardent une restitution
+  de l'ordre de \num{1e-6} de l'énergie d'arrivée.
+\item \textbf{Empilement maximal testé.} Sur les configurations denses étudiées,
+  au-delà d'environ \SI{75}{\percent} de surface occupée, la projection n'atteint
+  plus la tolérance dans le budget. Ce n'est pas un seuil universel de densité. L'échec est
+  compté, publié, et interdit l'archivage du résultat.
+\end{itemize}
+
+\subsection{Recherche des voisins}
+
+Le tableau~\ref{tab:voisins} compare la grille à la recherche exhaustive sur des
+nuages uniformes à \num{2}~personnes par mètre carré, avec $r=\SI{0.2}{\metre}$
+et une marge de \SI{0.1}{\metre}. Les deux méthodes rendent exactement les mêmes
+paires. Multiplier $N$ par quatre multiplie le temps de la grille par 1,8 à 4,4,
+le coût fixe d'un appel dominant aux petits effectifs, et celui de la recherche
+exhaustive par 14 à 23.
+
+\begin{table}[ht]
+\centering
+\caption{Durée moyenne d'une recherche de paires (Python 3.12, NumPy, poste
+Windows du groupe, 13 novembre 2026). Paires identiques pour les deux méthodes.}
+\label{tab:voisins}
+\begin{tabular}{rrrr}
+\toprule
+$N$ & Paires trouvées & Grille (ms) & Exhaustive (ms) \\
+\midrule
+100 & 78 & 0,11 & 0,12 \\
+400 & 302 & 0,19 & 2,8 \\
+1600 & \num{1295} & 0,52 & 46 \\
+6400 & \num{4986} & 2,3 & 664 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Dans la projection, les paires sont cherchées avec une marge de $r_{\min}/2$,
+et la liste sert à tous les balayages qui suivent. Les agents bougeant pendant
+ces balayages, une paire absente de la liste peut se créer : à la convergence, une
+vérification sans marge sur toutes les paires relance donc la recherche si
+besoin, dans le même budget de balayages (section~\ref{sec:discretisation}).
+
+\subsection{Densité de Voronoï et tolérance de projection}
+\label{sec:annexe-densite}
+
+Cette construction suppose une salle rectangulaire contenant tous les agents. Elle ne
+s'applique pas telle quelle à la salle du goulot, qui n'est pas convexe, ni au couloir
+ouvert en aval : écarter les agents sortis du rectangle créerait un faux mur, et la
+densité serait sous-estimée près de la coupe. La zone de mesure en reste donc éloignée
+(à \SI{0.2}{\metre} en amont du mur dans les campagnes de la section~\ref{sec:resultats}), sans
+quoi il faudrait découper les cellules par le vrai domaine.
+
+Un premier essai exploratoire compare la densité contre une paroi sur huit graines
+appariées, à des tolérances de projection de \num{1e-6} et \SI{1e-9}{\metre}
+(issue~10). La sensibilité des arrangements motive cette comparaison ; elle ne
+constitue pas une preuve de chaos. La première exécution rapporte une différence
+moyenne de \num{0.0146}~P/m$^2$, avec une erreur standard estimée de
+\num{0.034}~P/m$^2$. La revue sur macOS arm64 obtient respectivement
+\num{0.035154} et \num{0.059588}~P/m$^2$. Ces statistiques sont descriptives : deux
+erreurs standard sur huit graines ne donnent pas une borne garantie. Nous retenons donc
+un critère sans hypothèse de normalité, le test de permutation exact sur les huit
+différences appariées (les $2^8$ choix de signes) : il ne détecte pas de différence au
+seuil de \SI{5}{\percent}, avec $p=\num{0.633}$ et $p=\num{0.539}$ pour les deux
+exécutions. Ce test est exact sous l'hypothèse nulle d'échangeabilité des deux
+résultats d'une même graine, les graines étant indépendantes, c'est-à-dire de
+différences symétriques autour de zéro ; c'est plus que la seule égalité des moyennes.
+Une absence de différence détectée ne prouve pas l'absence d'effet.
+
+La campagne cible porte donc sur le goulot d'étranglement (\texttt{experiments/goulot.yaml},
+banc E0 de Seyfried et al.~\cite{seyfried2009}), dans l'entonnoir amont comprimé
+($x\in[6{,}0\,;\,7{,}8]\,\si{\metre}$, $y\in[1{,}5\,;\,3{,}5]\,\si{\metre}$,
+$\bar\densite\approx\num{3.93}$~P/m$^2$), sur dix graines appariées. Elle sépare deux
+questions.
+
+\emph{Tolérance.} Resserrer la tolérance de \num{1e-6} à \SI{1e-7}{\metre} donne un écart
+moyen de \num{-2.31e-5}~P/m$^2$ (erreur standard \num{8.76e-5}~P/m$^2$) et une valeur~$p$ de
+permutation exacte de \num{1.0}. L'écart maximal observé sur les dix graines est de
+\num{6.9e-4}~P/m$^2$ : sous la valeur nominale, la tolérance n'a aucun effet décelable sur
+la densité au goulot. Relâchée à \SI{1e-5}{\metre}, elle en a un : le décalage moyen de
+$+\num{0.0047}$~P/m$^2$ ($+\SI{0.12}{\percent}$, au plus \num{0.023}~P/m$^2$) est
+positif sur huit graines sur dix, assez pour être décelé ($p=\num{0.016}$). Il reste
+faible, mais il justifie de ne pas relâcher la tolérance nominale.
+
+\emph{Pas de temps.} Un pas raffiné ($\Delta t=\SI{0.005}{\second}$) donne un décalage moyen
+de $+\num{0.021}$~P/m$^2$ ($p=\num{0.270}$) : pas d'effet systématique décelable, mais une
+graine isolée s'écarte jusqu'à \num{0.13}~P/m$^2$, soit \SI{3.3}{\percent}.
+
+Ces valeurs sont des écarts maximaux observés sur dix graines, pas des bornes garanties.
+Elles répondent aux critères de clôture de l'issue~10.
