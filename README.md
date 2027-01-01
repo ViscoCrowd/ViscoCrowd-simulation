@@ -148,8 +148,9 @@ interruption, utiliser `viscocrowd campagne ... --sortie data/campagne`, puis la
 commande avec `--reprendre`. Le [guide des campagnes](docs/campagnes.md) décrit le plan,
 les graines, le contrôle de provenance et le suivi explicite des échecs.
 
-**Temps d'exécution mesuré le 19 décembre 2026** — la suite complète compte **1 358 tests**
-(`1 346` tests rapides et invariants + `12` scénarios `slow`). Sur le runner Linux parallélisé de
+La suite complète compte **1 366 tests** au 24 décembre 2026 (`1 354` tests rapides et
+invariants + `12` scénarios `slow`). **Temps d'exécution mesuré le 19 décembre 2026**, sur
+1 358 tests : sur le runner Linux parallélisé de
 la CI (`pytest -n auto --dist loadfile`), l'ensemble des tests rapides et des invariants physiques
 passe en moins de 3 minutes (environ 7 min 54 s en exécution séquentielle sur un seul processus
 sous Windows 11, Python 3.12.10), et les 12 scénarios `slow` passent en ~2 min sur 8 processus.
@@ -403,13 +404,13 @@ Matplotlib, par exemple TkAgg avec Tk installé. Le conteneur Docker configuré 
 | 3 | Champ de guidage eikonal + milieux (eau / mouillé / sec) | ✅ Publié ([`jalon-3`](https://github.com/ViscoCrowd/ViscoCrowd-simulation/releases/tag/jalon-3), 9 novembre) : Fast Marching, obstacles (#43/#49/#103), trois milieux sourcés et paramètres C6 figés (#109) |
 | 4 | Scénario piscine complet, franchissements à capacité unitaire | ✅ Publié ([`jalon-4`](https://github.com/ViscoCrowd/ViscoCrowd-simulation/releases/tag/jalon-4), [`jalon-4.2`](https://github.com/ViscoCrowd/ViscoCrowd-simulation/releases/tag/jalon-4.2)) : 4 états et sortie absorbante (#55, #105), montants arrondis (#125), déblocage (#131), contrôle P6 sur 11 configurations (#210), référence finale avec frottement de marche `0,20` (#214) |
 | 5 | Campagnes, diagramme fondamental, validation et sensibilité | ✅ Complet sur les branches de publication (#232–#238, fiche [`docs/releases/jalon-5.md`](docs/releases/jalon-5.md)) : étalonnage E0 (`T = 0,35 s`, écart `2,8 %` sur `N = 60`, `5,7 %` et `7,3 %` hors ajustement), campagne finale M7 et confirmation sur les graines 11 à 20 (#232), diagrammes M8 sur goulot, porte saturée, anneau et plage libre + carte d'écrêtage (#234–#235), sensibilité M9 à `Δt/2`, `Δt/4` et `N` (#233), correctif physique des chutes sur `U_eff` (#236) |
-| 6 | Rapport LaTeX, figures finales, dépôt Moodle et soutenance | 📄 Rapport complet compilé en CI (`fig01` à `fig11` aux normes § 6, critères analytiques, annexes A1–A3, #233/#235/#237) ; relecture collective R5 avant dépôt Moodle (5 janvier 2027) et transparents R7 (18–19 janvier 2027) |
+| 6 | Rapport LaTeX, figures finales, dépôt Moodle et soutenance | 📄 Rapport complet compilé en CI (`fig01` à `fig11` aux normes § 6, 18 pages hors annexes, annexes A à F, #233/#235/#237) ; relecture collective R5 avant dépôt Moodle (5 janvier 2027) et transparents R7 (18–19 janvier 2027) |
 
 ### Synthèse des résultats physiques (référence finale M7)
 
 1. **Régime de référence (`b = 1,2 m`, bande mouillée de `3 m`, `frottement_marche = 0,20`)** — Tant que la porte dépasse la largeur critique $b_c = Q_{\text{ext}} / J_{s,\text{sat}} \approx 0{,}9\text{--}1{,}0\text{ m}$, l'extraction aquatique limite le flux (`2,74 pers/s`) et maintient la plage ouverte sous `0,25 pers/m²`, à `97` ou `98 %` de $U$. Le carrelage mouillé retarde l'évacuation d'une demi-seconde ($\Delta t_{50} = +0{,}47 \pm 0{,}36\text{ s}$, `9/10` graines puis `10/10` en confirmation sur `11..20`), conforme à la perte théorique d'une relance écrêtée au sortir de l'eau (`0,33 s`).
 2. **Porte saturée (`b = 0,8 m`) atteinte par le sol mouillé** — L'effet inertiel l'emporte franchement : la porte perd **14 % de son débit** et $t_{100}$ recule de **+9,54 ± 0,71 s** (`10/10` sur `1..10`, confirmé à `+8,89 ± 0,86 s`, `10/10` sur `11..20`, invariant à `Δt/2`). Même sur une plage initialement sèche, le seul ruissellement des baigneurs (`egouttage`) ne mouille que **5,7 %** du sol mais reproduit intégralement ce retard (**+9,42 ± 0,64 s**, `10/10`).
-3. **Mécanisme dominant et absence d'effet tampon** — Le diagnostic `viscocrowd ecretage` dans la boîte `1,8 × 2,0 m` devant la porte saturée établit que **86,9 %** de la saturation d'adhérence vient des **relances** dans le va-et-vient de la file (`47,6 pers·s`) contre **13,0 %** pour le **freinage** (`7,1 pers·s`, montant à `27,0 %` à `1 m/s²` conformément au critère $\Pi_{\text{frein}} = U / (2 T a_{\max}) > 1$). Aucun effet tampon haussant le débit n'est mis en évidence.
+3. **Mécanisme dominant et absence d'effet tampon** — Le diagnostic `viscocrowd ecretage` dans la boîte `1,8 × 2,0 m` devant la porte saturée établit que **86,9 %** de la saturation d'adhérence vient des **relances** dans le va-et-vient de la file (`47,6 pers·s`) contre **13,0 %** pour le **freinage** (`7,1 pers·s`, montant à `27,0 %` à `1 m/s²`, où $\Pi_{\text{frein}} = U / (2 T a_{\max})$ vaut `2,87`). Aucun effet tampon haussant le débit n'est mis en évidence.
 
 Le statut du sujet, les hypothèses écartées et les preuves associées sont centralisés dans le
 [journal des décisions](docs/journal-decisions.md), le [mémo de soutenance](docs/repères-soutenance.md),
